@@ -1033,7 +1033,7 @@ function assignTo(sid,lid,mode){const st=S.students[sid];st.assign={lid,mode,dat
 const whyHTML=(sid,a)=>`<b>${MODE[a.mode]}${a.lid?' · '+esc(LX(a.lid).short):''}</b>${S.students[sid].run?' <span class="tag">in progress: step '+(S.students[sid].run.i+1)+'/'+S.students[sid].run.steps.length+'</span>':''}<div class="small">${esc(a.why)}</div>${a.ev&&a.ev.length?`<ul class="why">${a.ev.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}`;
 const pill=(st,extra='')=>`<span class="pill s-${st}">${STAT[st]}${extra}</span>`;
 function renderTeacher(){
- const tabs=[['tracker','Class tracker'],['groups','Suggested groups'],['student','Student view'],['summary','Progress summary + CSV'],['scope','Scope map'],['align','Alberta alignment'],['guide','Teacher guide'],['settings','Rules + settings']];
+ const tabs=[['tracker','Class tracker'],['groups','Suggested groups'],['student','Student view'],['summary','Progress summary'],['scope','Scope map'],['align','Alberta alignment'],['guide','Teacher guide'],['settings','Rules + settings']];
  app.innerHTML=`<div class="wrap"><nav class="tbar" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${TAB===k}" data-t="${k}">${l}</button>`).join('')}</nav><div class="tpane" id="tp"></div></div>`;
  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;renderTeacher()});
  ({tracker:tTracker,groups:tGroups,student:tStudent,summary:tSummary,scope:tScope,align:tAlign,guide:tGuide,settings:tSettings})[TAB]($('#tp'));
@@ -1041,8 +1041,8 @@ function renderTeacher(){
 function tTracker(el){
  const ids=Object.keys(S.students);let learn=0,due=0,oral=0;
  ids.forEach(sid=>{const a=nextActivity(sid);if(a.mode==='reteach'||a.mode==='teacher')learn++;if(a.mode==='recheck')due++;LESSONS.forEach(L=>{const d=strandStatus(sid,L.id,'dec');if(hasSession(sid,L.id)&&!d.oral)oral++})});
- if(!ids.length){el.innerHTML=`<h1>No students yet</h1><p>Post the web app link in Google Classroom. Each student appears here after they open it while signed in with their school Google account.</p><p class="small muted">Signed in as ${esc(EMAIL)}. <a href="${esc(SHEET)}" target="_blank" rel="noopener">Open the data Sheet</a></p>`;return}
- el.innerHTML=`<p class="note">Signed in as ${esc(EMAIL)} (teacher). Student work saves to <a href="${esc(SHEET)}" target="_blank" rel="noopener">your Google Sheet</a>. <button class="btn ghost sm" id="refresh">Refresh student work</button><br>Today in the app: <b>${fmt(today())}</b>${S.settings.offset?' (demo clock moved forward '+S.settings.offset+' day'+(S.settings.offset>1?'s':'')+')':''}.</p>
+ if(!ids.length){el.innerHTML=`<h1>No students yet</h1><p>Post the web app link in Google Classroom. Each student appears here after they open it while signed in with their school Google account.</p><p class="small muted">Signed in as ${esc(EMAIL)}.</p>`;return}
+ el.innerHTML=`<p class="note">Signed in as ${esc(EMAIL)} (teacher). Student work saves automatically. <button class="btn ghost sm" id="refresh">Refresh student work</button><br>Today in the app: <b>${fmt(today())}</b>${S.settings.offset?' (demo clock moved forward '+S.settings.offset+' day'+(S.settings.offset>1?'s':'')+')':''}.</p>
  <h1>Who needs what before the next group</h1>
  <div class="figs"><div><b>${learn}</b>students need a reteach or teacher check</div><div><b>${due}</b>retention rechecks due</div><div><b>${oral}</b>skills still need an oral reading check</div><div><b>${S.settings.x} of ${S.settings.y}</b>fresh independent items = initial proficiency</div></div>
  <div class="row" style="justify-content:space-between"><div class="seg" role="group" aria-label="Strand">${[['all','All three'],['dec','Decoding'],['spell','Spelling'],['morph','Morphology']].map(([k,l])=>`<button aria-pressed="${FILTER===k}" data-f="${k}">${l}</button>`).join('')}</div>
@@ -1157,15 +1157,6 @@ function tStudent(el){
  $('#obF').onsubmit=e=>{e.preventDefault();S.obs.push({id:uid(),sid:SEL,date:today(),text:$('#obT').value});save();renderTeacher()};
  $('#exF').onsubmit=e=>{e.preventDefault();S.ext.push({id:uid(),sid:SEL,date:$('#exD').value||today(),measure:$('#exM').value,score:$('#exS').value,acc:$('#exA').value,note:'Entered by teacher.'});save();renderTeacher()};
 }
-function csvRows(){
- const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const rows=[['date','student','skill','ufli_alignment','strand','evidence_type','item','target','first_response','correct','hints','error_tag','fresh_item','counts_toward_status']];
- S.records.slice().sort((a,b)=>a.ts-b.ts).forEach(r=>{const L=LX(r.lesson);rows.push([r.date,S.students[r.sid].label,L?L.title:'Earlier skill probe',L?L.ufli:'Before Lesson 89',STRANDS[r.strand],r.attempt,r.item,r.target,r.response,r.correct?1:0,r.hints||0,r.tag?TAGS[r.tag]||r.tag:'',r.fresh?1:0,COUNTED.includes(r.attempt)&&r.fresh?1:0])});
- S.oral.forEach(o=>{const L=LX(o.lesson);rows.push([o.date,S.students[o.sid].label,L.title,L.ufli,'Decoding','teacher oral reading check','', '',o.correct+'/'+o.total,100*o.correct/o.total>=S.settings.oral?1:0,0,'','', 'oral'])});
- S.obs.forEach(o=>rows.push([o.date,S.students[o.sid].label,'','','','teacher observation','','',o.text,'','','','','0']));
- return rows.map(r=>r.map(q).join(',')).join('\n');
-}
-function csvExt(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return [['date','student','measure','score','accuracy','note'],...S.ext.map(e=>[e.date,S.students[e.sid].label,e.measure,e.score,e.acc,e.note])].map(r=>r.map(q).join(',')).join('\n')}
 function tSummary(el){
  if(!S.students[SEL])SEL=Object.keys(S.students)[0];if(!SEL){el.innerHTML='<p>No students yet.</p>';return}
  const st=S.students[SEL];
@@ -1178,16 +1169,9 @@ function tSummary(el){
  <div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Decoding</th><th>Spelling</th><th>Morphology</th></tr></thead><tbody>${lines||'<tr><td colspan="4">No evidence yet.</td></tr>'}</tbody></table></div>
  <h3 style="margin-top:20px">Teacher observations</h3>${S.obs.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.text)}</p>`).join('')||'<p class="small muted">None.</p>'}
  <h3>Teacher-collected measures (separate from in-app results)</h3>${S.ext.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.measure)}, ${esc(o.score)}${o.acc?', '+esc(o.acc):''}</p>`).join('')||'<p class="small muted">None entered.</p>'}
- <div class="box noprint" style="margin-top:20px"><h3>CSV export (whole class)</h3><p class="small muted">Download asks you to confirm the save. If a download is blocked, copy the text below instead.</p>
- <div class="row"><button class="btn sm" id="dl1">Download evidence CSV</button><button class="btn ghost sm" id="dl2">Download teacher measures CSV</button><button class="btn ghost sm" id="cp">Copy evidence CSV</button></div>
- <textarea id="csv" readonly style="margin-top:10px" aria-label="Evidence CSV"></textarea></div>`;
- $('#csv').value=csvRows();
+ <div class="noprint" style="margin-top:20px"><button class="btn sm" id="pr">Print this summary</button></div>`;
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SEL=b.dataset.s;renderTeacher()});
- const dl=async(txt,name)=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
-  if(d){try{await d.save({filename:name,data:new Blob([txt],{type:'text/csv'})})}catch(e){if(e&&e.code!=='declined')$('#csv').select()}return}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){$('#csv').select()}};
- $('#dl1').onclick=()=>dl(csvRows(),'lakeshore-evidence-'+today()+'.csv');$('#dl2').onclick=()=>dl(csvExt(),'lakeshore-teacher-measures-'+today()+'.csv');
- $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(csvRows());$('#cp').textContent='Copied ✓'}catch(e){$('#csv').select();$('#cp').textContent='Selected: press Ctrl+C'}};
+ $('#pr').onclick=()=>window.print();
 }
 function tScope(el){
  el.innerHTML=`<h1>Scope map: UFLI Lessons 89–128 with a morphology thread</h1>
@@ -1228,7 +1212,7 @@ function tSettings(el){
  <div class="box"><h3>Classroom proficiency rule</h3><form class="form" id="rf" style="max-width:640px"><label>Correct (X)<input type="number" id="rx" min="1" value="${s.x}"></label><label>Of last (Y) fresh items<input type="number" id="ry" min="1" value="${s.y}"></label><label>Minimum items before a status<input type="number" id="rm" min="1" value="${s.min}"></label><label>Oral check accuracy for Secure decoding (%)<input type="number" id="ro" min="50" max="100" value="${s.oral}"></label><button class="btn sm">Save rule</button></form>
  <p class="small muted">With fewer than Y items, the rule scales: at least X÷Y of the items must be correct (3 items at 4/5 means 3 of 3).</p></div>
  <div class="box"><h3>Demo clock</h3><p>Retention checks need a later day. Move the app's date forward to try a recheck without waiting.</p><div class="row"><button class="btn sm" id="d1">Pretend it's tomorrow (+1 day)</button><button class="btn ghost sm" id="d0">Back to real date</button><span class="muted small">App date: ${fmt(today())}</span></div></div>
- <div class="box"><h3>Data</h3><p class="small">Saved to <a href="${esc(SHEET)}" target="_blank" rel="noopener">your Google Sheet</a>. Each student's browser only ever receives that student's own records. To add a co-teacher, add their email to the TEACHER_EMAILS script property (see SETUP.md).</p></div>`;
+ <div class="box"><h3>Data</h3><p class="small">Student work saves automatically to your school Google account. Each student's browser only ever receives that student's own records. To add a co-teacher, add their email to the TEACHER_EMAILS script property (see SETUP.md).</p></div>`;
  $('#rf').onsubmit=e=>{e.preventDefault();const x=+$('#rx').value,y=+$('#ry').value,m=+$('#rm').value;if(x<1||y<x||m<1)return;Object.assign(s,{x,y,min:m,oral:+$('#ro').value});save();renderTeacher()};
  $('#d1').onclick=()=>{s.offset=(s.offset||0)+1;save();renderTeacher()};$('#d0').onclick=()=>{s.offset=0;save();renderTeacher()};
 }

@@ -11,7 +11,7 @@ A browser-based Grade 7 word-study intervention prototype: later-stage UFLI skil
 
 - **Student view:** untimed, resumable "Find my starting point" diagnostic, then 10–15 minute sessions: review item, worked example (syllables vs. morphemes), guided practice with hints, fresh independent check, and a short transfer text.
 - **Six playable lessons:** oo/ew/ue/ui with -ed (UFLI 89–91), ea as /ĕ/ (94), oi/oy/ou/ow (95–96), prefixes and suffixes (101–105), suffix spelling changes (109–110), and Latin roots rupt/dict/port (beyond UFLI).
-- **Teacher view:** class-by-skill grid, the reason and evidence for each student's next activity, suggested groups, oral reading checks, overrides, progress summary, CSV export, scope map, Alberta Grade 7 ELA alignment, and editable proficiency rules.
+- **Teacher view:** class-by-skill grid, the reason and evidence for each student's next activity, suggested groups, oral reading checks, overrides, progress summary, scope map, Alberta Grade 7 ELA alignment, and editable proficiency rules.
 
 All lesson content is original. Skill references are labelled "aligned to a skill in UFLI Lesson X"; this project is not affiliated with UFLI or Word Connections.
 

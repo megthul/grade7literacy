@@ -85,8 +85,8 @@ function renderHome(){""")
 
 # Teacher: sign-in note, sheet link, refresh, empty class.
 swap("""el.innerHTML=`<p class="note">Teacher view. In a classroom rollout this would sit behind teacher sign-in. Today in the app:""",
-"""if(!ids.length){el.innerHTML=`<h1>No students yet</h1><p>Post the web app link in Google Classroom. Each student appears here after they open it while signed in with their school Google account.</p><p class="small muted">Signed in as ${esc(EMAIL)}. <a href="${esc(SHEET)}" target="_blank" rel="noopener">Open the data Sheet</a></p>`;return}
- el.innerHTML=`<p class="note">Signed in as ${esc(EMAIL)} (teacher). Student work saves to <a href="${esc(SHEET)}" target="_blank" rel="noopener">your Google Sheet</a>. <button class="btn ghost sm" id="refresh">Refresh student work</button><br>Today in the app:""")
+"""if(!ids.length){el.innerHTML=`<h1>No students yet</h1><p>Post the web app link in Google Classroom. Each student appears here after they open it while signed in with their school Google account.</p><p class="small muted">Signed in as ${esc(EMAIL)}.</p>`;return}
+ el.innerHTML=`<p class="note">Signed in as ${esc(EMAIL)} (teacher). Student work saves automatically. <button class="btn ghost sm" id="refresh">Refresh student work</button><br>Today in the app:""")
 swap(""" el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;renderTeacher()});""",
 """ el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;renderTeacher()});
  $('#refresh').onclick=()=>{$('#refresh').textContent='Refreshing…';flush().then(bootApp)};""")
@@ -102,7 +102,7 @@ swap(""" $('#obF').onsubmit=e=>""",
 swap("function tSummary(el){\n const st=S.students[SEL];",
 "function tSummary(el){\n if(!S.students[SEL])SEL=Object.keys(S.students)[0];if(!SEL){el.innerHTML='<p>No students yet.</p>';return}\n const st=S.students[SEL];")
 swap("""<div class="box"><h3>Data</h3><p class="small">Saved only in this browser (localStorage key <code>${KEY}</code>). Nothing is sent anywhere.</p><div class="row"><button class="btn ghost sm" id="rs">Reset to sample data</button></div><p class="small muted" id="rsMsg"></p></div>`;""",
-"""<div class="box"><h3>Data</h3><p class="small">Saved to <a href="${esc(SHEET)}" target="_blank" rel="noopener">your Google Sheet</a>. Each student's browser only ever receives that student's own records. To add a co-teacher, add their email to the TEACHER_EMAILS script property (see SETUP.md).</p></div>`;""")
+"""<div class="box"><h3>Data</h3><p class="small">Student work saves automatically to your school Google account. Each student's browser only ever receives that student's own records. To add a co-teacher, add their email to the TEACHER_EMAILS script property (see SETUP.md).</p></div>`;""")
 swap("""\n let armed=false;$('#rs').onclick=()=>{if(!armed){armed=true;$('#rs').textContent='Click again to erase all changes';return}seedState();renderTeacher()};""", "")
 swap("""<b>${learn}</b>students need a reteach or teacher check""", """<b>${learn}</b>students need a reteach or teacher check""")
 
