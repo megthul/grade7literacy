@@ -3,7 +3,7 @@
 <title>Lakeshore Grade 7 Literacy Support</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 /* VOICE everyday: calm studio for 12–13 year olds, nothing childish
@@ -179,11 +179,91 @@ header.top{background:var(--card)}
 .why li{margin:2px 0}
 .dgrid td,.dgrid th{text-align:center}
 .dgrid td:first-child,.dgrid th:first-child{text-align:left}
+
+/* LAKESHORE SKIN: matches the Literacy Support Dashboard. Single deliberate dark theme:
+   deep plum ground, blush for actions, champagne for highlights, cream feature cards; Anton display + Nunito body. */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
+--bg:#1A1736;--card:#242046;--bg2:#2E2955;--line:#3D3769;--ink:#F7EEF6;--soft:#B7AED3;
+--acc:#F49AB8;--accS:#F9BCD1;--accSoft:#3F2C5E;--accInk:#2A1232;--champ:#F2C9D6;--champSoft:#2B2650;
+--cream:#FBE9F0;--creamInk:#2B1638;--creamMuted:#7E6278;
+--pri:#F49AB8;--hi:#F49AB8;--hiInk:#2A1232;
+--pre:#E07B9A;--base:#7E96D9;--suf:#5E9A6E;--root:#C9A24A;
+--need:#332F55;--needInk:#CEC7E3;--learn:#40371C;--learnInk:#F2D78E;--ready:#263460;--readyInk:#B8C8F4;--secure:#21392F;--secureInk:#A8D8B6}
+body{background:var(--bg);font-family:Nunito,'Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,.mission h2,.stats b,.figs b{font-family:Anton,Impact,'Arial Narrow Bold',sans-serif;font-weight:400;letter-spacing:.01em}
+h1{text-transform:uppercase;font-size:clamp(32px,5.5vw,56px);line-height:1}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1}
+h3{font-weight:900}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.modes button:focus-visible,.tab:focus-visible,.cellbtn:focus-visible{outline:3px solid var(--accS)}
+header.top{background:var(--bg);position:sticky;top:0;z-index:15}
+.brand{font-family:Nunito,system-ui,sans-serif}
+.brand .mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 30% 30%,var(--accS),var(--acc) 60%,#C9608F);color:var(--accInk);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:17px;letter-spacing:.04em;box-shadow:0 0 0 3px var(--accSoft)}
+.bn b{font-weight:900;font-size:18px;letter-spacing:.06em;line-height:1.1}.bn b em{font-style:normal;color:var(--acc)}
+.bn small{font-family:Nunito,system-ui,sans-serif;font-size:10px;letter-spacing:.22em;font-weight:800;color:var(--soft)}
+.modes{border-color:var(--line);background:var(--card)}
+.modes button{font-weight:800;color:var(--soft)}
+.modes button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.btn,.btn.sm,.btn.ghost{border-radius:999px;box-shadow:none;transform:none;font-weight:800;transition:background .12s}
+.btn{background:var(--acc);color:var(--accInk);border:1px solid var(--acc)}
+.btn:hover:not(:disabled){background:var(--accS);border-color:var(--accS);transform:none;box-shadow:none}
+.btn:active:not(:disabled){transform:none;box-shadow:none}
+.btn.ghost{background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover:not(:disabled){background:var(--accSoft);border-color:var(--line)}
+input[type=text],input[type=number],input[type=date],select,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:3px solid var(--accSoft);outline-offset:0}
+select option{background:var(--card);color:var(--ink)}
+.card,.who button,.box,.path div{background:var(--card)}
+.stage .card{border:1px solid var(--line);border-radius:18px;box-shadow:none}
+.who button{border:1px solid var(--line);box-shadow:none;border-radius:14px;font-weight:800}
+.who button:hover{transform:none;border-color:var(--acc);background:var(--accSoft);box-shadow:none}
+.mission{background:linear-gradient(135deg,#40306F 0%,#2E2860 55%,#241F4C 100%);border:1px solid #4E4386;border-left:3px solid var(--acc);box-shadow:none;border-radius:18px}
+.mission::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(244,154,184,.09);pointer-events:none}
+.mission h2{color:var(--ink);font-size:clamp(26px,3.6vw,38px);line-height:1.05;text-decoration:underline;text-decoration-color:rgba(244,154,184,.5);text-underline-offset:6px;text-decoration-thickness:2px}
+.mission p{color:var(--champ);font-weight:700}
+.mission .eyebrowless{background:transparent;color:var(--acc);border:0;padding:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:900}
+.mission .btn{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.mission svg.deco{opacity:.28}
+.stats div{background:var(--cream);color:var(--creamInk);border:0;border-radius:14px}
+.stats b{color:#5A2A5C;font-size:34px;line-height:1}
+.stats div{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--creamMuted)}
+.path div{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.prog{border:0;height:10px;background:var(--bg2)}
+.prog i{background:linear-gradient(90deg,var(--acc),var(--accS))}
+.phase{background:var(--champSoft);color:var(--champ);border:1px solid #4A4280;font-weight:800;letter-spacing:.04em}
+.opt{background:var(--card);border:2px solid var(--line);box-shadow:none;font-weight:700}
+.opt:hover{border-color:var(--acc);box-shadow:none}
+.opt.sel{border-color:var(--acc);background:var(--accSoft)}
+.opt.right{border-color:var(--suf);background:var(--secure);color:var(--secureInk)}
+.opt.wrong{border-color:var(--pre);background:#4A2443;color:#F7B4C6}
+.fb{background:var(--bg2)}
+.fb.no{background:#4A2443;color:#F7B4C6}
+.hint{border-left-color:var(--acc)}
+.ctx,.passage{background:var(--bg2)}
+.tile{border:0;box-shadow:none;border-radius:12px;font-family:Nunito,system-ui,sans-serif;font-weight:800;color:#fff;background:#3E5BB0}
+.tile.prefix{background:#B8476B}.tile.suffix{background:#3F7F55}.tile.root{background:#9A6E1F}
+.tray{background:var(--bg2);border-color:var(--line)}
+.syl span{border-bottom-color:var(--acc)}
+.tbar{border-bottom-color:var(--line)}
+.tab{font-weight:800;color:var(--soft)}
+.tab[aria-selected=true]{color:var(--accS);border-bottom-color:var(--acc)}
+.note{background:var(--champSoft);border:1px solid #4A4280;color:var(--ink)}
+.figs div{background:var(--bg2);border-color:var(--line);border-radius:14px}
+.figs b{color:var(--champ);font-size:34px}
+th{background:var(--bg2);color:var(--soft);text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:800}
+.grid th{background:transparent}
+.seg,.chips button{border-color:var(--line)}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.chips button{background:var(--bg2);font-weight:700}
+.rec{border-left-color:var(--acc);background:var(--bg2)}
+.drawer>div{background:var(--bg)}
+.box{border-color:var(--line);border-radius:14px}
+.ok{color:#A8D8B6}.no{color:#F7B4C6}
+a{color:var(--acc)}
 </style>
 </head><body>
 
 <header class="top wrap">
-  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="9" width="10" height="16" rx="3" fill="var(--pre)"/><rect x="12" y="9" width="11" height="16" rx="3" fill="var(--base)"/><rect x="24" y="9" width="9" height="16" rx="3" fill="var(--suf)"/></svg><span class="bn">Lakeshore<small>Grade 7 Literacy Support</small></span></div>
+  <div class="brand"><span class="mark" aria-hidden="true">L7</span><span class="bn"><b>LAKE<em>SHORE</em></b><small>GRADE 7 LITERACY SUPPORT</small></span></div>
   <span class="muted small" id="who">Grade 7 word study</span><span class="small" id="sync" aria-live="polite"></span>
   <div class="modes" role="group" aria-label="View">
     <button id="mStudent" aria-pressed="false">Try as student</button>
@@ -771,7 +851,7 @@ function studentPath(sid){
   if(vals.every(v=>v==='secure'))t='Secure';else if(vals.every(okSt))t='Got it, check again later';else if(hasSession(sid,L.id))t='Practising';else if(st.place&&st.place.known.includes(L.id))t='Looked solid at start';
   return `<div><span>${esc(L.title.split(' — ')[0])}</span><span class="muted small">${t}</span></div>`}).join('');
 }
-const DECO='<svg class="deco" viewBox="0 0 260 170" aria-hidden="true"><g font-family="Lexend,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><g transform="rotate(-12 70 60)"><rect x="20" y="36" width="100" height="48" rx="12" fill="#ff5c8d" stroke="#17102e" stroke-width="3"/><text x="70" y="68" fill="#fff">un-</text></g><g transform="rotate(8 170 70)"><rect x="128" y="44" width="110" height="48" rx="12" fill="#c6f432" stroke="#17102e" stroke-width="3"/><text x="183" y="76" fill="#17102e">port</text></g><g transform="rotate(-4 150 130)"><rect x="96" y="104" width="120" height="48" rx="12" fill="#13b98e" stroke="#17102e" stroke-width="3"/><text x="156" y="136" fill="#fff">-able</text></g></g></svg>';
+const DECO='<svg class="deco" viewBox="0 0 260 170" aria-hidden="true"><g font-family="Nunito,sans-serif" font-weight="800" font-size="22" text-anchor="middle"><g transform="rotate(-12 70 60)"><rect x="20" y="36" width="100" height="48" rx="12" fill="#ff5c8d" stroke="#17102e" stroke-width="3"/><text x="70" y="68" fill="#fff">un-</text></g><g transform="rotate(8 170 70)"><rect x="128" y="44" width="110" height="48" rx="12" fill="#c6f432" stroke="#17102e" stroke-width="3"/><text x="183" y="76" fill="#17102e">port</text></g><g transform="rotate(-4 150 130)"><rect x="96" y="104" width="120" height="48" rx="12" fill="#13b98e" stroke="#17102e" stroke-width="3"/><text x="156" y="136" fill="#fff">-able</text></g></g></svg>';
 const KIDST={need:'Not enough yet',learn:'Practising',ready:'Got it',secure:'Secure'};
 function myScores(sid){const rows=LESSONS.filter(L=>hasSession(sid,L.id)).map(L=>`<tr><td data-l="Skill">${esc(L.short)}</td>${ALL.map(k=>{const v=strandStatus(sid,L.id,k);return `<td data-l="${{dec:'Reading patterns',spell:'Spelling',morph:'Word parts'}[k]}">${v.all?v.allC+' of '+v.all:'–'}<div class="small muted">${KIDST[v.st]}</div></td>`}).join('')}</tr>`).join('');
  return rows?`<h3 style="margin-top:26px">My scores</h3><p class="small muted">First tries on new words in your independent checks.</p><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Reading patterns</th><th>Spelling</th><th>Word parts</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
