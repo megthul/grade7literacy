@@ -640,7 +640,7 @@ const today=()=>addDays(realToday(),S.settings.offset||0);
 function seedState(){
  const T=realToday();
  S={settings:{x:4,y:5,min:3,oral:90,offset:0},students:{},records:[],oral:[],obs:[],ext:[],over:{},seededOn:T};
- for(let i=1;i<=8;i++){const id='S0'+i;S.students[id]={id,label:'Student 0'+i,start:null,place:null,assign:null,group:i<=2?'thu-b5':null}}
+ for(let i=1;i<=8;i++){const id='S0'+i;S.students[id]={id,label:'Student 0'+i,start:null,place:null,assign:null,group:i<=2?'thu-b5':i<=4?'wed-b5':i<=6?'tue-b5':null}}
  let clock=0;
  const R=(sid,it,attempt,date,correct,resp,extra)=>{const st=strandOf(it);S.records.push(Object.assign({id:uid(),sid,date,ts:new Date(date+'T09:00:00').getTime()+(clock++)*20000,lesson:it.id.startsWith('P')?(it.L||'gap'):it.id.split('.')[0],strand:st,item:it.id,attempt,target:it.t==='dict'?it.w:it.t==='build'?it.ans.map(nt).join(' + '):strip(it.o[it.a]),response:resp,correct,hints:0,tag:correct?'':(extra&&extra.tag)||'',fresh:true},extra&&extra.more||{}))};
  const wrongFor=(it,tag)=>{if(it.tags){for(const k in it.tags)if(!tag||it.tags[k]===tag)return [k,it.tags[k]]}if(it.t==='dict')return [it.w.slice(0,-1),'other'];return [null,'']};
@@ -776,7 +776,10 @@ function nextActivity(sid){
  return {mode:'beyond',why:'All pilot skills from the starting point are Ready or Secure',ev:[],kid:''};
 }
 // Teacher's meeting groups. Students are put into a group from the dashboard (Student view); student names never live in this code.
-const GROUPS=[{id:'thu-b5',name:'Thursday Block 5',days:[4],time:'12:46–1:42'}];
+const GROUPS=[
+ {id:'tue-b5',name:'Tuesday Block 5',days:[2],time:'12:46–1:42'},
+ {id:'wed-b5',name:'Wednesday Block 5',days:[3],time:'12:46–1:42'},
+ {id:'thu-b5',name:'Thursday Block 5',days:[4],time:'12:46–1:42'}];
 const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const grpOf=sid=>{const st=S.students[sid];return st&&GROUPS.find(g=>g.id===st.group)||null};
 const grpWhen=g=>g.days.map(d=>DAYN[d]).join(' & ')+' · '+g.time;
