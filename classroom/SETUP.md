@@ -2,7 +2,7 @@
 
 This version runs as a Google Apps Script web app on your school Google account. You post **one link** in Google Classroom:
 
-- **You** (the account that deploys it) open the link and get the full teacher dashboard: class tracker, evidence, groups, oral reading checks, overrides, assignments and CSV export.
+- **You** (the account that deploys it) open the link and get the full teacher dashboard: class tracker, evidence, groups, oral reading checks, overrides, groups, assignments and printable progress summaries.
 - **Students** open the same link and see only their own lessons, their diagnostic, and a "My scores" table. The server never sends one student's data to another student, and it rejects any attempt by a student to change scores, overrides, oral checks or another student's work.
 
 All data is saved in a private Google Sheet in your Drive. Students can't open it.
