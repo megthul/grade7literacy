@@ -1,4 +1,4 @@
-# Rootwork Literacy Lab
+# Lakeshore Grade 7 Literacy Support
 
 A browser-based Grade 7 word-study intervention prototype: later-stage UFLI skills (Lessons 89+) taught alongside morphology, with an untimed diagnostic, adaptive pacing, and a teacher tracker that keeps decoding, spelling and morphology evidence separate.
 

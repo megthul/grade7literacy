@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_top">
-<title>Rootwork Literacy Lab</title>
+<title>Lakeshore Grade 7 Literacy Support</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
@@ -31,7 +31,8 @@ button{cursor:pointer}
 .wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
-.brand svg{width:34px;height:34px}
+.brand svg{width:34px;height:34px;flex:none}
+.bn{display:flex;flex-direction:column;line-height:1.05}.bn small{font-family:Lexend,system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:0;color:var(--soft);margin-top:3px}
 .modes{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .modes button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:500}
 .modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -182,7 +183,7 @@ header.top{background:var(--card)}
 </head><body>
 
 <header class="top wrap">
-  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="9" width="10" height="16" rx="3" fill="var(--pre)"/><rect x="12" y="9" width="11" height="16" rx="3" fill="var(--base)"/><rect x="24" y="9" width="9" height="16" rx="3" fill="var(--suf)"/></svg>Rootwork</div>
+  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="9" width="10" height="16" rx="3" fill="var(--pre)"/><rect x="12" y="9" width="11" height="16" rx="3" fill="var(--base)"/><rect x="24" y="9" width="9" height="16" rx="3" fill="var(--suf)"/></svg><span class="bn">Lakeshore<small>Grade 7 Literacy Support</small></span></div>
   <span class="muted small" id="who">Grade 7 word study</span><span class="small" id="sync" aria-live="polite"></span>
   <div class="modes" role="group" aria-label="View">
     <button id="mStudent" aria-pressed="false">Try as student</button>
@@ -1062,7 +1063,7 @@ function tStudent(el){
  <div class="cols">
  <div class="box"><h3>Add observation</h3><form class="form" id="obF"><label style="grid-column:1/-1">Observation<input type="text" id="obT" required placeholder="What you saw in group"></label><button class="btn sm">Save</button></form>
   ${S.obs.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.text)}</p>`).join('')}</div>
- <div class="box"><h3>Teacher-collected measures</h3><p class="small muted">DIBELS ORF or other evidence you collected. Kept separate from Rootwork results and never used in statuses.</p>
+ <div class="box"><h3>Teacher-collected measures</h3><p class="small muted">DIBELS ORF or other evidence you collected. Kept separate from in-app results and never used in statuses.</p>
   <form class="form" id="exF"><label>Measure<input type="text" id="exM" value="DIBELS 8 ORF"></label><label>Score<input type="text" id="exS" placeholder="e.g. 104 WCPM" required></label><label>Accuracy<input type="text" id="exA" placeholder="e.g. 95%"></label><label>Date<input type="date" id="exD" value="${today()}"></label><button class="btn sm">Save</button></form>
   ${S.ext.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.measure)}, ${esc(o.score)}${o.acc?', '+esc(o.acc)+' accuracy':''}. ${esc(o.note||'')}</p>`).join('')}</div></div>
  <div class="box"><h3>Recent evidence</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Skill</th><th>Type</th><th>Strand</th><th>Target</th><th>Response</th><th></th></tr></thead><tbody>${rs.map(r=>`<tr><td data-l="Date">${fmt(r.date)}</td><td data-l="Skill">${r.lesson==='gap'?'Earlier skill':esc(LX(r.lesson).short)}</td><td data-l="Type">${esc(r.attempt)}${r.hints?' (hint)':''}</td><td data-l="Strand">${STRANDS[r.strand]}</td><td data-l="Target">${esc(r.target)}</td><td data-l="Response">${esc(r.response)}</td><td data-l="Result">${r.correct?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</td></tr>`).join('')||'<tr><td colspan="7">No evidence yet.</td></tr>'}</tbody></table></div></div>`;
@@ -1105,12 +1106,12 @@ function tSummary(el){
  const dl=async(txt,name)=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
   if(d){try{await d.save({filename:name,data:new Blob([txt],{type:'text/csv'})})}catch(e){if(e&&e.code!=='declined')$('#csv').select()}return}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){$('#csv').select()}};
- $('#dl1').onclick=()=>dl(csvRows(),'rootwork-evidence-'+today()+'.csv');$('#dl2').onclick=()=>dl(csvExt(),'rootwork-teacher-measures-'+today()+'.csv');
+ $('#dl1').onclick=()=>dl(csvRows(),'lakeshore-evidence-'+today()+'.csv');$('#dl2').onclick=()=>dl(csvExt(),'lakeshore-teacher-measures-'+today()+'.csv');
  $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(csvRows());$('#cp').textContent='Copied ✓'}catch(e){$('#csv').select();$('#cp').textContent='Selected: press Ctrl+C'}};
 }
 function tScope(el){
  el.innerHTML=`<h1>Scope map: UFLI Lessons 89–128 with a morphology thread</h1>
- <p class="note">Lesson numbers and targets were checked against published UFLI scope-and-sequence listings. The UFLI Toolbox site itself could not be opened from the build environment, so please spot-check against the Toolbox. Rows marked "confirm" had conflicting listings. Rootwork lessons are original and labelled "aligned to a skill in", not UFLI materials.</p>
+ <p class="note">Lesson numbers and targets were checked against published UFLI scope-and-sequence listings. The UFLI Toolbox site itself could not be opened from the build environment, so please spot-check against the Toolbox. Rows marked "confirm" had conflicting listings. Lessons in this app are original and labelled "aligned to a skill in", not UFLI materials.</p>
  <div class="legend small"><span class="pill s-secure">Playable</span><span class="pill s-need">Future</span></div>
  ${SCOPE.map(u=>`<div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(u.unit)} · UFLI ${u.range}</h3>${u.confirm?'<span class="tag">numbering: confirm in Toolbox</span>':''}</div><p class="small muted">Morphology thread: ${esc(u.morph)}</p>
  <div class="scroll"><table><tbody>${u.lessons.map(([n,t,lid])=>`<tr class="${lid?'':'future'}"><td style="width:60px">${n}</td><td>${esc(t)}</td><td style="width:220px">${lid?`<span class="pill s-secure">Playable</span> ${esc(LX(lid).short)}`:'<span class="pill s-need">Future</span>'}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
@@ -1154,7 +1155,7 @@ function tSettings(el){
 
 /* ============ BOOT ============ */
 function bootApp(){
- if(!S)app.innerHTML='<div class="stage wrap"><p class="muted">Loading Rootwork…</p></div>';
+ if(!S)app.innerHTML='<div class="stage wrap"><p class="muted">Loading Lakeshore Grade 7 Literacy Support…</p></div>';
  return server('boot').then(b=>{ROLE=b.role;ME=b.sid;EMAIL=b.email;SHEET=b.sheetUrl||'';S=b.state;
   S.settings=Object.assign({x:4,y:5,min:3,oral:90,offset:0},S.settings);
   Object.values(S.students).forEach(st=>{['start','place','assign'].forEach(k=>{if(st[k]===undefined)st[k]=null})});
@@ -1164,7 +1165,7 @@ function bootApp(){
   else{if(!S.students[SEL])SEL=Object.keys(S.students).find(id=>id!=='TEST')||Object.keys(S.students)[0]||null;if(view!=='student')view='teacher';$('#mStudent').setAttribute('aria-pressed',view==='student');$('#mTeacher').setAttribute('aria-pressed',view==='teacher')}
   render()})
  .catch(e=>{const m=String(e&&e.message||e);
-  app.innerHTML=`<div class="stage wrap"><h1>${m.includes('SIGN_IN')?'Please sign in':'Rootwork couldn\'t load'}</h1><p>${m.includes('SIGN_IN')?'Open this link while signed in to your school Google account.':m.includes('NO_SERVER')?'This page runs inside the Google Apps Script web app. See classroom/SETUP.md.':'Check your connection and reload the page.'}</p></div>`})}
+  app.innerHTML=`<div class="stage wrap"><h1>${m.includes('SIGN_IN')?'Please sign in':'The app couldn\'t load'}</h1><p>${m.includes('SIGN_IN')?'Open this link while signed in to your school Google account.':m.includes('NO_SERVER')?'This page runs inside the Google Apps Script web app. See classroom/SETUP.md.':'Check your connection and reload the page.'}</p></div>`})}
 S=null;let view0=bootApp();
 window.__rw={get S(){return S},get RUN(){return RUN},allItems,nextActivity,strandStatus,recommend};
 }

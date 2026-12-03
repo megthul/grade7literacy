@@ -109,7 +109,7 @@ swap("""<b>${learn}</b>students need a reteach or teacher check""", """<b>${lear
 # Boot from the server instead of sample data.
 swap("S=load();if(!S||!S.records)seedState();",
 r"""function bootApp(){
- if(!S)app.innerHTML='<div class="stage wrap"><p class="muted">Loading Rootwork…</p></div>';
+ if(!S)app.innerHTML='<div class="stage wrap"><p class="muted">Loading Lakeshore Grade 7 Literacy Support…</p></div>';
  return server('boot').then(b=>{ROLE=b.role;ME=b.sid;EMAIL=b.email;SHEET=b.sheetUrl||'';S=b.state;
   S.settings=Object.assign({x:4,y:5,min:3,oral:90,offset:0},S.settings);
   Object.values(S.students).forEach(st=>{['start','place','assign'].forEach(k=>{if(st[k]===undefined)st[k]=null})});
@@ -119,7 +119,7 @@ r"""function bootApp(){
   else{if(!S.students[SEL])SEL=Object.keys(S.students).find(id=>id!=='TEST')||Object.keys(S.students)[0]||null;if(view!=='student')view='teacher';$('#mStudent').setAttribute('aria-pressed',view==='student');$('#mTeacher').setAttribute('aria-pressed',view==='teacher')}
   render()})
  .catch(e=>{const m=String(e&&e.message||e);
-  app.innerHTML=`<div class="stage wrap"><h1>${m.includes('SIGN_IN')?'Please sign in':'Rootwork couldn\'t load'}</h1><p>${m.includes('SIGN_IN')?'Open this link while signed in to your school Google account.':m.includes('NO_SERVER')?'This page runs inside the Google Apps Script web app. See classroom/SETUP.md.':'Check your connection and reload the page.'}</p></div>`})}
+  app.innerHTML=`<div class="stage wrap"><h1>${m.includes('SIGN_IN')?'Please sign in':'The app couldn\'t load'}</h1><p>${m.includes('SIGN_IN')?'Open this link while signed in to your school Google account.':m.includes('NO_SERVER')?'This page runs inside the Google Apps Script web app. See classroom/SETUP.md.':'Check your connection and reload the page.'}</p></div>`})}
 S=null;let view0=bootApp();""")
 swap("render();\n}\n</script>", "}\n</script>")
 swap("let view='student',SID=null,RUN=null;", "let view='teacher',SID=null,RUN=null;")

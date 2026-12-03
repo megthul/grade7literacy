@@ -1,4 +1,4 @@
-# Rootwork for Google Classroom: setup
+# Lakeshore Grade 7 Literacy Support: Google Classroom setup
 
 This version runs as a Google Apps Script web app on your school Google account. You post **one link** in Google Classroom:
 
@@ -11,7 +11,7 @@ All data is saved in a private Google Sheet in your Drive. Students can't open i
 
 ## 1. Create the script (about 10 minutes, once)
 
-1. While signed in to your **school** Google account, go to <https://script.google.com> and click **New project**. Rename it "Rootwork".
+1. While signed in to your **school** Google account, go to <https://script.google.com> and click **New project**. Rename it (for example "Grade7literacy").
 2. In the file list on the left, click `Code.gs`. Delete everything in it, then paste in the full contents of [`Code.gs`](Code.gs) from this folder.
 3. Click **+** next to Files, choose **HTML**, and name it exactly `Index` (Google adds `.html`). Delete what's in it, then paste in the full contents of [`Index.html`](Index.html).
    - On GitHub, open the file, click **Raw**, then select all and copy.
@@ -22,7 +22,7 @@ All data is saved in a private Google Sheet in your Drive. Students can't open i
 
 1. In the toolbar's function menu, pick **setup**, then click **Run**.
 2. Google asks for permission. Click **Review permissions**, choose your account, then **Allow**. The script needs this to create and update its Sheet.
-3. Open **Execution log**. It prints the link to a new Sheet called "Rootwork data (private: student progress)" in your Drive. Don't share that Sheet with students.
+3. Open **Execution log**. It prints the link to a new Sheet called "Lakeshore Grade 7 Literacy data (private: student progress)" in your Drive. Don't share that Sheet with students.
 
 ## 3. Deploy the web app
 

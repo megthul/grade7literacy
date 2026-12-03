@@ -1,5 +1,5 @@
 /**
- * Rootwork Literacy Lab: Google Apps Script back end.
+ * Lakeshore Grade 7 Literacy Support: Google Apps Script back end.
  *
  * One web app link for everyone. The signed-in Google account decides the view:
  *  - the teacher (the account that deployed the script, plus any emails in the
@@ -21,14 +21,14 @@ var TABS = {
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Rootwork Literacy Lab')
+    .setTitle('Lakeshore Grade 7 Literacy Support')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 /** Run once from the editor: authorizes the script and creates the data Sheet. */
 function setup() {
   var ss = book_();
-  Logger.log('Rootwork data sheet: ' + ss.getUrl());
+  Logger.log('Lakeshore data sheet: ' + ss.getUrl());
 }
 
 function book_() {
@@ -37,7 +37,7 @@ function book_() {
   var ss = null;
   if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
   if (!ss) {
-    ss = SpreadsheetApp.create('Rootwork data (private: student progress)');
+    ss = SpreadsheetApp.create('Lakeshore Grade 7 Literacy data (private: student progress)');
     props.setProperty('SHEET_ID', ss.getId());
   }
   Object.keys(TABS).forEach(function (n) {
