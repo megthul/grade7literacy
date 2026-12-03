@@ -2,9 +2,10 @@
 
 A browser-based Grade 7 word-study intervention prototype: later-stage UFLI skills (Lessons 89+) taught alongside morphology, with an untimed diagnostic, adaptive pacing, and a teacher tracker that keeps decoding, spelling and morphology evidence separate.
 
-## Run it
+## Two versions
 
-Open `index.html` in any modern browser. No install, accounts, server or internet connection are needed (fonts load from Google Fonts when online).
+- **Demo (`index.html`):** open it in any modern browser. No install, accounts or server needed (fonts load from Google Fonts when online). Uses fictional sample students and saves only in that browser.
+- **Google Classroom (`classroom/`):** a Google Apps Script web app. You post one link in Classroom; your account sees the full teacher dashboard and each student sees only their own lessons and scores. Data is stored in a private Google Sheet in your Drive. See [classroom/SETUP.md](classroom/SETUP.md).
 
 ## What's inside
 
@@ -16,7 +17,9 @@ All lesson content is original. Skill references are labelled "aligned to a skil
 
 ## Data and privacy
 
-Progress is saved in the browser's localStorage only. Anyone using the same browser profile can see every record, and clearing browser data erases it. The bundled sample data uses fictional student IDs. Do not enter real student names. A school rollout would need district-approved sign-in, teacher-only access, a privacy impact assessment under Alberta's FOIP Act, and Canadian server storage with retention rules.
+**Demo:** progress is saved in the browser's localStorage only. Anyone using the same browser profile can see every record, and clearing browser data erases it. The bundled sample data uses fictional student IDs. Do not enter real student names. A school rollout would need district-approved sign-in, teacher-only access, a privacy impact assessment under Alberta's FOIP Act, and Canadian server storage with retention rules.
+
+**Classroom version:** students sign in with their school Google account. The server returns only a student's own records and rejects student changes to scores, overrides, oral checks or other students' work. Get school/district approval before using it with real students; see the note in [classroom/SETUP.md](classroom/SETUP.md).
 
 ## Still to verify
 

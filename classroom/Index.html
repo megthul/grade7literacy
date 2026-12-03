@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_top">
+<title>Rootwork Literacy Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+/* VOICE everyday: calm studio for 12–13 year olds, nothing childish
+   IDEA a word workshop: morphemes are coloured tiles you snap together
+   PICTURE the live word build (tiles + word sum) and, for teachers, the class-by-skill grid
+   COLOUR white ground, ink, prefix coral, base blue, suffix green, root violet, one yellow highlight
+   TYPE Lexend throughout (designed for reading ease), weight contrast for titles
+   LAYOUT one centred work card for students; teacher tabs over a full-width grid, drawer on click */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ff,#100c1d);--card:light-dark(#ffffff,#1a1530);--bg2:light-dark(#efeafd,#221c3b);--line:light-dark(#ddd5f5,#332a52);
+--ink:light-dark(#17102e,#f4f0ff);--soft:light-dark(#5c5479,#b3a9d6);
+--pri:light-dark(#5b3cf5,#8f7bff);
+--pre:light-dark(#e8336b,#ff5c8d);--base:light-dark(#1f6bf0,#4d8dff);--suf:light-dark(#08916f,#13b98e);--root:light-dark(#d9480f,#f76707);
+--hi:#c6f432;--hiInk:#17102e;
+--need:light-dark(#e6e8ef,#2a2e3a);--needInk:light-dark(#4a5064,#b9bfd0);
+--learn:light-dark(#ffe1d6,#4a2418);--learnInk:light-dark(#9a2f12,#ffb59e);
+--ready:light-dark(#dde4ff,#1f2a5a);--readyInk:light-dark(#1d36b0,#aebcff);
+--secure:light-dark(#d4f3e6,#123d2e);--secureInk:light-dark(#0b6a4b,#8ee6c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}
+.modes{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.modes button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:500}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}h3{font-size:18px}
+p{margin:.3em 0 .8em}
+.muted{color:var(--soft)}
+.small{font-size:13.5px}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-weight:600;min-height:44px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:14px;border-radius:9px}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.modes button:focus-visible,.tab:focus-visible,.cellbtn:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],input[type=number],input[type=date],select,textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-size:16px}
+/* student */
+.stage{max-width:760px;margin:0 auto;padding-block:28px 60px}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:16px}
+.who button{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:16px 12px;font-weight:600;text-align:left}
+.who button:hover{border-color:var(--base)}
+.who small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.mission{border-radius:20px;background:var(--base);color:#fff;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.mission h2{color:#fff}.mission p{color:#e6eaff}
+.mission .btn{background:#fff;color:#1b2a8f;border-color:#fff}
+@media(max-width:600px){.mission{grid-template-columns:1fr}}
+.path{display:grid;gap:8px;margin-top:22px}
+.path div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:12px}
+.prog{height:8px;background:var(--bg2);border-radius:8px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--base);transition:width .2s}
+.phase{display:inline-block;font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg2);margin-bottom:10px}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);background:var(--bg)}
+.q{font-size:20px;font-weight:600;line-height:1.35;margin-bottom:14px}
+.ctx{background:var(--bg2);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:17px}
+.opts{display:grid;gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:13px 16px;text-align:left;font-size:17px;min-height:48px}
+.opt:hover{border-color:var(--base)}
+.opt.sel{border-color:var(--base);background:var(--ready)}
+.opt.right{border-color:var(--suf);background:var(--secure)}
+.opt.wrong{border-color:var(--pre);background:var(--learn)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg2)}
+.fb.ok{background:var(--secure);color:var(--secureInk)}
+.fb.no{background:var(--learn);color:var(--learnInk)}
+.hint{margin-top:12px;padding:10px 14px;border-left:4px solid var(--hi);background:var(--bg2);border-radius:0 10px 10px 0}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+/* tiles */
+.tile{display:inline-flex;align-items:center;border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:19px;color:#fff;background:var(--base);min-height:46px;margin:4px}
+.tile.prefix{background:var(--pre)}.tile.suffix{background:var(--suf)}.tile.root{background:var(--root)}
+.tile.used{opacity:.25}
+.tray{min-height:72px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tray.over{border-color:var(--base)}
+.tray .plus{font-size:22px;color:var(--soft);margin:0 2px}
+.tray .ph{color:var(--soft);padding:8px}
+.sum{font-size:22px;font-weight:600;margin:10px 0}
+.lab{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;align-items:center;margin:14px 0}
+.lab .k{font-size:14px;color:var(--soft);font-weight:500}
+.syl{font-size:24px;font-weight:600;letter-spacing:.02em}
+.syl span{border-bottom:3px solid var(--hi);padding:0 2px}
+.syl b{color:var(--soft);font-weight:400;margin:0 4px}
+@media(max-width:520px){.lab{grid-template-columns:1fr}.lab .k{margin-top:6px}}
+.points{margin:10px 0 0;padding-left:20px}
+.points li{margin:4px 0}
+.passage{font-size:17px;line-height:1.65;background:var(--bg2);padding:16px 18px;border-radius:14px}
+.passage h3{font-size:16px}
+.dict{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.spk{display:inline-flex;gap:8px;align-items:center}
+.spk svg{width:20px;height:20px}
+.big-in{width:100%;font-size:22px !important;padding:12px 14px !important;letter-spacing:.03em}
+/* teacher */
+.tbar{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-top:10px}
+.tab{border:0;background:none;padding:10px 14px;font-weight:500;color:var(--soft);border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--base)}
+.tpane{padding-block:22px 60px}
+.note{font-size:13.5px;color:var(--soft);background:var(--bg2);border-radius:10px;padding:8px 12px;margin-bottom:16px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:14px 0 18px}
+.figs div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.figs b{display:block;font-size:28px;line-height:1.1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+th{font-weight:600;font-size:13.5px;color:var(--soft)}
+.grid th.l{min-width:120px}
+.grid td{padding:6px}
+.cellbtn{border:0;background:none;padding:0;width:100%;text-align:left;border-radius:8px}
+.tri{display:flex;gap:3px}
+.tri span{flex:1;min-width:26px;text-align:center;font-size:12.5px;font-weight:600;border-radius:6px;padding:5px 0}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.s-need{background:var(--need);color:var(--needInk)}.s-learn{background:var(--learn);color:var(--learnInk)}.s-ready{background:var(--ready);color:var(--readyInk)}.s-secure{background:var(--secure);color:var(--secureInk)}
+.flag{font-size:11px;vertical-align:super;margin-left:2px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:7px 12px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.drawer{position:fixed;inset:0;background:color-mix(in srgb,#000 40%,transparent);display:flex;justify-content:flex-end;z-index:20}
+.drawer>div{background:var(--bg);width:min(720px,100%);height:100%;overflow:auto;padding:22px max(20px,env(safe-area-inset-right,0px)) 40px 22px;border-left:1px solid var(--line)}
+.rec{border-left:4px solid var(--base);background:var(--bg2);padding:12px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ok{color:var(--suf);font-weight:700}.no{color:var(--pre);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end}
+.form label{font-size:13px;color:var(--soft);display:grid;gap:3px}
+textarea{width:100%;min-height:140px;font-size:13px;font-family:ui-monospace,monospace}
+.future td{color:var(--soft)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+@media(max-width:600px){th,td{padding:6px 5px;font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12.5px}}
+@media print{header.top,.tbar,.noprint{display:none}}
+/* teen skin: chunky display type, sticker cards, hard shadows */
+h1,h2,.brand,.mission h2{font-family:Unbounded,Lexend,system-ui,sans-serif;font-weight:700}
+h1{font-size:clamp(26px,3.6vw,38px)}h2{font-size:clamp(20px,2.6vw,26px)}
+header.top{background:var(--card)}
+.brand{font-size:19px}
+.card,.who button,.box,.path div{background:var(--card)}
+.stage .card{border:2px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--pri)}
+.btn{background:var(--hi);color:var(--hiInk);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:14px;transition:transform .08s,box-shadow .08s}
+.btn:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+.btn.sm{box-shadow:2px 2px 0 var(--ink)}
+.modes button[aria-pressed=true]{background:var(--pri);color:#fff}
+.who button{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:17px;transition:transform .08s}
+.who button:hover{transform:translate(-2px,-2px);border-color:var(--ink);box-shadow:6px 6px 0 var(--pri)}
+.who .dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.mission{position:relative;overflow:hidden;background:linear-gradient(130deg,#5b3cf5 0%,#1f6bf0 55%,#0fb5c9 100%);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:24px;padding:26px 26px 26px}
+.mission>div{position:relative;z-index:1}
+.mission .eyebrowless{display:inline-block;background:var(--hi);color:var(--hiInk);border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px;margin-bottom:10px}
+.mission .btn{background:var(--hi);color:var(--hiInk);border-color:var(--ink)}
+.mission svg.deco{position:absolute;right:-20px;bottom:-26px;width:260px;height:170px;opacity:.95;z-index:0}
+@media(max-width:600px){.mission svg.deco{opacity:.35}}
+.prog{height:12px;border:2px solid var(--ink);background:var(--card)}
+.prog i{background:linear-gradient(90deg,var(--pri),var(--base),var(--suf))}
+.phase{background:var(--hi);color:var(--hiInk);border:1.5px solid var(--ink)}
+.opt{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--line);background:var(--card);border-radius:14px;font-weight:500}
+.opt:hover{border-color:var(--pri);box-shadow:3px 3px 0 var(--pri)}
+.tile{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:12px;font-family:Lexend,system-ui,sans-serif}
+.tile.used{box-shadow:none}
+.tray{background:var(--bg2);border-color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:480px){.stats b{font-size:20px}.stats div{font-size:13px;padding:10px}}
+.stats div{border:2px solid var(--ink);border-radius:16px;padding:12px 14px;background:var(--card)}
+.stats b{display:block;font-family:Unbounded,Lexend,sans-serif;font-size:26px}
+.why{margin:8px 0 0;padding-left:18px;font-size:13.5px}
+.why li{margin:2px 0}
+.dgrid td,.dgrid th{text-align:center}
+.dgrid td:first-child,.dgrid th:first-child{text-align:left}
+</style>
+</head><body>
+
+<header class="top wrap">
+  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="9" width="10" height="16" rx="3" fill="var(--pre)"/><rect x="12" y="9" width="11" height="16" rx="3" fill="var(--base)"/><rect x="24" y="9" width="9" height="16" rx="3" fill="var(--suf)"/></svg>Rootwork</div>
+  <span class="muted small" id="who">Grade 7 word study</span><span class="small" id="sync" aria-live="polite"></span>
+  <div class="modes" role="group" aria-label="View">
+    <button id="mStudent" aria-pressed="false">Try as student</button>
+    <button id="mTeacher" aria-pressed="true">Teacher</button>
+  </div>
+</header>
+<main id="app"></main>
+<div id="drawer"></div>
+
+<script>
+{
+/* ============ CONTENT ============ */
+// Item types: sound (decoding, silent), syl (decoding: syllables to read), dict (spelling), build (morphology; +spelling when `final` is typed), mc (strand given)
+const LESSONS=[
+{id:'L1',short:'oo, ew, ue, ui',title:'oo, ew, ue, ui — and the -ed suffix',ufli:'Aligned to skills in UFLI Lessons 89–91',unit:'Other vowel teams',
+ morph:'-ed: one spelling, three sounds · re- and un-',
+ goal:'Read and spell words with oo, ew, ue and ui, and see how -ed keeps one spelling.',
+ ex:{word:'overlooked',syl:['o','ver','looked'],mor:[['over','base'],['look','base'],['-ed','suffix']],
+  points:['<b>oo</b> has two sounds: short /oo/ in <i>book</i> and long /ū/ in <i>moon</i>. Try one; if it isn\'t a real word, try the other.','<b>ew</b> and <b>ue</b> often spell /ū/ at the end (<i>new, blue</i>). <b>ui</b> spells it in the middle (<i>fruit</i>).','<b>-ed</b> is one morpheme. It can sound like /t/ (looked), /d/ (chewed) or /ĕd/ (suited), but it is always spelled <b>ed</b>.'],
+  sums:[['re-','view','review'],['look','-ed','looked'],['un-','true','untrue']]},
+ ex2:{word:'rescued',syl:['res','cued'],mor:[['rescue','base'],['-ed','suffix']],
+  points:['Read it in syllables: res · cued. The <b>ue</b> says /ū/.','Understand it in morphemes: rescue + ed. The base ends in e, so only <b>d</b> shows, but the suffix is still -ed.','Sort by sound, spell the same: hooked /t/ · glued /d/ · suited /ĕd/.'],
+  sums:[['hook','-ed','hooked'],['glue','-ed','glued'],['suit','-ed','suited']]},
+ reteach:'5 min: Two-column card sort, book vs. moon. Students say each oo word both ways and keep the real one. Then write hook+ed, glue+ed, suit+ed on the board: say each ending (/t/ /d/ /ĕd/), underline the shared spelling. Dictate 3 fresh words: hooked, fruit, renew.',
+ tagReteach:{'ed-as-t':'Reteach how -ed can sound like /t/ after sounds like /k/, /p/, /s/ (looked, hoped, missed) but is still spelled ed. Have students say the word, then write the base and add -ed as a separate tile.','vowel-team':'Reteach the /ū/ spellings with a position chart: ew/ue at the end, ui in the middle, oo anywhere.'},
+ rev:{t:'dict',w:'explain',s:'Can you explain the result?',tags:{explane:'gap-long-vowel',explian:'gap-long-vowel'},gapNote:'long vowel team ai (pre-Lesson 89)'},
+ guided:[
+  {t:'sound',q:'Which word has the same <b>oo</b> sound as <i>book</i>?',o:['stood','spoon','tooth'],a:0,h:'Say book. Try each word with short /oo/. Which one sounds right?',fb:'Stood has short /oo/, like book.'},
+  {t:'build',q:'Build the word that means <b>to view again</b>.',tiles:['re-','view','un-','-ed'],ans:['re-','view'],h:'re- means again.',fb:'re- + view → review.'},
+  {t:'dict',w:'chewed',s:'The puppy chewed my shoelace.',h:'Base: chew (ew). Add -ed, even though it sounds like /d/.',fb:'chew + ed → chewed.'},
+  {t:'mc',ctx:'The team <b>reviewed</b> the results before posting them.',q:'What does <i>reviewed</i> mean here?',o:['looked at again carefully','saw for the first time','refused to look at'],a:0,h:'re- = again. -ed = it already happened.',fb:'re- (again) + view + -ed (past).'}],
+ A:[
+  {t:'sound',q:'Which word has the same vowel sound as the <b>oo</b> in <i>moon</i>?',o:['smooth','wool','hood'],a:0,fb:'Smooth has long /ū/.'},
+  {t:'sound',q:'In which word does <b>ui</b> say /ū/?',o:['fruit','build','quick'],a:0,fb:'In fruit, ui says /ū/. In build and quick, it does not.'},
+  {t:'syl',q:'Break <b>cartoonist</b> into syllables to read it.',o:['car·toon·ist','cart·oon·ist','ca·rtoo·nist'],a:0},
+  {t:'dict',w:'looked',s:'She looked at the forecast twice.',tags:{lookt:'ed-as-t'}},
+  {t:'dict',w:'statue',s:'The statue stood in the park.',tags:{statu:'vowel-team',statew:'vowel-team',statoo:'vowel-team'}},
+  {t:'dict',w:'cruise',s:'The ship began its cruise.',tags:{cruze:'vowel-team',crews:'homophone',cruse:'vowel-team'}},
+  {t:'build',q:'Build the word that means <b>not true</b>.',tiles:['un-','true','re-','-ly'],ans:['un-','true']},
+  {t:'mc',q:'What does <b>-ed</b> tell you in <i>glued</i>?',o:['it already happened','there is more than one','do it again'],a:0},
+  {t:'mc',q:'Which split shows the <b>morphemes</b> (meaning parts) of <i>renewed</i>?',o:['re + new + ed','re·newed','ren + ewed'],a:0,fb:'re·newed is the syllable split, for reading. re + new + ed shows meaning.'}],
+ B:[
+  {t:'sound',q:'Which word has the same <b>oo</b> sound as <i>book</i>?',o:['crook','scoop','spool'],a:0},
+  {t:'sound',q:'In which word does <b>ue</b> say /ū/?',o:['clue','guess','queen'],a:0},
+  {t:'syl',q:'Break <b>overlooked</b> into syllables to read it.',o:['o·ver·looked','ov·erl·ooked','o·verlo·oked'],a:0},
+  {t:'dict',w:'booked',s:'We booked the gym for Friday.',tags:{bookt:'ed-as-t'}},
+  {t:'dict',w:'rescued',s:'The crew rescued a stray cat.',tags:{rescude:'ed-as-d',rescud:'ed-as-d',rescooed:'vowel-team'}},
+  {t:'dict',w:'threw',s:'She threw the ball to first base.',tags:{through:'homophone',thru:'vowel-team',throo:'vowel-team'}},
+  {t:'build',q:'Build the word that means <b>to view before</b> it comes out.',tiles:['pre-','view','re-','-ed'],ans:['pre-','view']},
+  {t:'mc',q:'In <i>untrue</i>, what does <b>un-</b> do?',o:['makes it mean "not true"','makes it past tense','means "very true"'],a:0},
+  {t:'mc',ctx:'The app asks you to <b>renew</b> your password.',q:'<i>Renew</i> means:',o:['make new again','delete forever','make longer'],a:0}],
+ C:[
+  {t:'sound',q:'Which word has the same <b>oo</b> sound as <i>stood</i>?',o:['hood','moon','food'],a:0},
+  {t:'sound',q:'In which word does <b>ew</b> say /ū/?',o:['crew','sew','sewn'],a:0},
+  {t:'dict',w:'hooked',s:'The hiker hooked her bag on a branch.',tags:{hookt:'ed-as-t'}},
+  {t:'dict',w:'fruit',s:'Pack some fruit for lunch.',tags:{froot:'vowel-team',frute:'vowel-team'}},
+  {t:'dict',w:'renew',s:'Renew your library books online.',tags:{renoo:'vowel-team',renue:'vowel-team'}},
+  {t:'mc',q:'In <i>rechecked</i>, which part means "again"?',o:['re-','check','-ed'],a:0}],
+ passage:{title:'News brief: Garden crew grows fruit indoors',text:'The school garden crew set a new goal this fall: grow fruit indoors. They booked the science lab, viewed tutorials, and rescued old pots from the recycling bin. By November the crew had two blueberry bushes. "It\'s no fluke," said their coach. "We reviewed the data every week."'},
+ transfer:[
+  {t:'mc',strand:'morph',q:'What does <i>reviewed the data</i> tell you the crew did?',o:['looked at the data again and again','looked at it only once','threw the data away'],a:0},
+  {t:'sound',q:'Which word from the brief ends in -ed that sounds like /t/?',o:['booked','viewed','rescued'],a:0}]},
+
+{id:'L2',short:'ea as /ĕ/',title:'ea that says /ĕ/ — the heal, health family',ufli:'Aligned to a skill in UFLI Lesson 94',unit:'Other vowel teams',
+ morph:'Meaning keeps spelling: heal → health, mean → meant',
+ goal:'Read and spell ea words that say /ĕ/, and use word families to remember why.',
+ ex:{word:'unhealthy',syl:['un','health','y'],mor:[['un-','prefix'],['heal','base'],['-th','suffix'],['-y','suffix']],
+  points:['<b>ea</b> usually says /ē/ (heal). In some words it says /ĕ/ (health, bread).','When you read an ea word, try /ē/ first. If it isn\'t a real word, try /ĕ/.','<b>Meaning beats sound.</b> Health keeps ea because it comes from heal. Meant comes from mean. Pleasant comes from please.'],
+  sums:[['heal','-th','health'],['un-','health','-y'],['please','-ant','pleasant']]},
+ ex2:{word:'dealt',syl:['dealt'],mor:[['deal','base'],['-t','suffix']],
+  points:['Dealt is one syllable. ea says /ĕ/.','Dealt is deal + t (past). The ea stays to show the family.','Pairs to remember: mean/meant, dream/dreamt, breathe/breath.'],
+  sums:[['deal','-t','dealt'],['mean','-t','meant'],['wealth','-y','wealthy']]},
+ reteach:'5 min: Two columns, ea /ē/ (heal, mean, deal, please) vs. ea /ĕ/ (health, meant, dealt, pleasant). Draw arrows between family pairs. Say: "Same family, same spelling, different sound." Students read the pairs aloud (log an oral check for anyone ready). Dictate: wealth, ready, sweater.',
+ tagReteach:{'vowel-team-ea':'Reteach that /ĕ/ can be spelled ea in families such as heal/health, using a family web before dictation.'},
+ rev:{t:'dict',w:'glued',s:'We glued the poster to the wall.',tags:{glude:'ed-as-d',glooed:'vowel-team'}},
+ guided:[
+  {t:'sound',q:'In which word does <b>ea</b> say /ĕ/?',o:['bread','bead','steam'],a:0,h:'Try /ĕ/ in each. Which one is a real word?',fb:'Bread: ea says /ĕ/.'},
+  {t:'build',q:'Build the word that means <b>not healthy</b>.',tiles:['un-','health','-y','-ful'],ans:['un-','health','-y'],h:'Three tiles: not + health + the suffix that makes a describing word.',fb:'un- + health + -y → unhealthy.'},
+  {t:'dict',w:'weather',s:'Check the weather before the field trip.',tags:{wether:'vowel-team-ea',whether:'homophone'},h:'Same ea as in bread.',fb:'weather: w-ea-th-er.'},
+  {t:'mc',q:'<i>Pleasant</i> is in the same word family as:',o:['please','plant','peasant'],a:0,h:'Which word shares the meaning and the ea?',fb:'please → pleasant: the family keeps ea.'}],
+ A:[
+  {t:'sound',q:'In which word does <b>ea</b> say /ĕ/?',o:['thread','treat','scream'],a:0},
+  {t:'sound',q:'In which word does <b>ea</b> say /ē/?',o:['heap','head','dead'],a:0},
+  {t:'syl',q:'Break <b>feathery</b> into syllables to read it.',o:['feath·er·y','fe·ath·ery','fea·the·ry'],a:0},
+  {t:'dict',w:'health',s:'Sleep is important for your health.',tags:{helth:'vowel-team-ea',heath:'other'}},
+  {t:'dict',w:'instead',s:'Walk instead of taking the bus.',tags:{insted:'vowel-team-ea'}},
+  {t:'dict',w:'meant',s:'That is not what I meant.',tags:{ment:'vowel-team-ea',meent:'vowel-team-ea'}},
+  {t:'mc',q:'Which word is in the same family as <i>heal</i>?',o:['health','heat','help'],a:0},
+  {t:'build',q:'Build the word that means <b>having a lot of wealth</b>.',tiles:['wealth','-y','-ful','un-'],ans:['wealth','-y']},
+  {t:'mc',ctx:'A <b>healthy</b> ecosystem has many species.',q:'<i>Healthy</i> means:',o:['in good condition','very large','dangerous'],a:0}],
+ B:[
+  {t:'sound',q:'In which word does <b>ea</b> say /ĕ/?',o:['sweat','seat','sneak'],a:0},
+  {t:'sound',q:'Which word does <b>not</b> have ea saying /ĕ/?',o:['beach','breath','ready'],a:0},
+  {t:'syl',q:'Break <b>already</b> into syllables to read it.',o:['al·read·y','a·lrea·dy','alr·ead·y'],a:0},
+  {t:'dict',w:'breath',s:'Take a deep breath.',tags:{breth:'vowel-team-ea',breathe:'related-word'}},
+  {t:'dict',w:'heavy',s:'The backpack was heavy.',tags:{hevy:'vowel-team-ea',hevvy:'vowel-team-ea'}},
+  {t:'dict',w:'spread',s:'The news spread quickly.',tags:{spred:'vowel-team-ea'}},
+  {t:'build',q:'Build the word that means <b>not pleasant</b>.',tiles:['un-','pleasant','-ly','dis-'],ans:['un-','pleasant']},
+  {t:'mc',q:'<i>Dealt</i> comes from which base?',o:['deal','dent','delta'],a:0},
+  {t:'mc',q:'In <i>unhealthy</i>, which part means "not"?',o:['un-','health','-y'],a:0}],
+ C:[
+  {t:'sound',q:'In which word does <b>ea</b> say /ĕ/?',o:['wealth','wheat','weak'],a:0},
+  {t:'sound',q:'In which word does <b>ea</b> say /ĕ/?',o:['meadow','meal','mean'],a:0},
+  {t:'dict',w:'wealth',s:'Wealth is not the same as happiness.',tags:{welth:'vowel-team-ea'}},
+  {t:'dict',w:'pleasant',s:'It was a pleasant surprise.',tags:{plesant:'vowel-team-ea',plesent:'vowel-team-ea'}},
+  {t:'dict',w:'sweat',s:'Wipe the sweat from your face.',tags:{swet:'vowel-team-ea'}},
+  {t:'mc',q:'Which pair is a word family?',o:['mean / meant','mean / meat','men / meant'],a:0}],
+ passage:{title:'Science result: Do plants like music?',text:'Our class tested whether plants grow better with music. After four weeks, the plants that heard music were not much healthier than the others. The difference was small, so we can\'t say music has a real effect. Instead, we need more trials with more plants.'},
+ transfer:[
+  {t:'mc',strand:'morph',q:'<i>Healthier</i> means:',o:['more healthy','less healthy','not healthy'],a:0},
+  {t:'mc',strand:'morph',q:'Why is <i>health</i> spelled with ea even though it says /ĕ/?',o:['it comes from heal','it is a mistake in English','it rhymes with teeth'],a:0}]},
+
+{id:'L3',short:'oi, oy, ou, ow',title:'Diphthongs oi, oy, ou, ow — with -ment and -able',ufli:'Aligned to skills in UFLI Lessons 95–96',unit:'Diphthongs and silent letters',
+ morph:'Bases keep their spelling: enjoy → enjoyable, employ → employment',
+ goal:'Read and spell oi/oy and ou/ow, and keep the base spelling when you add a suffix.',
+ ex:{word:'disappointment',syl:['dis','ap','point','ment'],mor:[['dis-','prefix'],['appoint','base'],['-ment','suffix']],
+  points:['<b>oi</b> and <b>ou</b> usually sit inside a word (coin, loud). <b>oy</b> and <b>ow</b> usually sit at the end (toy, now).','When you add a suffix, the base keeps its spelling: enjoy + able → enjoy<b>able</b>. The oy stays oy.','<b>ow</b> can also say /ō/ (snow). Try /ow/ first; if it isn\'t a word, try /ō/.'],
+  sums:[['enjoy','-able','enjoyable'],['employ','-ment','employment'],['dis-','appoint','disappoint']]},
+ ex2:{word:'powerless',syl:['pow','er','less'],mor:[['power','base'],['-less','suffix']],
+  points:['Read it: pow · er · less. ow says /ow/.','Understand it: power + less = without power.','Same idea: loud + ly → loudly. The ou stays.'],
+  sums:[['power','-less','powerless'],['loud','-ly','loudly'],['annoy','-ance','annoyance']]},
+ reteach:'5 min: Position chart: oi/ou (inside) vs. oy/ow (end of a word or base). Build enjoy → enjoyable and employ → employment with tiles. Ask: "The oy is in the middle now. Why is it still oy?" (The base keeps its spelling.) Dictate: soil, royal, mountain.',
+ tagReteach:{'oi-oy-position':'Reteach the position rule (oi inside, oy at the end of a base) and show that suffixes don\'t move the base spelling.','ou-ow':'Reteach ou (inside) vs. ow (end, or before final n/l), then sort 8 words.'},
+ rev:{t:'dict',w:'ready',s:'Are you ready to start?',tags:{redy:'vowel-team-ea',reddy:'vowel-team-ea'}},
+ guided:[
+  {t:'sound',q:'Which word has the same sound as <b>oy</b> in <i>boy</i>?',o:['avoid','snow','open'],a:0,h:'oy and oi make the same sound.',fb:'avoid: oi says /oi/.'},
+  {t:'build',q:'Build the word for <b>the act of employing</b> people.',tiles:['employ','-ment','-er','un-'],ans:['employ','-ment'],h:'-ment turns an action into a thing.',fb:'employ + -ment → employment.'},
+  {t:'dict',w:'loudly',s:'Speak loudly so the back row can hear.',tags:{lowdly:'ou-ow',loudley:'other'},h:'Base: loud (ou inside the word), then -ly.',fb:'loud + ly → loudly.'},
+  {t:'mc',q:'Why does <i>enjoyable</i> use <b>oy</b>, not oi?',o:['oy ends the base enjoy, and the base keeps its spelling','the suffix changes oi to oy','oi never appears in long words'],a:0,h:'Find the base first.',fb:'enjoy + able. The base keeps oy.'}],
+ A:[
+  {t:'sound',q:'Which word has the <b>ow</b> sound in <i>cow</i> (not <i>snow</i>)?',o:['crowd','grown','blown'],a:0},
+  {t:'syl',q:'Break <b>avoidance</b> into syllables to read it.',o:['a·void·ance','av·oid·ance','avo·id·ance'],a:0},
+  {t:'sound',q:'Which word has the /oi/ sound?',o:['moisture','mouse','motion'],a:0},
+  {t:'dict',w:'voice',s:'Use your speaking voice.',tags:{voyce:'oi-oy-position',voise:'other'}},
+  {t:'dict',w:'employ',s:'Stores employ more staff in December.',tags:{emploi:'oi-oy-position',imploy:'other'}},
+  {t:'dict',w:'account',s:'Open an account to save money.',tags:{acount:'other',accownt:'ou-ow',acownt:'ou-ow'}},
+  {t:'build',q:'Build the word that means <b>let down because something didn\'t happen</b>.',tiles:['dis-','appoint','-ed','-ment','re-'],ans:['dis-','appoint','-ed']},
+  {t:'mc',q:'In <i>powerless</i>, what does <b>-less</b> mean?',o:['without','more','again'],a:0},
+  {t:'mc',ctx:'The town council <b>announced</b> a new bike lane.',q:'<i>Announced</i> means:',o:['told the public officially','kept it secret','built it'],a:0}],
+ B:[
+  {t:'sound',q:'Which word has the same sound as <b>ou</b> in <i>loud</i>?',o:['sprout','soup','touch'],a:0},
+  {t:'sound',q:'Which word has /oi/ spelled <b>oy</b>?',o:['loyal','lion','lower'],a:0},
+  {t:'syl',q:'Break <b>employment</b> into syllables to read it.',o:['em·ploy·ment','emp·loy·ment','e·mpl·oyment'],a:0},
+  {t:'dict',w:'destroy',s:'Floods can destroy roads.',tags:{destroi:'oi-oy-position'}},
+  {t:'dict',w:'drowsy',s:'The medicine made him drowsy.',tags:{drousy:'ou-ow',drowzy:'other'}},
+  {t:'dict',w:'boil',s:'Bring the water to a boil.',tags:{boyl:'oi-oy-position'}},
+  {t:'build',q:'Build the word that means <b>able to be enjoyed</b>.',tiles:['enjoy','-able','-ment','un-'],ans:['enjoy','-able']},
+  {t:'mc',q:'In <i>employer</i>, <b>-er</b> means:',o:['a person who does it','more','again'],a:0},
+  {t:'mc',q:'Which word is in the same family as <i>point</i>?',o:['disappoint','poison','joint'],a:0}],
+ C:[
+  {t:'sound',q:'Which word has the /ow/ sound spelled <b>ou</b>?',o:['cloudy','could','cousin'],a:0},
+  {t:'syl',q:'Break <b>appointment</b> into syllables to read it.',o:['ap·point·ment','app·oin·tment','a·ppoint·ment'],a:0},
+  {t:'dict',w:'noisy',s:'The cafeteria was noisy.',tags:{noysy:'oi-oy-position',noizy:'other'}},
+  {t:'dict',w:'allowance',s:'Her allowance is ten dollars a week.',tags:{alouance:'ou-ow',alowance:'other'}},
+  {t:'dict',w:'enjoyment',s:'Music adds to our enjoyment.',tags:{enjoiment:'oi-oy-position'}},
+  {t:'mc',q:'In <i>employment</i>, the base is:',o:['employ','ploy','ment'],a:0}],
+ passage:{title:'Local news: Library adds a quiet hour',text:'The city library announced a new "Quiet Hour" for students. Noise from crowds after school had become a common complaint. Staff will avoid booking loud events from 3:30 to 4:30. Many students said the change was enjoyable and long overdue.'},
+ transfer:[
+  {t:'mc',strand:'morph',q:'<i>Enjoyable</i> means:',o:['able to be enjoyed','not enjoyed','full of joy forever'],a:0},
+  {t:'sound',q:'Which word from the brief has the same vowel sound as <i>crowd</i>?',o:['announced','avoid','overdue'],a:0}]},
+
+{id:'L4',short:'Prefixes + suffixes',title:'Prefixes un-, re-, dis-, pre- and suffixes -ful, -less, -ly',ufli:'Aligned to skills in UFLI Lessons 101–105',unit:'Suffixes and prefixes',
+ morph:'Real prefix test · suffixes change the job a word does',
+ goal:'Find real prefixes and suffixes, and explain what each one changes.',
+ ex:{word:'unhelpful',syl:['un','help','ful'],mor:[['un-','prefix'],['help','base'],['-ful','suffix']],
+  points:['A <b>prefix</b> changes meaning: un- (not), re- (again), dis- (opposite), pre- (before). It never changes the base spelling: un + natural → un<b>n</b>atural.','A <b>suffix</b> often changes the word\'s job: care (thing) → careful (describes) → carefully (how).','<b>Real prefix test:</b> cover it. Is what\'s left a real base that connects to the meaning? re+write yes. re+ady no.'],
+  sums:[['un-','help','-ful'],['care','-less','-ly'],['dis-','agree','disagree']]},
+ ex2:{word:'reliable',syl:['re','li','a','ble'],mor:[['rely','base'],['-able','suffix']],
+  points:['Syllables and morphemes don\'t always line up. Re·li·a·ble starts with the syllable "re", but re- is <b>not</b> a prefix here.','The base is rely. Cover "re": "liable" doesn\'t mean "again".','Syllables help you read it. Morphemes help you understand it.'],
+  sums:[['re-','write','rewrite'],['pre-','heat','preheat'],['hope','-less','hopeless']]},
+ reteach:'5 min: "Real prefix?" sort with 8 cards (rewrite, ready, unkind, uncle, disconnect, dish, preview, press). Cover the prefix: is the rest a related base? Then stack suffixes: help → helpful → helpfully → unhelpfully. Students name what each piece changes.',
+ tagReteach:{'prefix-double-letter':'Show that a prefix never changes the base: un + natural keeps both n\'s, dis + appear keeps one s.','ful-one-l':'Reteach: the suffix -ful has one l (hopeful), even though the word full has two.'},
+ rev:{t:'sound',q:'Which word has the /oi/ sound?',o:['poison','polish','prison'],a:0},
+ guided:[
+  {t:'mc',q:'In which word is <b>un-</b> a real prefix?',o:['unfair','uncle','under'],a:0,h:'Cover "un". Is what\'s left a real word that connects?',fb:'un + fair = not fair.'},
+  {t:'build',q:'Build the word that means <b>in a way that shows no care</b>.',tiles:['care','-less','-ly','-ful','un-'],ans:['care','-less','-ly'],h:'without care = care + less. "In a way" = -ly.',fb:'care + less + ly → carelessly.'},
+  {t:'dict',w:'unnatural',s:'Bright blue bananas look unnatural.',tags:{unatural:'prefix-double-letter'},h:'un + natural. The prefix doesn\'t change the base, so you get two n\'s.',fb:'un + natural → unnatural.'},
+  {t:'syl',q:'Break <b>preheated</b> into syllables to read it.',o:['pre·heat·ed','preh·eat·ed','pr·ehea·ted'],a:0,h:'Find the vowel sounds first: pre, heat, ed.',fb:'pre · heat · ed.'}],
+ A:[
+  {t:'syl',q:'Break <b>disagreement</b> into syllables to read it.',o:['dis·a·gree·ment','di·sag·ree·ment','disa·gr·eement'],a:0},
+  {t:'syl',q:'Break <b>unhelpful</b> into syllables to read it.',o:['un·help·ful','unh·elp·ful','u·nhel·pful'],a:0},
+  {t:'mc',strand:'dec',q:'How many syllables are in <b>restlessly</b>?',o:['3','2','4'],a:0},
+  {t:'dict',w:'disappear',s:'The fog will disappear by noon.',tags:{dissappear:'prefix-double-letter',disapear:'other'}},
+  {t:'dict',w:'hopeful',s:'The coach felt hopeful about the season.',tags:{hopefull:'ful-one-l',hopful:'other'}},
+  {t:'dict',w:'preview',s:'Watch the preview first.',tags:{previue:'vowel-team',preveiw:'other'}},
+  {t:'mc',q:'In which word is <b>re-</b> a prefix meaning "again"?',o:['reread','ready','real'],a:0},
+  {t:'build',q:'Build the word that means <b>the opposite of agree</b>.',tiles:['dis-','agree','un-','-ment'],ans:['dis-','agree']},
+  {t:'mc',ctx:'The scientist was <b>careful</b> to record every result.',q:'<i>Careful</i> means:',o:['full of care','without care','caring again'],a:0}],
+ B:[
+  {t:'syl',q:'Break <b>replacement</b> into syllables to read it.',o:['re·place·ment','rep·lace·ment','repl·ace·ment'],a:0},
+  {t:'mc',strand:'dec',q:'How many syllables are in <b>hopelessly</b>?',o:['3','4','2'],a:0},
+  {t:'syl',q:'Break <b>unfriendly</b> into syllables to read it.',o:['un·friend·ly','unf·riend·ly','un·fri·endly'],a:0},
+  {t:'dict',w:'useful',s:'A map is useful on a hike.',tags:{usefull:'ful-one-l'}},
+  {t:'dict',w:'unlucky',s:'It was an unlucky bounce.',tags:{unlukky:'other',unluckey:'other'}},
+  {t:'dict',w:'dishonest',s:'Copying answers is dishonest.',tags:{disonest:'prefix-double-letter',dishonist:'other'}},
+  {t:'mc',q:'In which word is <b>dis-</b> a prefix?',o:['disconnect','disc','dish'],a:0},
+  {t:'build',q:'Build the word that means <b>to heat before</b>.',tiles:['pre-','heat','re-','-ed'],ans:['pre-','heat']},
+  {t:'mc',ctx:'The coach spoke <b>calmly</b>.',q:'The suffix <b>-ly</b> tells you:',o:['how she spoke','who spoke','when she spoke'],a:0}],
+ C:[
+  {t:'syl',q:'Break <b>unkindly</b> into syllables to read it.',o:['un·kind·ly','unk·ind·ly','u·nkin·dly'],a:0},
+  {t:'mc',strand:'dec',q:'How many syllables are in <b>disagreeable</b>?',o:['5','4','3'],a:0},
+  {t:'dict',w:'careless',s:'One careless mistake cost a point.',tags:{carless:'other',carelees:'other'}},
+  {t:'dict',w:'rewrite',s:'Rewrite the last paragraph.',tags:{rerite:'other',rewright:'other'}},
+  {t:'dict',w:'disagree',s:'It is okay to disagree politely.',tags:{dissagree:'prefix-double-letter'}},
+  {t:'mc',q:'In which word is <b>pre-</b> a prefix meaning "before"?',o:['preview','press','pretty'],a:0}],
+ passage:{title:'Evaluating a source: Two posts about an energy drink',text:'Post A, from the drink company: "Totally harmless! Natural energy! Buy now!" Post B, from a university research team: "In our study, the drink was not harmful in small amounts, but it was unhelpful for sleep. Teens who drank it at night slept about 40 minutes less."'},
+ transfer:[
+  {t:'mc',strand:'morph',q:'<i>Harmless</i> means:',o:['without harm','full of harm','harmed again'],a:0},
+  {t:'mc',strand:'morph',q:'Which post is more trustworthy, and why?',o:['Post B: it reports a downside ("unhelpful") and gives a result','Post A: "harmless" is a strong word','They are equally reliable'],a:0}]},
+
+{id:'L5',short:'Suffix spelling changes',title:'Suffix spelling changes: drop e, y to i',ufli:'Aligned to skills in UFLI Lessons 109–110',unit:'Suffix spelling changes',
+ morph:'Word sums: what changed, and why',
+ goal:'Use word sums to spell words where the base changes when you add a suffix.',
+ ex:{word:'unreliable',syl:['un','re','li','a','ble'],mor:[['un-','prefix'],['rely','base'],['-able','suffix']],
+  points:['<b>rely + able → reliable.</b> The base ends in consonant + y, so y changes to i before the suffix.','<b>hope + ing → hoping.</b> The base ends in e and the suffix starts with a vowel, so the e drops.','<b>hope + ful → hopeful.</b> The suffix starts with a consonant, so nothing changes.','A <i>reliable</i> source is one you can rely on. An <i>unreliable</i> one is not.'],
+  sums:[['rely','-able','reliable'],['hope','-ing','hoping'],['hope','-ful','hopeful']]},
+ ex2:{word:'happiness',syl:['hap','pi','ness'],mor:[['happy','base'],['-ness','suffix']],
+  points:['happy + ness → happiness. Consonant + y: change y to i.','But keep y before -ing: rely + ing → relying (no "ii").','use + able → usable (drop e). use + ful → useful (keep e).'],
+  sums:[['happy','-ness','happiness'],['rely','-ing','relying'],['use','-able','usable']]},
+ reteach:'5 min: One chart, three checks: (1) base ends in e + vowel suffix → drop e (hope → hoping); (2) consonant + y → change y to i, except before -ing (rely → reliable, relying); (3) consonant suffix → no change (hopeful). Mini whiteboards: rely+able, rely+ing, use+ful, use+able. Ask each time: "What changed, and why?"',
+ tagReteach:{'y-not-changed':'Reteach the y to i change with word sums: underline the consonant before y, then rewrite. Contrast with -ing (trying) so students see the exception.','e-not-dropped':'Reteach the drop-e check: does the suffix start with a vowel? Sort 6 sums into "drop e" and "keep e".'},
+ rev:{t:'dict',w:'unhelpful',s:'Shouting is unhelpful.',tags:{unhelpfull:'ful-one-l'}},
+ guided:[
+  {t:'build',q:'Build <b>rely + able</b>, then write the word.',tiles:['rely','-able','un-','-ment'],ans:['rely','-able'],final:'reliable',tags:{relyable:'y-not-changed'},h:'Rely ends in consonant + y. What happens to y before a suffix?',fb:'rely + able → reliable. y changed to i.'},
+  {t:'mc',q:'What changed when <b>hope + ing → hoping</b>?',o:['the e was dropped','a letter was doubled','y changed to i'],a:0,h:'Look at the end of hope.',fb:'The e dropped because -ing starts with a vowel.'},
+  {t:'dict',w:'happiness',s:'Studies on happiness survey hundreds of people.',tags:{happyness:'y-not-changed'},h:'happy + ness. Consonant + y → change y to i.',fb:'happy + ness → happiness.'},
+  {t:'mc',q:'Which word sum is correct for <i>carefully</i>?',o:['care + ful + ly','car + eful + ly','care + fully + y'],a:0,h:'Find the base, then each suffix.',fb:'care + ful + ly. Nothing changes: both suffixes start with a consonant.'}],
+ A:[
+  {t:'syl',q:'Break <b>reliable</b> into syllables to read it.',o:['re·li·a·ble','rel·i·able','reli·ab·le'],a:0},
+  {t:'sound',q:'Which word has the long <b>i</b> sound you hear in <i>rely</i>?',o:['denial','dentist','deliver'],a:0},
+  {t:'syl',q:'Break <b>happily</b> into syllables to read it.',o:['hap·pi·ly','ha·ppil·y','happ·il·y'],a:0},
+  {t:'build',q:'Build <b>value + able</b>, then write the word.',tiles:['value','-able','-ing','un-'],ans:['value','-able'],final:'valuable',tags:{valueable:'e-not-dropped'}},
+  {t:'dict',w:'tried',s:'We tried a new route home.',tags:{tryed:'y-not-changed',tride:'other'}},
+  {t:'dict',w:'hoping',s:'I am hoping for snow.',tags:{hopeing:'e-not-dropped',hopping:'doubled'}},
+  {t:'build',q:'Build <b>deny + al</b>, then write the word.',tiles:['deny','-al','-able','re-'],ans:['deny','-al'],final:'denial',tags:{denyal:'y-not-changed'}},
+  {t:'mc',q:'Why is the e kept in <i>hopeful</i>?',o:['the suffix -ful starts with a consonant','the e is silent','hope is a verb'],a:0},
+  {t:'mc',ctx:'Don\'t quote an <b>unreliable</b> source in your report.',q:'An unreliable source is one that:',o:['you cannot depend on','is very old','has no pictures'],a:0}],
+ B:[
+  {t:'syl',q:'Break <b>variety</b> into syllables to read it.',o:['va·ri·e·ty','var·ie·ty','vari·et·y'],a:0},
+  {t:'syl',q:'Break <b>noisily</b> into syllables to read it.',o:['nois·i·ly','no·isi·ly','noi·sil·y'],a:0},
+  {t:'sound',q:'In which word does <b>y</b> say long i?',o:['deny','berry','gym'],a:0},
+  {t:'build',q:'Build <b>vary + ous</b>, then write the word.',tiles:['vary','-ous','-ing','-ly'],ans:['vary','-ous'],final:'various',tags:{varyous:'y-not-changed'}},
+  {t:'dict',w:'carried',s:'She carried the equipment to the field.',tags:{carryed:'y-not-changed',caried:'other'}},
+  {t:'dict',w:'making',s:'We are making a short video.',tags:{makeing:'e-not-dropped',makking:'doubled'}},
+  {t:'build',q:'Build <b>believe + able</b>, then write the word.',tiles:['believe','-able','un-','-ing'],ans:['believe','-able'],final:'believable',tags:{believeable:'e-not-dropped'}},
+  {t:'mc',q:'What changed in <b>beauty + ful → beautiful</b>?',o:['y changed to i','e was dropped','nothing'],a:0},
+  {t:'mc',q:'Which word means <b>cannot be relied on</b>?',o:['unreliable','reliance','relied'],a:0}],
+ C:[
+  {t:'syl',q:'Break <b>relying</b> into syllables to read it.',o:['re·ly·ing','rel·y·ing','r·ely·ing'],a:0},
+  {t:'sound',q:'In which word does <b>y</b> say long i?',o:['reply','pony','myth'],a:0},
+  {t:'dict',w:'studied',s:'We studied the map before the hike.',tags:{studyed:'y-not-changed',studdied:'doubled'}},
+  {t:'dict',w:'baking',s:'Baking soda reacts with vinegar.',tags:{bakeing:'e-not-dropped'}},
+  {t:'dict',w:'emptiness',s:'The emptiness of the gym felt strange.',tags:{emptyness:'y-not-changed'}},
+  {t:'build',q:'Build <b>rely + ance</b>, then write the word.',tiles:['rely','-ance','-ing','un-'],ans:['rely','-ance'],final:'reliance',tags:{relyance:'y-not-changed'}}],
+ passage:{title:'Evaluating a source: How much sleep do teens need?',text:'Source 1 is a blog post with no author. It says teens are "totally fine" on five hours of sleep. Source 2 is a health agency report, updated last year, that summarizes studies of thousands of teens. It recommends eight to ten hours.'},
+ transfer:[
+  {t:'mc',strand:'morph',q:'Which source is more <i>reliable</i>?',o:['Source 2: it is recent and based on studies','Source 1: it is shorter','Neither one'],a:0},
+  {t:'dict',w:'reliable',s:'Source 2 is more reliable.',tags:{relyable:'y-not-changed',reliabel:'other'}}]},
+
+{id:'L6',short:'Latin roots',title:'Latin roots in school words: rupt, dict, port',ufli:'Extends the affix work in UFLI Lessons 119–128 (UFLI does not teach these roots)',unit:'Additional affixes → roots',
+ morph:'Roots carry the core meaning: rupt = break, dict = say, port = carry',
+ goal:'Use the roots rupt, dict and port to read and understand science and news words.',
+ ex:{word:'unpredictable',syl:['un','pre','dict','a','ble'],mor:[['un-','prefix'],['pre-','prefix'],['dict','root'],['-able','suffix']],
+  points:['A <b>root</b> carries the main meaning but usually can\'t stand alone: <b>rupt</b> = break, <b>dict</b> = say, <b>port</b> = carry.','un + pre + dict + able = "not able to be said before" → you can\'t predict it.','Read big words in syllables. Understand them in morphemes.'],
+  sums:[['e-','rupt','erupt'],['pre-','dict','predict'],['trans-','port','transport']]},
+ ex2:{word:'interruption',syl:['in','ter','rup','tion'],mor:[['inter-','prefix'],['rupt','root'],['-ion','suffix']],
+  points:['inter (between) + rupt (break) + ion (the act of) = breaking in between.','Same root: erupt (break out), disrupt (break apart), rupture (a break).','Same idea for port: export (carry out), import (carry in), portable (can be carried).'],
+  sums:[['inter-','rupt','interrupt'],['ex-','port','export'],['contra-','dict','contradict']]},
+ reteach:'5 min: Root web. Write rupt in the centre; students add words they know (erupt, interrupt, bankrupt) and say "where is the breaking?" in each. Repeat with port. Then students read 5 root words aloud, syllables first (log an oral check), and explain one with "It means... because...".',
+ tagReteach:{},
+ rev:{t:'dict',w:'tried',s:'They tried again after lunch.',tags:{tryed:'y-not-changed'}},
+ guided:[
+  {t:'mc',q:'The root <b>rupt</b> means:',o:['break','carry','say'],a:0,h:'Think of a volcano that erupts.',fb:'rupt = break. Erupt = break out.'},
+  {t:'build',q:'Build the word that means <b>able to be carried</b>.',tiles:['port','-able','trans-','ex-','-ion'],ans:['port','-able'],h:'port = carry. Which suffix means "able to be"?',fb:'port + able → portable.'},
+  {t:'dict',w:'predict',s:'Predict what will happen next.',tags:{predikt:'other',pridict:'other'},h:'pre (before) + dict (say).',fb:'pre + dict → predict.'},
+  {t:'mc',ctx:'The volcano could <b>erupt</b> at any time.',q:'<i>Erupt</i> means:',o:['break out','carry away','speak loudly'],a:0,h:'e- = out. rupt = break.',fb:'e (out) + rupt (break).'}],
+ A:[
+  {t:'syl',q:'Break <b>interruption</b> into syllables to read it.',o:['in·ter·rup·tion','int·er·ru·ption','inte·rru·pt·ion'],a:0},
+  {t:'syl',q:'Break <b>contradict</b> into syllables to read it.',o:['con·tra·dict','cont·ra·dict','co·ntr·adict'],a:0},
+  {t:'mc',strand:'dec',q:'How many syllables are in <b>transportation</b>?',o:['4','3','5'],a:0},
+  {t:'dict',w:'export',s:'Alberta exports beef and canola.',alt:['exports'],tags:{exsport:'other',expoart:'other'}},
+  {t:'dict',w:'disrupt',s:'Phones can disrupt a lesson.',tags:{disrup:'other',dissrupt:'prefix-double-letter'}},
+  {t:'dict',w:'verdict',s:'The jury gave its verdict.',tags:{verdickt:'other',verdic:'other'}},
+  {t:'build',q:'Build the word that means <b>to carry out of a country</b>.',tiles:['ex-','port','im-','trans-','-er'],ans:['ex-','port']},
+  {t:'mc',q:'In <i>contradict</i>, which part means "say"?',o:['dict','contra','tra'],a:0},
+  {t:'mc',ctx:'A loud phone call <b>disrupted</b> the test.',q:'<i>Disrupted</i> means:',o:['broke into and disturbed','carried away','predicted'],a:0}],
+ B:[
+  {t:'syl',q:'Break <b>unpredictable</b> into syllables to read it.',o:['un·pre·dict·a·ble','unp·red·ict·able','u·npre·dic·tab·le'],a:0},
+  {t:'syl',q:'Break <b>dictionary</b> into syllables to read it.',o:['dic·tion·ar·y','di·ctio·nary','dict·io·na·ry'],a:0},
+  {t:'mc',strand:'dec',q:'How many syllables are in <b>interrupt</b>?',o:['3','2','4'],a:0},
+  {t:'dict',w:'transport',s:'Trucks transport grain to the coast.',tags:{tranport:'other',transpourt:'other'}},
+  {t:'dict',w:'abrupt',s:'The video came to an abrupt stop.',tags:{abrubt:'other',abrup:'other'}},
+  {t:'dict',w:'dictate',s:'Don\'t let one person dictate the plan.',tags:{dicktate:'other',dictait:'other'}},
+  {t:'build',q:'Build the word that means <b>to break in between</b>.',tiles:['inter-','rupt','e-','dict','-ion'],ans:['inter-','rupt']},
+  {t:'mc',q:'Which word has a root meaning "carry"?',o:['report','repeat','rental'],a:0},
+  {t:'mc',q:'A <i>verdict</i> is something that is:',o:['said as a decision','carried away','broken'],a:0}],
+ C:[
+  {t:'syl',q:'Break <b>eruption</b> into syllables to read it.',o:['e·rup·tion','er·up·tion','e·ru·ption'],a:0},
+  {t:'mc',strand:'dec',q:'How many syllables are in <b>portable</b>?',o:['3','2','4'],a:0},
+  {t:'dict',w:'erupt',s:'Geysers erupt every few minutes.',tags:{errupt:'other',irupt:'other'}},
+  {t:'dict',w:'import',s:'Canada imports oranges.',alt:['imports'],tags:{inport:'other'}},
+  {t:'dict',w:'contradict',s:'The new data contradict the old idea.',tags:{contradikt:'other',contridict:'other'}},
+  {t:'mc',q:'Which word has a root meaning "break"?',o:['rupture','report','predict'],a:0}],
+ passage:{title:'Science result: The baking-soda volcano',text:'We predicted the volcano would erupt within 10 seconds. It erupted in 6. Our prediction was close, but trial 3 contradicts our idea that more vinegar always makes a faster eruption: it used the most vinegar and was the slowest.'},
+ transfer:[
+  {t:'mc',strand:'morph',q:'"Trial 3 <i>contradicts</i> our idea" means trial 3:',o:['says the opposite of our idea','carries our idea forward','broke the volcano'],a:0},
+  {t:'mc',strand:'morph',q:'Which word shares a root with <i>erupt</i>?',o:['eruption','predict','report'],a:0}]}
+];
+
+// Placement: fresh items, 2 per pilot skill + 2 private gap probes
+const PLACEMENT=[
+ {t:'dict',w:'complain',s:'Don\'t complain about the weather.',gap:'Long vowel team ai (before Lesson 89)',tags:{complane:'gap-long-vowel',complian:'gap-long-vowel'}},
+ {t:'dict',w:'decide',s:'Decide which source to use.',gap:'Silent e (VCe) syllables (before Lesson 89)',tags:{decid:'gap-silent-e',dicide:'other'}},
+ {L:'L1',t:'sound',q:'Which word has the same <b>oo</b> sound as <i>good</i>?',o:['hook','scoop','noon'],a:0},
+ {L:'L1',t:'dict',w:'drew',s:'She drew a map of the park.',tags:{droo:'vowel-team',drue:'vowel-team'}},
+ {L:'L1',t:'build',q:'Build the word that means <b>to use again</b>.',tiles:['re-','use','un-','-ful'],ans:['re-','use']},
+ {L:'L2',t:'sound',q:'In which word does <b>ea</b> say /ĕ/?',o:['dread','dream','sneak'],a:0},
+ {L:'L2',t:'dict',w:'sweater',s:'Bring a sweater for the trip.',tags:{swetter:'vowel-team-ea',sweter:'vowel-team-ea'}},
+ {L:'L2',t:'mc',q:'Which word is in the same family as <i>please</i>?',o:['pleasant','plenty','plane'],a:0},
+ {L:'L3',t:'sound',q:'Which word has the <b>ow</b> sound in <i>cow</i>?',o:['growl','grown','below'],a:0},
+ {L:'L3',t:'dict',w:'royal',s:'The royal visit made the news.',tags:{roial:'oi-oy-position',roiyal:'oi-oy-position'}},
+ {L:'L3',t:'build',q:'Build the word that means <b>the state of being employed</b>.',tiles:['employ','-ment','-ing','dis-'],ans:['employ','-ment']},
+ {L:'L4',t:'syl',q:'Break <b>repainted</b> into syllables to read it.',o:['re·paint·ed','rep·ain·ted','re·pa·inted'],a:0},
+ {L:'L4',t:'dict',w:'thankful',s:'We are thankful for the help.',tags:{thankfull:'ful-one-l'}},
+ {L:'L4',t:'mc',q:'In which word is <b>un-</b> a real prefix?',o:['unkind','until','unit'],a:0},
+ {L:'L5',t:'syl',q:'Break <b>denying</b> into syllables to read it.',o:['de·ny·ing','den·y·ing','d·eny·ing'],a:0},
+ {L:'L5',t:'dict',w:'racing',s:'The cars were racing around the track.',tags:{raceing:'e-not-dropped'}},
+ {L:'L5',t:'build',q:'Build <b>happy + ly</b>, then write the word.',tiles:['happy','-ly','-ness','un-'],ans:['happy','-ly'],final:'happily',tags:{happyly:'y-not-changed'}},
+ {L:'L6',t:'syl',q:'Break <b>interrupted</b> into syllables to read it.',o:['in·ter·rupt·ed','int·er·rup·ted','in·terr·upt·ed'],a:0},
+ {L:'L6',t:'dict',w:'report',s:'Write a short report on your results.',tags:{reprot:'other',repourt:'other'}},
+ {L:'L6',t:'mc',q:'In <i>transport</i>, the root <b>port</b> means:',o:['carry','break','say'],a:0}
+];
+
+const SCOPE=[
+ {unit:'Other vowel teams',range:'89–94',morph:'Transparent bases + inflections (-ed, -s); re-, un-',lessons:[[89,'oo, u as /oo/ (book, put)','L1'],[90,'oo as /ū/ (moon)','L1'],[91,'ew, ui, ue as /ū/','L1'],[92,'Vowel teams review',''],[93,'au, aw, augh as /aw/',''],[94,'ea as /ĕ/; a as /ŏ/','L2']]},
+ {unit:'Diphthongs and silent letters',range:'95–98',morph:'Base keeps spelling with -ment, -able, -ance',lessons:[[95,'oi, oy as /oi/','L3'],[96,'ou, ow as /ow/','L3'],[97,'Vowel teams and diphthongs review',''],[98,'kn, wr, mb (silent letters)','']]},
+ {unit:'Suffixes and prefixes',range:'99–106',morph:'Prefix meaning; suffixes change word class',lessons:[[99,'-s, -es',''],[100,'-er, -est',''],[101,'-ly','L4'],[102,'-less, -ful','L4'],[103,'un-','L4'],[104,'pre-, re-','L4'],[105,'dis-','L4'],[106,'Affixes review 1','']]},
+ {unit:'Suffix spelling changes',range:'107–110',morph:'Word sums show what changed',lessons:[[107,'Doubling rule: -ed, -ing',''],[108,'Doubling rule: -er, -est',''],[109,'Drop -e rule','L5'],[110,'-y to i rule','L5']]},
+ {unit:'Low-frequency spellings',range:'111–118',morph:'Meaning links (author/doctor; sign/signal)',confirm:true,lessons:[[111,'-ar, -or as /er/',''],[112,'air, are, ear as /air/',''],[113,'ear as /ear/',''],[114,'Less common vowel spellings (confirm target)',''],[115,'ew, eu, ue as /yū/; ou as /ū/',''],[116,'ough',''],[117,'Signal vowels: c as /s/, g as /j/',''],[118,'ch as /sh/ and /k/; gn, gh; silent t','']]},
+ {unit:'Additional affixes',range:'119–128',morph:'Derivational suffixes → Greek and Latin roots',lessons:[[119,'-sion, -tion',''],[120,'-ture',''],[121,'-er, -or, -ist',''],[122,'-ish',''],[123,'-y',''],[124,'-ness',''],[125,'-ment',''],[126,'-able, -ible',''],[127,'uni-, bi-, tri-',''],[128,'Affixes review 2',''],['Ext.','Latin roots rupt, dict, port (beyond UFLI; port and dict also appear in Word Connections)','L6'],['Ext.','Greek roots graph, therm, bio (planned)','']]}
+];
+
+const TAGS={'ed-as-t':'wrote -t instead of -ed','ed-as-d':'wrote -d instead of -ed','vowel-team':'used a different vowel spelling','vowel-team-ea':'spelled /ĕ/ with e instead of ea','homophone':'wrote a homophone','related-word':'wrote a related word','oi-oy-position':'mixed up oi and oy position','ou-ow':'mixed up ou and ow','prefix-double-letter':'changed a letter where prefix meets base','ful-one-l':'wrote -full instead of -ful','y-not-changed':'kept y instead of changing it to i','e-not-dropped':'kept the e before a vowel suffix','doubled':'doubled a consonant that should not double','gap-long-vowel':'missed a long vowel team (earlier skill)','gap-silent-e':'missed a silent e pattern (earlier skill)','other':'other spelling error'};
+const STRANDS={dec:'Decoding',spell:'Spelling',morph:'Morphology'};
+const STAT={need:'Needs a check',learn:'Learning',ready:'Ready for a recheck',secure:'Secure'};
+const ROOTS=['rupt','dict','port'];
+const COUNTED=['independent','transfer'];
+
+// assign ids
+LESSONS.forEach(L=>{L.rev.id=L.id+'.R';L.guided.forEach((it,i)=>it.id=L.id+'.G'+(i+1));['A','B','C'].forEach(s=>L[s].forEach((it,i)=>it.id=L.id+'.'+s+(i+1)));L.transfer.forEach((it,i)=>it.id=L.id+'.T'+(i+1))});
+PLACEMENT.forEach((it,i)=>it.id='P'+(i+1));
+const LX=id=>LESSONS.find(l=>l.id===id);
+const allItems={};LESSONS.forEach(L=>[L.rev,...L.guided,...L.A,...L.B,...L.C,...L.transfer].forEach(it=>allItems[it.id]=it));PLACEMENT.forEach(it=>allItems[it.id]=it);
+
+/* ============ HELPERS ============ */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=h=>String(h).replace(/<[^>]+>/g,'');
+const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const nt=t=>t.replace(/-/g,'');
+const tileKind=t=>ROOTS.includes(t)?'root':t.endsWith('-')?'prefix':t.startsWith('-')?'suffix':'base';
+const iso=d=>d.toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const realToday=()=>iso(new Date(Date.now()-new Date().getTimezoneOffset()*6e4));
+const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const strandOf=it=>it.strand||(it.t==='sound'||it.t==='syl'?'dec':it.t==='dict'?'spell':'morph');
+const uid=()=>Math.random().toString(36).slice(2,10);
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+/* ============ STATE ============ */
+const KEY='rootwork.pilot.v2';
+let S;
+function load(){return null}
+let ROLE='student',ME=null,EMAIL='',SHEET='';
+const SYNC={rec:new Set(),oral:new Set(),obs:new Set(),ext:new Set(),stu:{},over:{},set:''};
+const snapStu=st=>{const o={};Object.keys(st).forEach(k=>{if(k!=='email')o[k]=JSON.stringify(st[k]===undefined?null:st[k])});return o};
+function markAll(){SYNC.rec=new Set(S.records.map(r=>r.id));['oral','obs','ext'].forEach(n=>SYNC[n]=new Set(S[n].map(r=>r.id)));SYNC.stu={};Object.values(S.students).forEach(st=>SYNC.stu[st.id]=snapStu(st));SYNC.over=JSON.parse(JSON.stringify(S.over));SYNC.set=JSON.stringify(S.settings)}
+function server(fn,args){return new Promise((res,rej)=>{const g=window.google&&google.script&&google.script.run;if(!g)return rej(new Error('NO_SERVER'));g.withSuccessHandler(res).withFailureHandler(rej)[fn](...(args||[]))})}
+function syncMsg(s){const el=document.getElementById('sync');if(!el)return;el.textContent={saving:'Saving…',saved:'All work saved',error:'Not saved yet. Retrying…'}[s]||'';el.style.color=s==='error'?'var(--pre)':'var(--soft)'}
+function diffPayload(){const p={students:{},records:S.records.filter(r=>!SYNC.rec.has(r.id))};
+ ['oral','obs','ext'].forEach(n=>p[n]=S[n].filter(r=>!SYNC[n].has(r.id)));
+ Object.values(S.students).forEach(st=>{const now=snapStu(st),was=SYNC.stu[st.id]||{},ch={};let any=false;
+  new Set([...Object.keys(now),...Object.keys(was)]).forEach(k=>{const a=now[k]===undefined?'null':now[k],b=was[k]===undefined?'null':was[k];if(a!==b){ch[k]=JSON.parse(a);any=true}});if(any)p.students[st.id]=ch});
+ p.over={};new Set([...Object.keys(S.over),...Object.keys(SYNC.over)]).forEach(k=>{if(JSON.stringify(S.over[k]||null)!==JSON.stringify(SYNC.over[k]||null))p.over[k]=S.over[k]||null});
+ p.settings=JSON.stringify(S.settings)!==SYNC.set?S.settings:null;
+ const empty=!p.records.length&&!p.oral.length&&!p.obs.length&&!p.ext.length&&!Object.keys(p.students).length&&!Object.keys(p.over).length&&!p.settings;
+ return empty?null:JSON.parse(JSON.stringify(p))}
+let saveT=null,inFlight=false,again=false,pending=false;
+function save(){pending=true;syncMsg('saving');clearTimeout(saveT);saveT=setTimeout(flush,250)}
+function flush(){if(inFlight){again=true;return Promise.resolve()}const p=diffPayload();if(!p){pending=false;syncMsg('saved');return Promise.resolve()}
+ inFlight=true;syncMsg('saving');
+ return server('sync',[p]).then(()=>{p.records.forEach(r=>SYNC.rec.add(r.id));['oral','obs','ext'].forEach(n=>p[n].forEach(r=>SYNC[n].add(r.id)));
+  Object.keys(p.students).forEach(id=>{const was=SYNC.stu[id]||(SYNC.stu[id]={});Object.keys(p.students[id]).forEach(k=>was[k]=JSON.stringify(p.students[id][k]))});
+  Object.keys(p.over).forEach(k=>{if(p.over[k])SYNC.over[k]=p.over[k];else delete SYNC.over[k]});if(p.settings)SYNC.set=JSON.stringify(p.settings);
+  inFlight=false;if(again||diffPayload()){again=false;return flush()}pending=false;syncMsg('saved')})
+ .catch(()=>{inFlight=false;syncMsg('error');setTimeout(flush,6000)})}
+window.addEventListener('beforeunload',e=>{if(pending||inFlight){e.preventDefault();e.returnValue=''}});
+const today=()=>addDays(realToday(),S.settings.offset||0);
+
+function seedState(){
+ const T=realToday();
+ S={settings:{x:4,y:5,min:3,oral:90,offset:0},students:{},records:[],oral:[],obs:[],ext:[],over:{},seededOn:T};
+ for(let i=1;i<=8;i++){const id='S0'+i;S.students[id]={id,label:'Student 0'+i,start:null,place:null,assign:null}}
+ let clock=0;
+ const R=(sid,it,attempt,date,correct,resp,extra)=>{const st=strandOf(it);S.records.push(Object.assign({id:uid(),sid,date,ts:new Date(date+'T09:00:00').getTime()+(clock++)*20000,lesson:it.id.startsWith('P')?(it.L||'gap'):it.id.split('.')[0],strand:st,item:it.id,attempt,target:it.t==='dict'?it.w:it.t==='build'?it.ans.map(nt).join(' + '):strip(it.o[it.a]),response:resp,correct,hints:0,tag:correct?'':(extra&&extra.tag)||'',fresh:true},extra&&extra.more||{}))};
+ const wrongFor=(it,tag)=>{if(it.tags){for(const k in it.tags)if(!tag||it.tags[k]===tag)return [k,it.tags[k]]}if(it.t==='dict')return [it.w.slice(0,-1),'other'];return [null,'']};
+ const ans=(sid,it,attempt,date,ok,tag)=>{
+  if(it.t==='build'){R(sid,it,attempt,date,ok.m,ok.m?it.ans.map(nt).join(' + '):it.tiles.slice(0,2).map(nt).join(' + '));
+   if(it.final){const w=ok.s?null:wrongFor(it,tag);S.records.push({id:uid(),sid,date,ts:new Date(date+'T09:00:00').getTime()+(clock++)*20000,lesson:it.id.startsWith('P')?it.L:it.id.split('.')[0],strand:'spell',item:it.id+'.w',attempt,target:it.final,response:ok.s?it.final:w[0],correct:ok.s,hints:0,tag:ok.s?'':w[1],fresh:true})}return}
+  if(it.t==='dict'){const w=ok?null:wrongFor(it,tag);R(sid,it,attempt,date,ok,ok?it.w:w[0],{tag:ok?'':w[1]});return}
+  R(sid,it,attempt,date,ok,ok?strip(it.o[it.a]):strip(it.o[1]));
+ };
+ // run a lesson session: pattern string per item in set order, '1' correct '0' wrong; build+final uses two chars
+ const sess=(sid,lid,set,daysAgo,pat,opts={})=>{const L=LX(lid),d=addDays(T,-daysAgo);let k=0;const ch=()=>pat[k++]!=='0';
+  ans(sid,L.rev,'review',d,true);
+  if(set!=='B'||opts.guided)L.guided.forEach(it=>ans(sid,it,'guided',d,true));
+  L[set].forEach((it,i)=>{const tag=(opts.tags||{})[i];if(it.t==='build'&&it.final){ans(sid,it,'independent',d,{m:ch(),s:ch()},tag)}else if(it.t==='build'){ans(sid,it,'independent',d,{m:ch(),s:true})}else ans(sid,it,'independent',d,ch(),tag)});
+  if(opts.transfer)L.transfer.forEach(it=>ans(sid,it,'transfer',d,true));
+  if(opts.retry!=null){const it=L[set][opts.retry];S.records.push({id:uid(),sid,date:d,ts:new Date(d+'T09:30:00').getTime(),lesson:lid,strand:strandOf(it),item:it.id,attempt:'retry',target:it.w||strip(it.o?it.o[it.a]:''),response:it.w||strip(it.o?it.o[it.a]:''),correct:true,hints:1,tag:'',fresh:false})}
+ };
+ const place=(sid,daysAgo,known,gapsWrong=[])=>{const d=addDays(T,-daysAgo);PLACEMENT.forEach(it=>{if(it.gap){const g=gapsWrong.includes(it.id);ans(sid,it,'placement',d,!g)}else if(it.t==='build'){const k=known.includes(it.L);ans(sid,it,'placement',d,{m:true,s:k})}else{const k=known.includes(it.L);ans(sid,it,'placement',d,k||it.t==='mc')}});finishPlacement(sid,d)};
+ place('S01',18,[]);
+ sess('S01','L1','A',16,'111111111',{transfer:1});sess('S01','L1','B',12,'111111111');
+ S.oral.push({id:uid(),sid:'S01',lesson:'L1',date:addDays(T,-12),correct:19,total:20,note:'Read oo/ew word list and -ed words smoothly.'});
+ sess('S01','L2','A',9,'111111111',{transfer:1});sess('S01','L2','B',5,'111111111');
+ S.oral.push({id:uid(),sid:'S01',lesson:'L2',date:addDays(T,-5),correct:18,total:20,note:'Self-corrected "heath" → health.'});
+ sess('S01','L3','A',1,'111111111',{transfer:1});
+
+ place('S02',16,['L1','L2']);
+ sess('S02','L3','A',14,'111111111',{transfer:1});sess('S02','L3','B',10,'111111111');
+ S.oral.push({id:uid(),sid:'S02',lesson:'L3',date:addDays(T,-10),correct:20,total:20,note:''});
+ sess('S02','L4','A',8,'111111111',{transfer:1});sess('S02','L4','B',4,'111111111');
+ sess('S02','L5','A',2,'111'+'10'+'0'+'1'+'10'+'11',{transfer:1,tags:{3:'y-not-changed',4:'y-not-changed',6:'y-not-changed'},retry:4});
+
+ place('S03',10,[],['P1']);
+ sess('S03','L1','A',6,'101'+'110'+'011',{transfer:1,tags:{5:'vowel-team'}});
+ sess('S03','L1','B',2,'110'+'101'+'111',{tags:{4:'ed-as-d'},retry:4});
+ S.obs.push({id:uid(),sid:'S03',date:addDays(T,-2),text:'Guessed at oo words from first letter; needed prompting to try both sounds.'});
+
+ place('S04',12,[]);
+ sess('S04','L1','A',9,'111'+'011'+'111',{transfer:1,tags:{3:'ed-as-t'}});
+ sess('S04','L1','B',3,'111'+'010'+'111',{tags:{3:'ed-as-t',5:'homophone'},retry:3});
+ S.oral.push({id:uid(),sid:'S04',lesson:'L1',date:addDays(T,-3),correct:19,total:20,note:'Read looked, booked, rescued accurately with the correct -ed sound.'});
+
+ place('S05',11,['L1','L2','L3']);
+ sess('S05','L4','A',7,'111111111',{transfer:1});
+ sess('S05','L5','A',3,'111'+'10'+'0'+'1'+'10'+'01',{transfer:1,tags:{3:'y-not-changed',4:'y-not-changed',6:'y-not-changed'}});
+
+ place('S06',8,[]);
+ sess('S06','L1','A',5,'111'+'011'+'111',{transfer:1,tags:{3:'ed-as-t'}});
+
+ place('S07',2,['L1'],['P2']);
+ S.ext.push({id:uid(),sid:'S07',date:addDays(T,-20),measure:'DIBELS 8 ORF (Grade 7 benchmark)',score:'98 WCPM',acc:'93%',note:'Fall benchmark, entered by teacher.'});
+ S.ext.push({id:uid(),sid:'S04',date:addDays(T,-21),measure:'DIBELS 8 ORF (Grade 7 benchmark)',score:'112 WCPM',acc:'96%',note:'Fall benchmark.'});
+ S.ext.push({id:uid(),sid:'S03',date:addDays(T,-21),measure:'DIBELS 8 ORF (Grade 7 benchmark)',score:'84 WCPM',acc:'89%',note:'Fall benchmark.'});
+ S.students.S04.assign=null;
+ save();
+}
+
+/* ============ EVIDENCE LOGIC ============ */
+function isFresh(sid,itemId){return !S.records.some(r=>r.sid===sid&&r.item===itemId&&COUNTED.includes(r.attempt))}
+function finishPlacement(sid,date){
+ const P=S.records.filter(r=>r.sid===sid&&r.attempt==='placement');
+ const res={};LESSONS.forEach(L=>{res[L.id]={};['dec','spell','morph'].forEach(k=>{const rs=P.filter(r=>r.lesson===L.id&&r.strand===k);res[L.id][k]=[rs.filter(r=>r.correct).length,rs.length]})});
+ const gaps=PLACEMENT.filter(it=>it.gap&&P.some(r=>r.item===it.id&&!r.correct)).map(it=>it.gap);
+ const known=LESSONS.filter(L=>Object.values(res[L.id]).every(([c,n])=>c===n)).map(L=>L.id);
+ const first=LESSONS.find(L=>!known.includes(L.id));
+ const focus=first?Object.keys(res[first.id]).filter(k=>res[first.id][k][0]<res[first.id][k][1]):[];
+ const total=P.filter(r=>r.lesson!=='gap'),score=[total.filter(r=>r.correct).length,total.length];
+ S.students[sid].place={date,res,gaps,known,focus,score,start:first?first.id:'BEYOND'};
+ if(!S.students[sid].startOverride)S.students[sid].start=first?first.id:'BEYOND';
+}
+function strandStatus(sid,lid,strand){
+ const {x,y,min,oral}=S.settings,ratio=x/y;
+ const R=S.records.filter(r=>r.sid===sid&&r.lesson===lid&&r.strand===strand&&COUNTED.includes(r.attempt)&&r.fresh).sort((a,b)=>a.ts-b.ts);
+ const need=n=>Math.ceil(ratio*n-1e-9);
+ let prof=null,st;
+ for(let i=0;i<R.length;i++){const w=R.slice(Math.max(0,i-y+1),i+1),c=w.filter(r=>r.correct).length;if(w.length>=min&&c>=need(w.length)){prof=R[i].date;break}}
+ const win=R.slice(-y),c=win.filter(r=>r.correct).length;
+ if(!prof)st=R.length<min?'need':'learn';
+ else{const later=R.filter(r=>r.date>prof).slice(-y);if(later.length<min)st='ready';else st=later.filter(r=>r.correct).length>=need(later.length)?'secure':'learn'}
+ const app=st;let note='';
+ const os=S.oral.filter(o=>o.sid===sid&&o.lesson===lid).sort((a,b)=>a.date<b.date?-1:1),lo=os[os.length-1];
+ if(strand==='dec'){
+  if(lo&&100*lo.correct/lo.total<oral){st=R.length?'learn':st;note='Teacher oral check below '+oral+'%'}
+  else if(st==='secure'&&!lo){st='ready';note='Needs a teacher oral check'}
+  else if(!lo&&R.length)note='No oral check yet';
+ }
+ const ov=S.over[sid+'|'+lid+'|'+strand];
+ if(ov){st=ov.st;note='Set by teacher on '+fmt(ov.date)}
+ return {st,app,R,n:win.length,c,all:R.length,allC:R.filter(r=>r.correct).length,prof,note,oral:lo,teacher:!!ov};
+}
+const lessonStats=(sid,lid)=>({dec:strandStatus(sid,lid,'dec'),spell:strandStatus(sid,lid,'spell'),morph:strandStatus(sid,lid,'morph')});
+const okSt=s=>s==='ready'||s==='secure';
+function lessonReady(sid,lid){const s=lessonStats(sid,lid);return Object.values(s).every(v=>okSt(v.st)||(v.teacher&&okSt(v.st)))}
+function setFresh(sid,L,set){return L[set].every(it=>isFresh(sid,it.id))}
+function hasSession(sid,lid){return S.records.some(r=>r.sid===sid&&r.lesson===lid&&r.attempt==='independent')}
+const ALL=['dec','spell','morph'];
+const serves=(it,k)=>it.t==='build'?(k==='morph'||(k==='spell'&&!!it.final)):strandOf(it)===k;
+const itemFresh=(sid,it)=>isFresh(sid,it.id)&&(!it.final||isFresh(sid,it.id+'.w'));
+// choose up to n fresh independent items per strand from the lesson's item bank (both sets), keeping bank order
+function pickItems(sid,L,strands,n=3){const pool=[...L.A,...L.B,...L.C],out=[];
+ strands.forEach(k=>{let c=out.filter(it=>serves(it,k)).length;for(const it of pool){if(c>=n)break;if(out.includes(it)||!serves(it,k)||!itemFresh(sid,it))continue;out.push(it);c++}});
+ return pool.filter(it=>out.includes(it))}
+const nm=ks=>ks.map(k=>STRANDS[k].toLowerCase()).join(' and ');
+function evidenceFor(sid,lid,strands){const s=lessonStats(sid,lid),p=S.students[sid].place,out=[];
+ (strands||ALL).forEach(k=>{const v=s[k];const miss=v.R.filter(r=>!r.correct).slice(-3).map(r=>`${r.target} → "${r.response}"`);
+  let t=`${STRANDS[k]}: ${STAT[v.st]}`;
+  if(v.all)t+=` · ${v.allC}/${v.all} fresh independent first tries`;else if(p&&p.res[lid]&&p.res[lid][k][1])t+=` · diagnostic ${p.res[lid][k][0]}/${p.res[lid][k][1]}`;else t+=' · no independent items yet';
+  if(v.prof)t+=` · met rule ${fmt(v.prof)}`;if(miss.length)t+=` · misses: ${miss.join('; ')}`;
+  if(k==='dec')t+=v.oral?` · oral check ${v.oral.correct}/${v.oral.total} (${fmt(v.oral.date)})`:' · no oral check yet';
+  if(v.teacher)t+=' · status set by teacher';
+  out.push(t)});return out}
+function nextActivity(sid){
+ const st=S.students[sid],T=today();
+ if(st.assign){const L=LX(st.assign.lid);return {mode:st.assign.mode==='repeat'&&hasSession(sid,L.id)?'reteach':'lesson',lid:L.id,strands:ALL,why:'Teacher override: you assigned this on '+fmt(st.assign.date),ev:evidenceFor(sid,L.id),assigned:true,kid:'Your teacher picked this one for you.'}}
+ if(!st.start)return {mode:'placement',why:st.run?'Diagnostic in progress: step '+(st.run.i+1)+' of '+st.run.steps.length:'Diagnostic not started',ev:[],kid:'A short check to find where you should start.'};
+ for(const L of LESSONS){if(!hasSession(sid,L.id))continue;const s=lessonStats(sid,L.id);
+  const due=ALL.filter(k=>s[k].app==='ready'&&!s[k].teacher&&s[k].prof&&s[k].prof<T);
+  const weakHere=ALL.filter(k=>s[k].st==='learn'&&!s[k].teacher);
+  if(due.length&&weakHere.length&&pickItems(sid,L,[...weakHere,...due]).length){const ts=ALL.filter(k=>weakHere.includes(k)||due.includes(k));return {mode:'reteach',lid:L.id,strands:ts,why:`Fresh independent checks show ${nm(weakHere)} below the ${S.settings.x}-of-${S.settings.y} rule; ${nm(due)} also due for a later-day memory check, so both go in one session`,ev:evidenceFor(sid,L.id,ts),kid:'Another look at '+nm(weakHere)+' with '+L.short+'.'}}
+  if(due.length&&pickItems(sid,L,due).length)return {mode:'recheck',lid:L.id,strands:due,why:`Retention check: ${nm(due)} met the ${S.settings.x}-of-${S.settings.y} rule on ${fmt(s[due[0]].prof)}; checking it holds on a later day with fresh items`,ev:evidenceFor(sid,L.id,due),kid:'Quick check that '+L.short+' stuck.'}}
+ if(st.start==='BEYOND')return {mode:'beyond',why:'Diagnostic: every pilot skill correct',ev:[],kid:''};
+ const si=LESSONS.findIndex(l=>l.id===st.start);
+ for(let i=si;i<LESSONS.length;i++){const L=LESSONS[i];if(lessonReady(sid,L.id))continue;const s=lessonStats(sid,L.id);
+  if(!hasSession(sid,L.id)&&st.place&&st.place.known.includes(L.id)&&!st.startOverride)return {mode:'recheck',lid:L.id,strands:ALL,why:'Diagnostic: every item for this skill was correct, so a quick fresh-item check replaces the full lesson',ev:evidenceFor(sid,L.id),kid:'You looked strong on '+L.short+'. Quick check, then you move on.',fast:true};
+  if(!hasSession(sid,L.id)){const p=st.place;let why;
+   if(p&&p.start===L.id&&!st.startOverride)why=`Diagnostic starting point: ${p.focus.length?'missed '+nm(p.focus)+' item'+(p.focus.length>1?'s':'')+' for this skill':'first skill not fully correct'}${(()=>{const e=p.known.filter(id=>LESSONS.findIndex(l=>l.id===id)<i),l=p.known.filter(id=>LESSONS.findIndex(l=>l.id===id)>i);return (e.length?'; earlier skills all correct ('+e.map(id=>LX(id).short).join(', ')+')':'')+(l.length?'; also all correct later: '+l.map(id=>LX(id).short).join(', ')+' (each gets a quick check instead of a full lesson)':'')})()}`;
+   else if(st.startOverride&&st.start===L.id)why='Teacher set the starting skill';
+   else why='Next skill on the pathway: earlier skills are Ready or Secure';
+   return {mode:'lesson',lid:L.id,strands:ALL,why,ev:evidenceFor(sid,L.id),kid:L.goal}}
+  const weak=ALL.filter(k=>s[k].st==='learn'),need=ALL.filter(k=>s[k].st==='need');
+  const target=weak.length?weak:need.length?need:ALL.filter(k=>!okSt(s[k].st));
+  if(!pickItems(sid,L,target).length)return {mode:'teacher',lid:L.id,strands:target,why:`Still ${weak.length?'learning':'unconfirmed'}: ${nm(target)}. The fresh items for this skill are used up, so a teacher check is needed`,ev:evidenceFor(sid,L.id,target),kid:''};
+  return {mode:weak.length?'reteach':'practice',lid:L.id,strands:target,why:weak.length?`Fresh independent checks show ${nm(weak)} below the ${S.settings.x}-of-${S.settings.y} rule; ${ALL.filter(k=>!weak.includes(k)).length?nm(ALL.filter(k=>!weak.includes(k)))+' already on track, so not re-drilled':''}`:`Not enough fresh evidence yet for ${nm(need)}`,ev:evidenceFor(sid,L.id,target),kid:weak.length?'Another look at '+nm(weak)+' with '+L.short+'.':'A few more fresh words for '+L.short+'.'}}
+ return {mode:'beyond',why:'All pilot skills from the starting point are Ready or Secure',ev:[],kid:''};
+}
+const MODE={placement:'Find my starting point',lesson:'New skill',reteach:'Another look',practice:'More practice',recheck:'Memory check',teacher:'Teacher check',beyond:'Beyond the pilot'};
+
+function tagCounts(rs){const m={};rs.forEach(r=>{if(!r.correct&&r.tag){(m[r.tag]=m[r.tag]||[]).push(r.response)}});return m}
+function recommend(sid,lid){
+ const L=LX(lid),s=lessonStats(sid,lid),name=S.students[sid].label,out=[];
+ const d=s.dec;
+ if(d.oral){const p=Math.round(100*d.oral.correct/d.oral.total);out.push(p>=S.settings.oral?`${name} reads the lesson words accurately in a teacher oral check (${d.oral.correct}/${d.oral.total}, ${fmt(d.oral.date)}).`:`${name} read ${d.oral.correct}/${d.oral.total} lesson words accurately in a teacher oral check (${fmt(d.oral.date)}).`)}
+ else if(d.all)out.push(`Silent pattern items: ${d.allC} of ${d.all} correct on first try. No oral reading check yet, so decoding accuracy aloud is unconfirmed.`);
+ const sp=s.spell;let topTag=null;
+ if(sp.all){const tc=tagCounts(sp.R);const tops=Object.entries(tc).sort((a,b)=>b[1].length-a[1].length);
+  out.push(`First-attempt spelling was correct on ${sp.allC} of ${sp.all} fresh items.`);
+  if(tops.length&&tops[0][1].length>=1&&tops[0][0]!=='other'){topTag=tops[0][0];const n=tops[0][1].length;out.push(`In ${n===1?'one response':n===2?'two responses':n+' responses'}, they ${TAGS[topTag]} (${tops[0][1].slice(0,3).map(esc).join(', ')}).`)}}
+ const m=s.morph;if(m.all)out.push(`Morphology and meaning: ${m.allC} of ${m.all} correct${m.st==='learn'?'':', so the affix meaning is in place'}.`);
+ const weak=Object.keys(s).filter(k=>s[k].st==='learn');
+ let act;
+ if(topTag&&L.tagReteach[topTag]&&weak.includes('spell'))act=L.tagReteach[topTag]+' Then recheck with fresh words.';
+ else if(weak.length)act=`Reteach ${weak.map(k=>STRANDS[k].toLowerCase()).join(' and ')} with the 5-minute activity below, then recheck with fresh items.`;
+ else if(Object.values(s).some(v=>v.st==='ready'))act=s.dec.note==='Needs a teacher oral check'||s.dec.note==='No oral check yet'?'Ready to move on in the app. Do a 1-minute oral reading check on lesson words to confirm decoding.':'Recheck on a later day to confirm retention.';
+ else if(Object.values(s).every(v=>v.st==='secure'))act='Secure. No action needed; include in cumulative review.';
+ else act='Not enough evidence yet. Let the student complete the lesson, or do a quick check in group.';
+ return {text:out.join(' '),act};
+}
+
+/* ============ SPEECH ============ */
+let voice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>v.lang==='en-CA')||vs.find(v=>/en[-_]GB/.test(v.lang))||vs.find(v=>v.lang&&v.lang.startsWith('en'))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const canSpeak=()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}};
+function say(t){if(!canSpeak())return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u);return true}catch(e){return false}}
+
+/* ============ STUDENT ============ */
+let view='teacher',SID=null,RUN=null;
+const app=$('#app');
+function setMode(m){view=m;$('#mStudent').setAttribute('aria-pressed',m==='student');$('#mTeacher').setAttribute('aria-pressed',m==='teacher');RUN=null;render()}
+$('#mStudent').onclick=()=>{SID=null;setMode('student')};$('#mTeacher').onclick=()=>setMode('teacher');
+function render(){if(view==='teacher')return renderTeacher();if(RUN)return renderStep();if(!SID)return renderWho();renderHome()}
+
+function renderWho(){
+ if(ROLE!=='teacher'){SID=ME;return renderHome()}
+ app.innerHTML=`<div class="stage wrap"><h1>Try it as a student</h1><p class="muted">Use the test student to try lessons yourself. You can also work alongside a student on their own record; anything answered here saves to that student.</p>
+ <div class="who"><button data-s="TEST">Test student<small>Your practice record</small></button>${Object.values(S.students).filter(s=>s.id!=='TEST').map(s=>`<button data-s="${esc(s.id)}">${esc(s.label)}<small>${MODE[nextActivity(s.id).mode]}</small></button>`).join('')}</div></div>`;
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s;if(id==='TEST'&&!S.students.TEST){S.students.TEST={id:'TEST',label:'Test student',start:null,place:null,assign:null};save()}SID=id;render()});
+}
+function studentPath(sid){
+ const st=S.students[sid];
+ return LESSONS.map(L=>{const s=lessonStats(sid,L.id);const vals=Object.values(s).map(v=>v.st);let t='Coming up';
+  if(vals.every(v=>v==='secure'))t='Secure';else if(vals.every(okSt))t='Got it, check again later';else if(hasSession(sid,L.id))t='Practising';else if(st.place&&st.place.known.includes(L.id))t='Looked solid at start';
+  return `<div><span>${esc(L.title.split(' — ')[0])}</span><span class="muted small">${t}</span></div>`}).join('');
+}
+const DECO='<svg class="deco" viewBox="0 0 260 170" aria-hidden="true"><g font-family="Lexend,sans-serif" font-weight="700" font-size="22" text-anchor="middle"><g transform="rotate(-12 70 60)"><rect x="20" y="36" width="100" height="48" rx="12" fill="#ff5c8d" stroke="#17102e" stroke-width="3"/><text x="70" y="68" fill="#fff">un-</text></g><g transform="rotate(8 170 70)"><rect x="128" y="44" width="110" height="48" rx="12" fill="#c6f432" stroke="#17102e" stroke-width="3"/><text x="183" y="76" fill="#17102e">port</text></g><g transform="rotate(-4 150 130)"><rect x="96" y="104" width="120" height="48" rx="12" fill="#13b98e" stroke="#17102e" stroke-width="3"/><text x="156" y="136" fill="#fff">-able</text></g></g></svg>';
+const KIDST={need:'Not enough yet',learn:'Practising',ready:'Got it',secure:'Secure'};
+function myScores(sid){const rows=LESSONS.filter(L=>hasSession(sid,L.id)).map(L=>`<tr><td data-l="Skill">${esc(L.short)}</td>${ALL.map(k=>{const v=strandStatus(sid,L.id,k);return `<td data-l="${{dec:'Reading patterns',spell:'Spelling',morph:'Word parts'}[k]}">${v.all?v.allC+' of '+v.all:'–'}<div class="small muted">${KIDST[v.st]}</div></td>`}).join('')}</tr>`).join('');
+ return rows?`<h3 style="margin-top:26px">My scores</h3><p class="small muted">First tries on new words in your independent checks.</p><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Reading patterns</th><th>Spelling</th><th>Word parts</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+function renderHome(){
+ const st=S.students[SID],run=st.run,a=run?run.a:nextActivity(SID),L=a.lid?LX(a.lid):null;
+ const blurb=run?`You stopped at step ${run.i+1} of ${run.steps.length}. Everything you answered is saved.`:{placement:'An untimed check with about 20 quick questions. It saves as you go, so you can stop and come back anytime. You won\'t see right or wrong.',
+  lesson:L&&L.goal,reteach:a.kid,practice:a.kid,recheck:a.kid,teacher:'Your teacher will check this skill with you in your group next time.',beyond:'You showed strong skills on every pilot lesson. Your teacher will choose what\'s next.'}[a.mode];
+ const mins={placement:'about 10 min · untimed',lesson:'12–15 min',reteach:'10 min',practice:'8 min',recheck:'5 min'}[a.mode];
+ const mine=S.records.filter(r=>r.sid===SID);
+ const built=mine.filter(r=>r.correct&&allItems[r.item]&&allItems[r.item].t==='build'&&r.strand==='morph').length;
+ const secure=LESSONS.filter(L=>ALL.every(k=>strandStatus(SID,L.id,k).st==='secure')).length;
+ const days=new Set(mine.filter(r=>r.attempt!=='placement').map(r=>r.date)).size;
+ app.innerHTML=`<div class="stage wrap">
+ <div class="row" style="justify-content:space-between;margin-bottom:14px"><h1 style="margin:0">Hey, ${esc(st.label)}</h1>${ROLE==='teacher'?'<button class="btn ghost sm" id="sw">Switch student</button>':''}</div>
+ <div class="mission">${DECO}<div><span class="eyebrowless">${run?'Saved · ':''}${MODE[a.mode]}${a.assigned?' · from your teacher':''}${mins?' · '+mins:''}</span>
+ <h2>${a.mode==='placement'?'Find my starting point':L?esc(L.title):'Nice work'}</h2><p style="max-width:52ch">${esc(blurb||'')}</p>
+ ${['placement','lesson','reteach','practice','recheck'].includes(a.mode)?`<button class="btn" id="go">${run?'Pick up where I left off':'Start'}</button>`:''}</div></div>
+ ${st.start?`<div class="stats"><div><b>${built}</b>words built</div><div><b>${secure}</b>skills secure</div><div><b>${days}</b>days of practice</div></div>
+ <h3 style="margin-top:26px">My path</h3><div class="path">${studentPath(SID)}</div>${myScores(SID)}`:''}
+ <p class="small muted" style="margin-top:18px">Only you and your teacher see this page.</p></div>`;
+ const sw=$('#sw');if(sw)sw.onclick=()=>{SID=null;render()};
+ const g=$('#go');if(g)g.onclick=()=>{if(run){RUN=run;render()}else startRun(a)};
+}
+function startRun(a){
+ const steps=[];
+ if(a.mode==='placement'){steps.push({k:'intro',title:'Find my starting point',text:'You\'ll spell some words, build some words, and read a few silently. Do your best. Nothing is timed, there are no grades, and your answers save as you go.'});PLACEMENT.forEach(it=>steps.push({k:'item',id:it.id,ph:'placement'}))}
+ else{const L=LX(a.lid),lid=L.id,strands=a.strands||ALL,items=pickItems(SID,L,strands);
+  steps.push({k:'item',id:L.rev.id,ph:'review'});
+  if(a.mode==='lesson')steps.push({k:'teach',lid,ex:'ex',title:'Worked example'});
+  if(a.mode==='reteach'||a.mode==='practice')steps.push({k:'teach',lid,ex:'ex2',title:'Another example'});
+  if(a.mode==='recheck')steps.push({k:'teach',lid,ex:'ex',title:'Quick reminder',brief:true});
+  if(a.mode!=='recheck')L.guided.forEach(it=>steps.push({k:'item',id:it.id,ph:'guided'}));
+  steps.push({k:'intro',title:'Independent check',text:(strands.length<3?'Today\'s focus: '+nm(strands)+'. ':'')+'Fresh words, on your own. No hints on the first try. If you miss one, you can practise it again with a hint afterwards.'});
+  items.forEach(it=>steps.push({k:'item',id:it.id,ph:'independent'}));
+  if(a.mode!=='recheck'&&L.transfer.every(it=>isFresh(SID,it.id))){steps.push({k:'passage',lid});L.transfer.forEach(it=>steps.push({k:'item',id:it.id,ph:'transfer',lid}))}
+ }
+ steps.push({k:'done'});
+ RUN={a,steps,i:0,first:0,firstOk:0,done:[],started:today()};S.students[SID].run=RUN;save();render();
+}
+const PH={review:'Quick review',guided:'Guided practice',independent:'Independent check',transfer:'Use it in a text',placement:'Starting point'};
+
+function renderStep(){
+ while(RUN.done.includes(RUN.i)&&RUN.i<RUN.steps.length-1)RUN.i++;
+ const d=RUN.steps[RUN.i],pct=Math.round(100*RUN.i/(RUN.steps.length-1));
+ const st=Object.assign({},d,{it:d.id?allItems[d.id]:null,L:d.lid?LX(d.lid):null});if(d.ex)st.ex=st.L[d.ex];
+ let h=`<div class="stage wrap"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">${esc(S.students[SID].label)} · ${MODE[RUN.a.mode]}</span><button class="btn ghost sm" id="quit">Save and exit</button></div><div class="prog" aria-label="Progress"><i style="width:${pct}%"></i></div>`;
+ if(st.k==='intro')h+=`<div class="card"><h2>${esc(st.title)}</h2><p>${esc(st.text)}</p><div class="foot"><span></span><button class="btn" id="nx">Next</button></div></div>`;
+ else if(st.k==='teach')h+=teachHTML(st);
+ else if(st.k==='passage')h+=`<div class="card"><span class="phase">Use it in a text</span><div class="passage"><h3>${esc(st.L.passage.title)}</h3>${esc(st.L.passage.text)}</div><p class="small muted" style="margin-top:10px">Read it on your own first. The questions stay with the text.</p><div class="foot"><span></span><button class="btn" id="nx">I've read it</button></div></div>`;
+ else if(st.k==='done')h+=doneHTML();
+ else h+=itemShell(st);
+ h+='</div>';app.innerHTML=h;
+ $('#quit').onclick=()=>{RUN=null;render()};
+ const nx=$('#nx');if(nx)nx.onclick=next;
+ if(st.k==='teach')bindTeach(st);
+ if(st.k==='item')bindItem(st);
+ if(st.k==='done')finishRun();
+}
+function next(){RUN.i++;save();renderStep();window.scrollTo(0,0)}
+function teachHTML(st){const e=st.ex;
+ return `<div class="card"><span class="phase">${esc(st.title)}</span><h2>${esc(st.L.title)}</h2>
+ <p class="small muted">${esc(st.L.ufli)}</p>
+ <div class="lab"><div class="k">Read it<br>(syllables)</div><div class="syl">${e.syl.map(s=>`<span>${esc(s)}</span>`).join('<b>·</b>')}</div>
+ <div class="k">Understand it<br>(morphemes)</div><div>${e.mor.map(([t,k])=>`<span class="tile ${k}">${esc(t)}</span>`).join('<span class="muted" style="font-size:20px"> + </span>')}</div></div>
+ <button class="btn ghost sm spk" id="hearEx">${SPK} Hear "${esc(e.word)}"</button>
+ ${st.brief?'':`<ul class="points">${e.points.map(p=>`<li>${p}</li>`).join('')}</ul>`}
+ <h3 style="margin-top:18px">Word sums</h3>
+ ${e.sums.map(s=>{const parts=s.slice(0,-1),res=s.length===3&&!s[2].startsWith('-')?s[2]:parts.map(nt).join('');return `<div class="sum">${parts.map(t=>`<span class="tile ${tileKind(t)}" style="font-size:16px;padding:6px 10px;min-height:0">${esc(t)}</span>`).join(' + ')} → ${esc(s.length===3&&!s[2].startsWith('-')?s[2]:sumWord(parts))}</div>`}).join('')}
+ <div class="foot"><span class="small muted">Tip: syllables help you say it. Morphemes help you know what it means.</span><button class="btn" id="nx">Got it</button></div></div>`}
+function sumWord(p){const w={'un-|help|-ful':'unhelpful','care|-less|-ly':'carelessly'}[p.join('|')];return w||p.map(nt).join('')}
+function bindTeach(st){$('#hearEx').onclick=()=>{if(!say(st.ex.word))alert('Audio is not available on this device.')}}
+
+function shuffled(it){const o=it.o.map((t,i)=>({t,i}));const h=hash(it.id);return o.sort((a,b)=>((hash(a.t+h)%97)-(hash(b.t+h)%97)))}
+function itemShell(st){const it=st.it,ph=st.ph;
+ let h=`<div class="card" id="itm"><span class="phase">${PH[ph]}</span>`;
+ if(ph==='transfer')h+=`<div class="passage small" style="margin-bottom:14px;font-size:15px"><b>${esc(st.L.passage.title)}</b><br>${esc(st.L.passage.text)}</div>`;
+ if(it.t==='dict'){h+=`<div class="q">Listen, then type the word.</div><div class="dict"><button class="btn spk" id="hw">${SPK} Hear the word</button><button class="btn ghost spk" id="hs">${SPK} Hear it in a sentence</button></div>
+   ${canSpeak()?'':'<p class="hint">Audio is not available on this device. Ask your teacher to say the word and sentence.</p>'}
+   <input class="big-in" type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><p class="small muted">You can replay the audio as many times as you need.</p>`}
+ else if(it.t==='build'){h+=`<div class="q">${it.q}</div><div class="tray" id="tray" aria-label="Your word"></div><div id="bank">${it.tiles.map((t,i)=>`<button class="tile ${tileKind(t)}" draggable="true" data-i="${i}">${esc(t)}</button>`).join('')}</div>
+   <p class="small muted">Tap tiles in order, or drag them into the box. Tap a placed tile to remove it.</p>
+   <div id="fin" hidden><div class="sum" id="sumline"></div><label class="q" for="ans" style="display:block;font-size:17px">Now write the whole word:</label><input class="big-in" type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`}
+ else{if(it.ctx)h+=`<div class="ctx">${it.ctx} ${strandOf(it)!=='dec'?`<button class="btn ghost sm spk" id="hc" style="margin-left:6px">${SPK} Hear</button>`:''}</div>`;
+   h+=`<div class="q">${it.q}</div><div class="opts">${shuffled(it).map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>`;
+   if(strandOf(it)==='dec'&&it.t!=='mc')h+=`<p class="small muted" style="margin-top:10px">Read these silently. You can hear them after you answer.</p>`}
+ h+=`<div id="hintBox"></div><div id="fbBox"></div><div class="foot"><span>${ph==='guided'&&it.h?'<button class="btn ghost sm" id="hintBtn">Show a hint</button>':''}</span><button class="btn" id="chk"${it.t==='mc'||it.t==='sound'||it.t==='syl'?' hidden':''}>Check</button></div></div>`;
+ return h}
+
+function bindItem(st){
+ const it=st.it,ph=st.ph;st.hints=0;st.tries=0;st.replays=0;st.built=[];st.stage=0;
+ const hb=$('#hintBtn');if(hb)hb.onclick=()=>{st.hints=1;$('#hintBox').innerHTML=`<div class="hint">${it.h}</div>`;hb.remove()};
+ if(it.t==='dict'){$('#hw').onclick=()=>{st.replays++;say(it.w)};$('#hs').onclick=()=>{st.replays++;say(it.s)};
+  const a=$('#ans');a.focus();a.onkeydown=e=>{if(e.key==='Enter')$('#chk').click()};$('#chk').onclick=()=>{const v=norm(a.value);if(!v)return;submit(st,v)}}
+ else if(it.t==='build')bindBuild(st);
+ else{const hc=$('#hc');if(hc)hc.onclick=()=>say(strip(it.ctx));
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.locked)return;submit(st,+b.dataset.i,b)})}
+}
+function bindBuild(st){const it=st.it,tray=$('#tray');
+ const draw=()=>{tray.innerHTML=st.built.length?st.built.map((i,k)=>(k?'<span class="plus">+</span>':'')+`<button class="tile ${tileKind(it.tiles[i])}" data-k="${k}" aria-label="Remove ${esc(it.tiles[i])}">${esc(it.tiles[i])}</button>`).join(''):'<span class="ph">Your word goes here</span>';
+  app.querySelectorAll('#bank .tile').forEach(b=>b.classList.toggle('used',st.built.includes(+b.dataset.i)));
+  tray.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(st.stage)return;st.built.splice(+b.dataset.k,1);draw()})};
+ const add=i=>{if(st.stage||st.built.includes(i))return;st.built.push(i);draw()};
+ app.querySelectorAll('#bank .tile').forEach(b=>{b.onclick=()=>add(+b.dataset.i);b.ondragstart=e=>{try{e.dataTransfer.setData('text/plain',b.dataset.i)}catch(x){}}});
+ tray.ondragover=e=>{e.preventDefault();tray.classList.add('over')};tray.ondragleave=()=>tray.classList.remove('over');
+ tray.ondrop=e=>{e.preventDefault();tray.classList.remove('over');const i=+e.dataTransfer.getData('text/plain');if(!isNaN(i))add(i)};
+ draw();
+ $('#chk').onclick=()=>{if(!st.built.length)return;
+  if(it.final&&st.stage===0){st.stage=1;$('#fin').hidden=false;$('#sumline').innerHTML=st.built.map(i=>esc(it.tiles[i])).join(' + ')+' → ?';$('#chk').textContent='Check';const a=$('#ans');a.focus();a.onkeydown=e=>{if(e.key==='Enter')$('#chk').click()};return}
+  if(it.final&&!norm($('#ans').value))return;
+  submit(st,{tiles:st.built.map(i=>it.tiles[i]),word:it.final?norm($('#ans').value):null})};
+ if(it.final)$('#chk').textContent='Next: write it';
+}
+function errTag(it,resp,target){
+ if(it.tags&&it.tags[resp])return it.tags[resp];
+ if(!resp)return 'other';
+ if(target.endsWith('ed')&&resp===target.slice(0,-2)+'t')return 'ed-as-t';
+ if(target.endsWith('ed')&&resp===target.slice(0,-2)+'d')return 'ed-as-d';
+ if(resp.endsWith('full')&&target.endsWith('ful'))return 'ful-one-l';
+ if(/(.)\1/.test(resp)&&resp.replace(/(.)\1/,'$1')===target)return 'doubled';
+ const v=s=>s.replace(/[aeiouyw]+/g,'_');if(v(resp)===v(target)&&resp!==target)return 'vowel-team';
+ return 'other';
+}
+function evaluate(it,resp){
+ if(it.t==='dict'){const ok=norm(resp)===it.w||(it.alt||[]).includes(norm(resp));return [{strand:'spell',ok,target:it.w,response:resp,tag:ok?'':errTag(it,norm(resp),it.w)}]}
+ if(it.t==='build'){const okM=resp.tiles.map(nt).join('|')===it.ans.map(nt).join('|');const out=[{strand:'morph',ok:okM,target:it.ans.map(nt).join(' + '),response:resp.tiles.map(nt).join(' + '),tag:''}];
+  if(it.final){const okS=resp.word===it.final;out.push({strand:'spell',ok:okS,target:it.final,response:resp.word,tag:okS?'':errTag(it,resp.word,it.final),sub:'.w'})}return out}
+ const ok=resp===it.a;return [{strand:strandOf(it),ok,target:strip(it.o[it.a]),response:strip(it.o[resp]),tag:''}]
+}
+function record(st,evs,attempt){
+ const it=st.it,L=it.L&&st.ph==='placement'?it.L:it.id.startsWith('P')?'gap':it.id.split('.')[0];
+ evs.forEach(e=>{const iid=it.id+(e.sub||'');
+  S.records.push({id:uid(),sid:SID,date:today(),ts:Date.now(),lesson:L,strand:e.strand,item:iid,attempt,target:e.target,response:e.response,correct:e.ok,hints:attempt==='retry'?1:st.hints,tag:e.tag,fresh:COUNTED.includes(attempt)?isFresh(SID,iid):false,replays:st.replays||0})});
+ save();
+}
+function submit(st,resp,btn){
+ const it=st.it,ph=st.ph,evs=evaluate(it,resp),ok=evs.every(e=>e.ok);
+ if(st.tries===0){RUN.done.push(RUN.i);RUN.first++;if(ok)RUN.firstOk++;record(st,evs,ph)}else record(st,evs,'retry');
+ st.tries++;st.locked=true;
+ const fb=$('#fbBox'),chk=$('#chk');
+ if(btn)app.querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',b===btn));
+ const afterAudio=strandOf(it)==='dec'&&it.o?`<div class="row" style="margin-top:10px">${it.o.map(w=>`<button class="btn ghost sm spk" data-say="${esc(strip(w))}">${SPK} ${esc(strip(w))}</button>`).join('')}</div>`:'';
+ const reveal=()=>{if(it.o)app.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.i===it.a)b.classList.add('right');else if(b===btn&&!ok)b.classList.add('wrong')})};
+ const ansText=it.t==='dict'?it.w:it.t==='build'?(it.ans.join(' + ')+(it.final?' → '+it.final:'')):strip(it.o[it.a]);
+ const done=(msg,cls)=>{fb.innerHTML=`<div class="fb ${cls}">${msg}${afterAudio}</div>`;chk.hidden=false;chk.textContent='Next';chk.onclick=next;chk.focus();fb.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say))};
+ if(ph==='placement'){fb.innerHTML='<div class="fb">Saved.</div>';chk.hidden=false;chk.textContent='Next';chk.onclick=next;chk.focus();return}
+ if(ok){reveal();done('<b>Yes.</b> '+(it.fb||''),'ok');return}
+ if(st.tries===1&&(ph==='guided'||ph==='independent'||ph==='transfer')){
+  const helpTxt=it.h||(it.fb?it.fb.split('.')[0]+'.':'Look for the base first, then the parts around it.');
+  if(ph==='guided'){fb.innerHTML=`<div class="fb no"><b>Not quite.</b> Here's a hint, then try again.</div>`;$('#hintBox').innerHTML=`<div class="hint">${it.h||helpTxt}</div>`;st.hints=1;unlock(st);return}
+  fb.innerHTML=`<div class="fb no"><b>Not this time.</b> Your first answer is saved. Want to practise this one with a hint? <span class="small">(Practice tries don't count toward your check.)</span><div class="row" style="margin-top:10px"><button class="btn sm" id="retry">Try again with a hint</button><button class="btn ghost sm" id="skip">Show me and move on</button></div></div>`;
+  chk.hidden=true;
+  $('#retry').onclick=()=>{$('#hintBox').innerHTML=`<div class="hint">${hintFor(it)}</div>`;fb.innerHTML='';unlock(st)};
+  $('#skip').onclick=()=>{reveal();done(`The answer: <b>${esc(ansText)}</b>. ${it.fb||''}`,'')};return}
+ reveal();done(`${ok?'':'The answer: <b>'+esc(ansText)+'</b>. '}${it.fb||''}`,'');
+}
+function hintFor(it){if(it.h)return it.h;
+ if(it.t==='dict')return 'Say the word slowly. Find the base, then any suffix or prefix. Check the vowel spelling.';
+ if(it.t==='build')return 'Find the base first. Then ask: what does the word mean, and which prefix or suffix adds that meaning?';
+ if(it.t==='syl')return 'Find each vowel sound first. Every syllable has one.';
+ if(it.t==='sound')return 'Say each word in your head and listen for the vowel sound.';
+ return 'Find the base, then think about what each part adds.'}
+function unlock(st){st.locked=false;const it=st.it;const chk=$('#chk');
+ if(it.t==='dict'){const a=$('#ans');a.value='';a.focus();chk.hidden=false;chk.textContent='Check'}
+ else if(it.t==='build'){st.built=[];st.stage=0;$('#fin').hidden=true;$('#ans').value='';chk.hidden=false;chk.textContent=it.final?'Next: write it':'Check';bindBuild(st)}
+ else{app.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));chk.hidden=true}}
+function doneHTML(){const p=RUN.a.mode==='placement';
+ return `<div class="card"><h2>${p?'Starting point found':'Session complete'}</h2>
+ <p>${p?'Thanks. Your answers help your teacher choose your first lesson. You\'ll see it on your home screen.':'First tries correct: '+RUN.firstOk+' of '+RUN.first+'. Your teacher will use this to plan your next group.'}</p>
+ <p class="small muted">Only you and your teacher can see this.</p><div class="foot"><span></span><button class="btn" id="home">Back to my home</button></div></div>`}
+function finishRun(){const st=S.students[SID];
+ if(RUN.a.mode==='placement')finishPlacement(SID,today());
+ if(RUN.a.assigned)st.assign=null;
+ st.run=null;
+ save();$('#home').onclick=()=>{RUN=null;render()}}
+
+/* ============ TEACHER ============ */
+let TAB='tracker',FILTER='all',SEL='S04';
+function assignTo(sid,lid,mode){const st=S.students[sid];st.assign={lid,mode,date:today()};if(st.run&&st.run.a.mode!=='placement')st.run=null;save()}
+const whyHTML=(sid,a)=>`<b>${MODE[a.mode]}${a.lid?' · '+esc(LX(a.lid).short):''}</b>${S.students[sid].run?' <span class="tag">in progress: step '+(S.students[sid].run.i+1)+'/'+S.students[sid].run.steps.length+'</span>':''}<div class="small">${esc(a.why)}</div>${a.ev&&a.ev.length?`<ul class="why">${a.ev.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}`;
+const pill=(st,extra='')=>`<span class="pill s-${st}">${STAT[st]}${extra}</span>`;
+function renderTeacher(){
+ const tabs=[['tracker','Class tracker'],['groups','Suggested groups'],['student','Student view'],['summary','Progress summary + CSV'],['scope','Scope map'],['align','Alberta alignment'],['guide','Teacher guide'],['settings','Rules + settings']];
+ app.innerHTML=`<div class="wrap"><nav class="tbar" role="tablist">${tabs.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${TAB===k}" data-t="${k}">${l}</button>`).join('')}</nav><div class="tpane" id="tp"></div></div>`;
+ app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;renderTeacher()});
+ ({tracker:tTracker,groups:tGroups,student:tStudent,summary:tSummary,scope:tScope,align:tAlign,guide:tGuide,settings:tSettings})[TAB]($('#tp'));
+}
+function tTracker(el){
+ const ids=Object.keys(S.students);let learn=0,due=0,oral=0;
+ ids.forEach(sid=>{const a=nextActivity(sid);if(a.mode==='reteach'||a.mode==='teacher')learn++;if(a.mode==='recheck')due++;LESSONS.forEach(L=>{const d=strandStatus(sid,L.id,'dec');if(hasSession(sid,L.id)&&!d.oral)oral++})});
+ if(!ids.length){el.innerHTML=`<h1>No students yet</h1><p>Post the web app link in Google Classroom. Each student appears here after they open it while signed in with their school Google account.</p><p class="small muted">Signed in as ${esc(EMAIL)}. <a href="${esc(SHEET)}" target="_blank" rel="noopener">Open the data Sheet</a></p>`;return}
+ el.innerHTML=`<p class="note">Signed in as ${esc(EMAIL)} (teacher). Student work saves to <a href="${esc(SHEET)}" target="_blank" rel="noopener">your Google Sheet</a>. <button class="btn ghost sm" id="refresh">Refresh student work</button><br>Today in the app: <b>${fmt(today())}</b>${S.settings.offset?' (demo clock moved forward '+S.settings.offset+' day'+(S.settings.offset>1?'s':'')+')':''}.</p>
+ <h1>Who needs what before the next group</h1>
+ <div class="figs"><div><b>${learn}</b>students need a reteach or teacher check</div><div><b>${due}</b>retention rechecks due</div><div><b>${oral}</b>skills still need an oral reading check</div><div><b>${S.settings.x} of ${S.settings.y}</b>fresh independent items = initial proficiency</div></div>
+ <div class="row" style="justify-content:space-between"><div class="seg" role="group" aria-label="Strand">${[['all','All three'],['dec','Decoding'],['spell','Spelling'],['morph','Morphology']].map(([k,l])=>`<button aria-pressed="${FILTER===k}" data-f="${k}">${l}</button>`).join('')}</div>
+ <div class="legend small">${Object.keys(STAT).map(k=>pill(k)).join('')}<span class="muted">* oral check still needed · T set by teacher</span></div></div>
+ <div class="scroll" style="margin-top:12px"><table class="grid"><thead><tr><th class="l">Student</th>${LESSONS.map(L=>`<th>${esc(L.short)}<br><span style="font-weight:400">${esc(L.ufli.replace('Aligned to skills in ','').replace('Aligned to a skill in ','').replace(/Extends.*/,'Roots (extension)'))}</span></th>`).join('')}<th>Next activity</th></tr></thead>
+ <tbody>${ids.map(sid=>{const a=nextActivity(sid),st=S.students[sid];return `<tr><th class="l">${esc(st.label)}${st.place&&st.place.gaps.length?' <span class="tag" title="Private flag">gap flag</span>':''}</th>${LESSONS.map(L=>`<td>${cellHTML(sid,L.id)}</td>`).join('')}<td class="small" style="min-width:230px"><b>${MODE[a.mode]}${a.lid?' · '+esc(LX(a.lid).short):''}</b>${st.run?' <span class="tag">in progress</span>':''}<br><span class="muted">${esc(a.why)}</span>${a.ev&&a.ev.length?`<details><summary>Evidence</summary><ul class="why">${a.ev.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></details>`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="small muted">D = decoding, S = spelling, M = morphology. Click any cell to see the responses behind it.</p>`;
+ el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{FILTER=b.dataset.f;renderTeacher()});
+ $('#refresh').onclick=()=>{$('#refresh').textContent='Refreshing…';flush().then(bootApp)};
+ el.querySelectorAll('.cellbtn').forEach(b=>b.onclick=()=>openDrawer(b.dataset.s,b.dataset.l));
+}
+function cellHTML(sid,lid){const s=lessonStats(sid,lid);
+ const mark=(k,v)=>(k==='dec'&&v.all&&!v.oral&&!v.teacher?'<span class="flag">*</span>':'')+(v.teacher?'<span class="flag">T</span>':'');
+ const place=S.students[sid].place&&S.students[sid].place.known.includes(lid)&&!hasSession(sid,lid);
+ if(FILTER==='all')return `<button class="cellbtn" data-s="${sid}" data-l="${lid}" aria-label="${esc(S.students[sid].label)} ${esc(LX(lid).short)}"><div class="tri">${['dec','spell','morph'].map(k=>`<span class="s-${s[k].st}" title="${STRANDS[k]}: ${STAT[s[k].st]}">${k==='dec'?'D':k==='spell'?'S':'M'}${mark(k,s[k])}</span>`).join('')}</div>${place?'<span class="small muted">placement: likely known</span>':''}</button>`;
+ const v=s[FILTER];return `<button class="cellbtn" data-s="${sid}" data-l="${lid}">${pill(v.st,mark(FILTER,v))}<div class="small muted">${v.all?v.allC+'/'+v.all+' first tries':place?'placement: likely known':'no items yet'}</div></button>`}
+
+function openDrawer(sid,lid){
+ const L=LX(lid),s=lessonStats(sid,lid),rec=recommend(sid,lid),st=S.students[sid];
+ const rs=S.records.filter(r=>r.sid===sid&&(r.lesson===lid)).sort((a,b)=>b.ts-a.ts);
+ const os=S.oral.filter(o=>o.sid===sid&&o.lesson===lid);
+ const d=$('#drawer');
+ d.innerHTML=`<div class="drawer" id="dw"><div role="dialog" aria-modal="true" aria-label="Evidence">
+ <div class="row" style="justify-content:space-between"><span class="muted small">${esc(L.ufli)}</span><button class="btn ghost sm" id="dx">Close</button></div>
+ <h2>${esc(st.label)} · ${esc(L.title)}</h2>
+ <div class="row">${['dec','spell','morph'].map(k=>`<div><div class="small muted">${STRANDS[k]}</div>${pill(s[k].st)}<div class="small muted">${s[k].all?`${s[k].allC}/${s[k].all} fresh first tries`:'no items'}${s[k].prof?' · met rule '+fmt(s[k].prof):''}${s[k].note?'<br>'+esc(s[k].note):''}</div></div>`).join('')}</div>
+ <div class="rec"><b>Recommendation.</b> ${rec.text} <b>${esc(rec.act)}</b></div>
+ <div class="box"><h3>Reteach activity (live, 5 minutes)</h3><p>${esc(L.reteach)}</p></div>
+ <div class="cols">
+  <div class="box"><h3>Teacher controls</h3>
+   <div class="row"><button class="btn sm" id="as1">Assign this lesson next</button><button class="btn ghost sm" id="as2">Assign a repeat (fresh items)</button></div>
+   <p class="small muted" style="margin-top:8px">Override a status:</p>
+   ${['dec','spell','morph'].map(k=>`<div class="small" style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:6px"><span>${STRANDS[k]}</span><select data-ov="${k}" aria-label="Override ${STRANDS[k]}"><option value="">Use evidence</option>${Object.keys(STAT).map(x=>`<option value="${x}" ${S.over[sid+'|'+lid+'|'+k]&&S.over[sid+'|'+lid+'|'+k].st===x?'selected':''}>${STAT[x]}</option>`).join('')}</select></div>`).join('')}
+  </div>
+  <div class="box"><h3>Add oral reading check</h3><p class="small muted">Student reads lesson words or a short passage aloud to you. Only this counts as oral reading evidence.</p>
+   <form class="form" id="oralF"><label>Words correct<input type="number" id="oc" min="0" required></label><label>Words attempted<input type="number" id="ot" min="1" required></label><label>Date<input type="date" id="od" value="${today()}"></label><label style="grid-column:1/-1">Note<input type="text" id="on" placeholder="e.g. self-corrected 'heath'"></label><button class="btn sm">Save oral check</button></form>
+   ${os.length?`<p class="small" style="margin-top:8px">${os.map(o=>`${fmt(o.date)}: ${o.correct}/${o.total} (${Math.round(100*o.correct/o.total)}%) ${esc(o.note)}`).join('<br>')}</p>`:''}
+  </div></div>
+ <h3>What ${esc(st.label)} actually did</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Type</th><th>Strand</th><th>Item</th><th>Response</th><th></th><th>Hints</th><th>Error tag</th></tr></thead><tbody>
+ ${rs.map(r=>`<tr><td data-l="Date">${fmt(r.date)}</td><td data-l="Type">${esc(r.attempt)}${COUNTED.includes(r.attempt)&&!r.fresh?' (repeat)':''}</td><td data-l="Strand">${STRANDS[r.strand]}</td><td data-l="Item">${esc(itemLabel(r))}</td><td data-l="Response">${esc(r.response)}</td><td data-l="Result">${r.correct?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</td><td data-l="Hints">${r.hints||0}</td><td data-l="Tag">${r.tag?esc(TAGS[r.tag]||r.tag):''}</td></tr>`).join('')||'<tr><td colspan="8">No responses yet.</td></tr>'}
+ </tbody></table></div>
+ <p class="small muted">Only fresh "independent" and "transfer" first attempts count toward status. Guided, review, placement and retry rows are shown for context.</p>
+ </div></div>`;
+ const close=()=>{d.innerHTML='';renderTeacher()};
+ $('#dx').onclick=close;$('#dw').onclick=e=>{if(e.target.id==='dw')close()};
+ $('#as1').onclick=()=>{assignTo(sid,lid,'lesson');$('#as1').textContent='Assigned ✓'};
+ $('#as2').onclick=()=>{assignTo(sid,lid,'repeat');$('#as2').textContent='Repeat assigned ✓'};
+ d.querySelectorAll('[data-ov]').forEach(s=>s.onchange=()=>{const k=sid+'|'+lid+'|'+s.dataset.ov;if(s.value)S.over[k]={st:s.value,date:today()};else delete S.over[k];save()});
+ $('#oralF').onsubmit=e=>{e.preventDefault();const c=+$('#oc').value,t=+$('#ot').value;if(!(t>0)||c<0||c>t)return;S.oral.push({id:uid(),sid,lesson:lid,date:$('#od').value||today(),correct:c,total:t,note:$('#on').value});save();openDrawer(sid,lid)};
+}
+function itemLabel(r){const it=allItems[r.item.replace(/\.w$/,'')];if(!it)return r.target;
+ if(it.t==='dict')return 'Dictation: '+it.w;if(it.t==='build')return (r.item.endsWith('.w')?'Write after sum: ':'Build: ')+r.target;return strip(it.q).slice(0,70)}
+
+function groups(){
+ const out=[];
+ LESSONS.forEach(L=>['spell','dec','morph'].forEach(k=>{
+  const mem=Object.keys(S.students).filter(sid=>strandStatus(sid,L.id,k).st==='learn');
+  if(!mem.length)return;
+  const byTag={};mem.forEach(sid=>{const tc=tagCounts(strandStatus(sid,L.id,k).R);const top=Object.entries(tc).sort((a,b)=>b[1].length-a[1].length)[0];const key=top&&top[0]!=='other'?top[0]:'general';(byTag[key]=byTag[key]||[]).push(sid)});
+  Object.entries(byTag).forEach(([tag,ids])=>out.push({L,k,tag,ids}));
+ }));
+ return out.sort((a,b)=>b.ids.length-a.ids.length);
+}
+function tGroups(el){
+ const G=groups();const due=[],oral=[],gaps=[];
+ Object.keys(S.students).forEach(sid=>{const a=nextActivity(sid);if(a.mode==='recheck')due.push([sid,a]);LESSONS.forEach(L=>{const d=strandStatus(sid,L.id,'dec');if(hasSession(sid,L.id)&&!d.oral&&!d.teacher)oral.push([sid,L])});const p=S.students[sid].place;if(p&&p.gaps.length)gaps.push([sid,p])});
+ el.innerHTML=`<h1>Suggested small groups</h1><p class="muted">Students are grouped only when they share the same demonstrated need: same skill, same strand, and where possible the same error pattern.</p>
+ ${G.map((g,gi)=>`<div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(g.L.short)} · ${STRANDS[g.k]}${g.tag!=='general'?': '+esc(TAGS[g.tag]):''}</h3><span class="pill s-learn">${g.ids.length} student${g.ids.length>1?'s':''}</span></div>
+ <p class="small muted">${esc(g.L.ufli)}</p>
+ <ul>${g.ids.map(sid=>{const v=strandStatus(sid,g.L.id,g.k);const ex=v.R.filter(r=>!r.correct).slice(-3).map(r=>`${esc(r.target)} → "${esc(r.response)}"`).join('; ');return `<li><b>${esc(S.students[sid].label)}</b>: ${v.allC}/${v.all} fresh first tries correct. ${ex?'Misses: '+ex:''}</li>`}).join('')}</ul>
+ <p><b>Plan:</b> ${esc(g.tag!=='general'&&g.L.tagReteach[g.tag]?g.L.tagReteach[g.tag]:g.L.reteach)}</p>
+ <button class="btn sm" data-g="${gi}">Assign a fresh-item repeat to this group</button></div>`).join('')||'<p>No shared needs right now.</p>'}
+ <div class="cols">
+ <div class="box"><h3>Retention rechecks due</h3>${due.length?'<ul>'+due.map(([sid,a])=>`<li>${esc(S.students[sid].label)}: ${esc(LX(a.lid).short)}. ${esc(a.why)}</li>`).join('')+'</ul>':'<p class="muted">None due today.</p>'}</div>
+ <div class="box"><h3>Oral reading checks to do</h3>${oral.length?'<ul>'+oral.map(([sid,L])=>`<li>${esc(S.students[sid].label)}: ${esc(L.short)}</li>`).join('')+'</ul>':'<p class="muted">All up to date.</p>'}</div>
+ <div class="box"><h3>Private flags: possible earlier gaps</h3><p class="small muted">Students never see these. Each comes from a missed placement probe, so it is one item of evidence, not a diagnosis.</p>${gaps.length?'<ul>'+gaps.map(([sid,p])=>`<li>${esc(S.students[sid].label)}: ${p.gaps.map(esc).join('; ')}</li>`).join('')+'</ul>':'<p class="muted">None.</p>'}</div></div>`;
+ el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=G[+b.dataset.g];g.ids.forEach(sid=>assignTo(sid,g.L.id,'repeat'));b.textContent='Assigned to '+g.ids.length+' ✓'});
+}
+function tStudent(el){
+ if(!S.students[SEL])SEL=Object.keys(S.students)[0];if(!SEL){el.innerHTML='<p>No students yet.</p>';return}
+ const st=S.students[SEL],a=nextActivity(SEL);
+ const rs=S.records.filter(r=>r.sid===SEL).sort((a,b)=>b.ts-a.ts).slice(0,12);
+ const p=st.place;
+ el.innerHTML=`<div class="chips" role="group" aria-label="Student">${Object.values(S.students).map(s=>`<button aria-pressed="${s.id===SEL}" data-s="${s.id}">${esc(s.label)}</button>`).join('')}</div>
+ <h1 style="margin-top:18px">${esc(st.label)}</h1><form class="row small" id="rnF" style="margin-bottom:12px"><span class="muted">${esc(st.email||'')}</span><input type="text" id="rnT" value="${esc(st.label)}" aria-label="Display name" style="max-width:220px"><button class="btn ghost sm">Rename</button></form>
+ <div class="cols">
+ <div class="box"><h3>Working on now, and why</h3><div style="font-size:16px">${whyHTML(SEL,a)}</div>
+  <p class="small muted" style="margin-top:10px">Override the recommendation:</p>
+  <div class="form"><label>Assign lesson<select id="asL">${LESSONS.map(L=>`<option value="${L.id}" ${a.lid===L.id?'selected':''}>${esc(L.short)}</option>`).join('')}</select></label><label>As<select id="asM"><option value="lesson">Full lesson</option><option value="repeat">Repeat with fresh items</option></select></label><button class="btn sm" id="asGo">Assign</button>${st.assign?'<button class="btn ghost sm" id="asClr">Clear override</button>':''}</div></div>
+ <div class="box"><h3>Diagnostic</h3>${p?`<p class="small">Completed ${fmt(p.date)} · ${p.score[0]}/${p.score[1]} skill items correct · start: <b>${esc(p.start==='BEYOND'?'beyond pilot':LX(p.start).short)}</b>${p.focus.length?' (missed '+nm(p.focus)+')':''}${st.startOverride?' · <span class="tag">start overridden</span>':''}</p>
+  <div class="scroll"><table class="dgrid"><thead><tr><th>Skill</th><th>D</th><th>S</th><th>M</th></tr></thead><tbody>${LESSONS.map(L=>`<tr><td>${esc(L.short)}</td>${ALL.map(k=>{const [c,n]=p.res[L.id][k];return `<td>${n?(c===n?'<span class="ok">'+c+'/'+n+'</span>':'<span class="no">'+c+'/'+n+'</span>'):'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="small muted">A skill is "likely known" only if every diagnostic item for it is correct. Diagnostic items never count toward Secure.</p>`:st.run?`<p class="small">In progress: step ${st.run.i+1} of ${st.run.steps.length}. Saved; the student can resume anytime.</p>`:'<p class="muted">Not started.</p>'}
+  <div class="form"><label>Starting lesson (override)<select id="stL">${LESSONS.map(L=>`<option value="${L.id}" ${st.start===L.id?'selected':''}>${esc(L.short)}</option>`).join('')}<option value="BEYOND" ${st.start==='BEYOND'?'selected':''}>Beyond pilot</option></select></label><button class="btn sm" id="stGo">Set start</button>${p?'':'<button class="btn ghost sm" id="skipP">Skip placement</button>'}</div>
+  ${p&&p.gaps.length?`<p class="small" style="margin-top:10px"><span class="tag">private</span> Possible earlier gap: ${p.gaps.map(esc).join('; ')}</p>`:''}</div>
+ </div>
+ <div class="box"><h3>Skills</h3><div class="scroll"><table><thead><tr><th>Skill</th><th>Decoding</th><th>Spelling</th><th>Morphology</th></tr></thead><tbody>${LESSONS.map(L=>{const s=lessonStats(SEL,L.id);return `<tr><td><button class="btn ghost sm" data-l="${L.id}">${esc(L.short)}</button></td>${['dec','spell','morph'].map(k=>`<td>${pill(s[k].st)}<div class="small muted">${s[k].all?s[k].allC+'/'+s[k].all:''}</div></td>`).join('')}</tr>`}).join('')}</tbody></table></div></div>
+ <div class="cols">
+ <div class="box"><h3>Add observation</h3><form class="form" id="obF"><label style="grid-column:1/-1">Observation<input type="text" id="obT" required placeholder="What you saw in group"></label><button class="btn sm">Save</button></form>
+  ${S.obs.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.text)}</p>`).join('')}</div>
+ <div class="box"><h3>Teacher-collected measures</h3><p class="small muted">DIBELS ORF or other evidence you collected. Kept separate from Rootwork results and never used in statuses.</p>
+  <form class="form" id="exF"><label>Measure<input type="text" id="exM" value="DIBELS 8 ORF"></label><label>Score<input type="text" id="exS" placeholder="e.g. 104 WCPM" required></label><label>Accuracy<input type="text" id="exA" placeholder="e.g. 95%"></label><label>Date<input type="date" id="exD" value="${today()}"></label><button class="btn sm">Save</button></form>
+  ${S.ext.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.measure)}, ${esc(o.score)}${o.acc?', '+esc(o.acc)+' accuracy':''}. ${esc(o.note||'')}</p>`).join('')}</div></div>
+ <div class="box"><h3>Recent evidence</h3><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Skill</th><th>Type</th><th>Strand</th><th>Target</th><th>Response</th><th></th></tr></thead><tbody>${rs.map(r=>`<tr><td data-l="Date">${fmt(r.date)}</td><td data-l="Skill">${r.lesson==='gap'?'Earlier skill':esc(LX(r.lesson).short)}</td><td data-l="Type">${esc(r.attempt)}${r.hints?' (hint)':''}</td><td data-l="Strand">${STRANDS[r.strand]}</td><td data-l="Target">${esc(r.target)}</td><td data-l="Response">${esc(r.response)}</td><td data-l="Result">${r.correct?'<span class="ok">✓</span>':'<span class="no">✗</span>'}</td></tr>`).join('')||'<tr><td colspan="7">No evidence yet.</td></tr>'}</tbody></table></div></div>`;
+ el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SEL=b.dataset.s;renderTeacher()});
+ el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>openDrawer(SEL,b.dataset.l));
+ $('#asGo').onclick=()=>{assignTo(SEL,$('#asL').value,$('#asM').value);renderTeacher()};
+ const c=$('#asClr');if(c)c.onclick=()=>{st.assign=null;save();renderTeacher()};
+ $('#stGo').onclick=()=>{st.start=$('#stL').value;st.startOverride=true;save();renderTeacher()};
+ const sk=$('#skipP');if(sk)sk.onclick=()=>{st.start=$('#stL').value;st.startOverride=true;save();renderTeacher()};
+ $('#rnF').onsubmit=e=>{e.preventDefault();const v=$('#rnT').value.trim();if(v){st.label=v;save();renderTeacher()}};
+ $('#obF').onsubmit=e=>{e.preventDefault();S.obs.push({id:uid(),sid:SEL,date:today(),text:$('#obT').value});save();renderTeacher()};
+ $('#exF').onsubmit=e=>{e.preventDefault();S.ext.push({id:uid(),sid:SEL,date:$('#exD').value||today(),measure:$('#exM').value,score:$('#exS').value,acc:$('#exA').value,note:'Entered by teacher.'});save();renderTeacher()};
+}
+function csvRows(){
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[['date','student','skill','ufli_alignment','strand','evidence_type','item','target','first_response','correct','hints','error_tag','fresh_item','counts_toward_status']];
+ S.records.slice().sort((a,b)=>a.ts-b.ts).forEach(r=>{const L=LX(r.lesson);rows.push([r.date,S.students[r.sid].label,L?L.title:'Earlier skill probe',L?L.ufli:'Before Lesson 89',STRANDS[r.strand],r.attempt,r.item,r.target,r.response,r.correct?1:0,r.hints||0,r.tag?TAGS[r.tag]||r.tag:'',r.fresh?1:0,COUNTED.includes(r.attempt)&&r.fresh?1:0])});
+ S.oral.forEach(o=>{const L=LX(o.lesson);rows.push([o.date,S.students[o.sid].label,L.title,L.ufli,'Decoding','teacher oral reading check','', '',o.correct+'/'+o.total,100*o.correct/o.total>=S.settings.oral?1:0,0,'','', 'oral'])});
+ S.obs.forEach(o=>rows.push([o.date,S.students[o.sid].label,'','','','teacher observation','','',o.text,'','','','','0']));
+ return rows.map(r=>r.map(q).join(',')).join('\n');
+}
+function csvExt(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return [['date','student','measure','score','accuracy','note'],...S.ext.map(e=>[e.date,S.students[e.sid].label,e.measure,e.score,e.acc,e.note])].map(r=>r.map(q).join(',')).join('\n')}
+function tSummary(el){
+ if(!S.students[SEL])SEL=Object.keys(S.students)[0];if(!SEL){el.innerHTML='<p>No students yet.</p>';return}
+ const st=S.students[SEL];
+ const lines=LESSONS.map(L=>{const s=lessonStats(SEL,L.id);if(!Object.values(s).some(v=>v.all)&&!S.oral.some(o=>o.sid===SEL&&o.lesson===L.id))return '';
+  return `<tr><td data-l="Skill">${esc(L.title)}<div class="small muted">${esc(L.ufli)}</div></td>${['dec','spell','morph'].map(k=>{const v=s[k];return `<td data-l="${STRANDS[k]}">${pill(v.st)}<div class="small">${v.all?`${v.allC}/${v.all} fresh first tries`:'—'}${v.prof?`<br>Met ${S.settings.x}/${S.settings.y} rule ${fmt(v.prof)}`:''}${v.oral&&k==='dec'?`<br>Oral ${v.oral.correct}/${v.oral.total} on ${fmt(v.oral.date)}`:''}</div></td>`}).join('')}</tr>`}).join('');
+ el.innerHTML=`<div class="chips noprint" role="group">${Object.values(S.students).map(s=>`<button aria-pressed="${s.id===SEL}" data-s="${s.id}">${esc(s.label)}</button>`).join('')}</div>
+ <h1 style="margin-top:18px">Progress summary: ${esc(st.label)}</h1>
+ <p class="muted">For intervention or IPP documentation. Statuses describe skill evidence from this program. They are not grade-level equivalents or standardized scores.</p>
+ <p class="small">Placement: ${st.place?fmt(st.place.date)+', started at '+esc(st.start==='BEYOND'?'beyond pilot':LX(st.start).short):'not placed'}. Proficiency rule: ${S.settings.x} of the last ${S.settings.y} fresh independent first attempts per strand (minimum ${S.settings.min}), then a retention check on a later day. Decoding needs a teacher oral check (≥${S.settings.oral}%) to be Secure.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Decoding</th><th>Spelling</th><th>Morphology</th></tr></thead><tbody>${lines||'<tr><td colspan="4">No evidence yet.</td></tr>'}</tbody></table></div>
+ <h3 style="margin-top:20px">Teacher observations</h3>${S.obs.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.text)}</p>`).join('')||'<p class="small muted">None.</p>'}
+ <h3>Teacher-collected measures (separate from in-app results)</h3>${S.ext.filter(o=>o.sid===SEL).map(o=>`<p class="small">${fmt(o.date)}: ${esc(o.measure)}, ${esc(o.score)}${o.acc?', '+esc(o.acc):''}</p>`).join('')||'<p class="small muted">None entered.</p>'}
+ <div class="box noprint" style="margin-top:20px"><h3>CSV export (whole class)</h3><p class="small muted">Download asks you to confirm the save. If a download is blocked, copy the text below instead.</p>
+ <div class="row"><button class="btn sm" id="dl1">Download evidence CSV</button><button class="btn ghost sm" id="dl2">Download teacher measures CSV</button><button class="btn ghost sm" id="cp">Copy evidence CSV</button></div>
+ <textarea id="csv" readonly style="margin-top:10px" aria-label="Evidence CSV"></textarea></div>`;
+ $('#csv').value=csvRows();
+ el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SEL=b.dataset.s;renderTeacher()});
+ const dl=async(txt,name)=>{let d=null;try{d=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+  if(d){try{await d.save({filename:name,data:new Blob([txt],{type:'text/csv'})})}catch(e){if(e&&e.code!=='declined')$('#csv').select()}return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){$('#csv').select()}};
+ $('#dl1').onclick=()=>dl(csvRows(),'rootwork-evidence-'+today()+'.csv');$('#dl2').onclick=()=>dl(csvExt(),'rootwork-teacher-measures-'+today()+'.csv');
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(csvRows());$('#cp').textContent='Copied ✓'}catch(e){$('#csv').select();$('#cp').textContent='Selected: press Ctrl+C'}};
+}
+function tScope(el){
+ el.innerHTML=`<h1>Scope map: UFLI Lessons 89–128 with a morphology thread</h1>
+ <p class="note">Lesson numbers and targets were checked against published UFLI scope-and-sequence listings. The UFLI Toolbox site itself could not be opened from the build environment, so please spot-check against the Toolbox. Rows marked "confirm" had conflicting listings. Rootwork lessons are original and labelled "aligned to a skill in", not UFLI materials.</p>
+ <div class="legend small"><span class="pill s-secure">Playable</span><span class="pill s-need">Future</span></div>
+ ${SCOPE.map(u=>`<div class="box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(u.unit)} · UFLI ${u.range}</h3>${u.confirm?'<span class="tag">numbering: confirm in Toolbox</span>':''}</div><p class="small muted">Morphology thread: ${esc(u.morph)}</p>
+ <div class="scroll"><table><tbody>${u.lessons.map(([n,t,lid])=>`<tr class="${lid?'':'future'}"><td style="width:60px">${n}</td><td>${esc(t)}</td><td style="width:220px">${lid?`<span class="pill s-secure">Playable</span> ${esc(LX(lid).short)}`:'<span class="pill s-need">Future</span>'}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
+ <p class="small muted">Lessons 1–88 (short vowels, silent e, long vowel teams) are not part of the core pathway. Placement includes two private probes for those skills; a miss is flagged for you only.</p>`;
+}
+function tAlign(el){
+ const rows=[
+  ['oo, ew, ue, ui + -ed (L1)','2.1 Use phonics and structural analysis','Teacher oral check on lesson words; silent sound-match items; dictated -ed words spelled with ed'],
+  ['ea as /ĕ/, heal/health (L2)','2.1 Use phonics and structural analysis','Reads ea words in a passage aloud (oral check); spells health/meant; names the family word'],
+  ['oi/oy, ou/ow + -ment, -able (L3)','2.1 Use phonics and structural analysis','Spells oi/oy by position; builds employment and keeps oy; meaning of announced in a news brief'],
+  ['Prefixes and suffixes (L4)','2.1 Use phonics and structural analysis (structural analysis)','Real-prefix test; explains what -less or -ly changes; judges a source using harmless/unhelpful'],
+  ['Suffix spelling changes (L5)','2.1 (structural analysis) and 4.2 Attend to conventions: spelling','Word sum plus written word (rely + able → reliable); explains what changed and why'],
+  ['Latin roots rupt, dict, port (L6)','2.1 Use phonics and structural analysis; 2.1 Use references','Explains contradict or disrupt from its root in a science write-up; reads multisyllable root words aloud']];
+ el.innerHTML=`<h1>Alberta Grade 7 ELA alignment</h1>
+ <p class="note">Program in effect for Grade 7 in 2026–27: the <b>English Language Arts Program of Studies (2000)</b>, Grades 7–9. Alberta's new K–6 English Language Arts and Literature curriculum does not cover Grade 7, and Grade 7–9 ELA was not on the province's 2026–27 piloting list. LearnAlberta lists Grade 7 ELA as implemented, published 2000. The 2.1 wording below was confirmed through search results that quote the LearnAlberta Grade 7 page. Direct access to LearnAlberta was blocked from the build environment, so the 4.2 and "Use references" lines show headings only. Please check exact wording there.</p>
+ <div class="box"><b>General Outcome 2, Specific Outcome 2.1 Use Strategies and Cues, "Use phonics and structural analysis" (Grade 7):</b> "apply, flexibly, knowledge of phonics, sight vocabulary, structural analysis, language and context clues, depending on the purpose and rate of reading"</div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Intervention skill</th><th>Grade 7 outcome it supports</th><th>Evidence you can observe</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Skill">${esc(r[0])}</td><td data-l="Outcome">${esc(r[1])}</td><td data-l="Evidence">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+ <p class="small muted">Every transfer task uses short text in a familiar Grade 7 setting: evaluating a source, explaining a science result, or reading a news brief.</p>`;
+}
+function tGuide(el){
+ el.innerHTML=`<h1>Teacher guide</h1><div class="cols">
+ <div class="box"><h3>Diagnostic and placement</h3><p>Every student starts with "Find my starting point": 20 untimed items, one decoding, one spelling and one morphology item for each of the six pilot skills, plus two private probes for earlier skills (ai and silent e). Each answer saves as it's given, so a student can stop and pick up at the same step. Students see no right/wrong. Scoring is per skill and strand. A skill is "likely known" only if all its items are correct, and the student starts at the first skill that isn't, with the missed strands noted as the focus. Diagnostic items never make a skill Secure. Missed earlier-skill probes appear only as private flags. You can override the start, or skip the diagnostic, in Student view.</p></div>
+ <div class="box"><h3>Pacing: how the next activity is chosen</h3><p>In order: (1) your override, if any; (2) a <b>memory check</b> for any strand that met the rule on an earlier day; (3) the current skill. Within a skill, only the strands that fresh independent checks show as <b>Learning</b> get targeted (for example, spelling only), using items the student hasn't seen. Strands already Ready aren't re-drilled. When fresh items run out, the app asks for a teacher check rather than reusing items. The tracker and Student view show the reason and the evidence for every decision.</p></div>
+ <div class="box"><h3>What a session looks like</h3><p>Review item from an earlier skill, then a worked example showing syllables (to read) and morphemes (to understand), then 4 guided items with hints, then 9 fresh independent items (3 per strand), then a short passage and 2 transfer questions. About 12–15 minutes, untimed. Dictation audio can be replayed. Decoding items are read silently, and audio for those words unlocks only after the student answers.</p></div>
+ <div class="box"><h3>How evidence is counted</h3><p>Every response saves the skill, item, first response, correct or not, hints, attempt type, date and error tag. Only <b>fresh, first-attempt independent and transfer</b> items count toward status. Guided, review, placement and hinted retries are saved but never count. Decoding, spelling and morphology are tracked separately. In-app decoding items are silent pattern checks; reading aloud is confirmed only through your oral check.</p></div>
+ <div class="box"><h3>Statuses</h3><p><b>Needs a check:</b> fewer than ${S.settings.min} fresh items. <b>Learning:</b> below the rule. <b>Ready for a recheck:</b> met ${S.settings.x} of the last ${S.settings.y} (scaled when fewer, minimum ${S.settings.min}). <b>Secure:</b> met the rule again on a later day. For decoding, also needs a teacher oral check of at least ${S.settings.oral}%. You can edit the rule in Rules + settings.</p></div>
+ <div class="box"><h3>Suggested groups</h3><p>Students are grouped when they are "Learning" in the same skill and strand, and split further by their most common error tag (for example, -t for -ed). Each group lists the actual misses, a 5-minute reteach, and a button that assigns a repeat with fresh items. Rechecks due, oral checks to do and private gap flags are listed below the groups.</p></div>
+ <div class="box"><h3>Saving and privacy</h3><p>This prototype saves to this browser's local storage only. Anyone using the same browser profile can open teacher view and every student's record, and clearing browser data erases it. Use fictional IDs only. A school rollout would need CBE-approved sign-in, teacher-only access, a privacy impact assessment under Alberta's FOIP Act, server storage in Canada with retention rules, and parent communication.</p></div>
+ </div>`;
+}
+function tSettings(el){
+ const s=S.settings;
+ el.innerHTML=`<h1>Rules and settings</h1>
+ <div class="box"><h3>Classroom proficiency rule</h3><form class="form" id="rf" style="max-width:640px"><label>Correct (X)<input type="number" id="rx" min="1" value="${s.x}"></label><label>Of last (Y) fresh items<input type="number" id="ry" min="1" value="${s.y}"></label><label>Minimum items before a status<input type="number" id="rm" min="1" value="${s.min}"></label><label>Oral check accuracy for Secure decoding (%)<input type="number" id="ro" min="50" max="100" value="${s.oral}"></label><button class="btn sm">Save rule</button></form>
+ <p class="small muted">With fewer than Y items, the rule scales: at least X÷Y of the items must be correct (3 items at 4/5 means 3 of 3).</p></div>
+ <div class="box"><h3>Demo clock</h3><p>Retention checks need a later day. Move the app's date forward to try a recheck without waiting.</p><div class="row"><button class="btn sm" id="d1">Pretend it's tomorrow (+1 day)</button><button class="btn ghost sm" id="d0">Back to real date</button><span class="muted small">App date: ${fmt(today())}</span></div></div>
+ <div class="box"><h3>Data</h3><p class="small">Saved to <a href="${esc(SHEET)}" target="_blank" rel="noopener">your Google Sheet</a>. Each student's browser only ever receives that student's own records. To add a co-teacher, add their email to the TEACHER_EMAILS script property (see SETUP.md).</p></div>`;
+ $('#rf').onsubmit=e=>{e.preventDefault();const x=+$('#rx').value,y=+$('#ry').value,m=+$('#rm').value;if(x<1||y<x||m<1)return;Object.assign(s,{x,y,min:m,oral:+$('#ro').value});save();renderTeacher()};
+ $('#d1').onclick=()=>{s.offset=(s.offset||0)+1;save();renderTeacher()};$('#d0').onclick=()=>{s.offset=0;save();renderTeacher()};
+}
+
+/* ============ BOOT ============ */
+function bootApp(){
+ if(!S)app.innerHTML='<div class="stage wrap"><p class="muted">Loading Rootwork…</p></div>';
+ return server('boot').then(b=>{ROLE=b.role;ME=b.sid;EMAIL=b.email;SHEET=b.sheetUrl||'';S=b.state;
+  S.settings=Object.assign({x:4,y:5,min:3,oral:90,offset:0},S.settings);
+  Object.values(S.students).forEach(st=>{['start','place','assign'].forEach(k=>{if(st[k]===undefined)st[k]=null})});
+  markAll();syncMsg('saved');
+  $('#who').textContent=ROLE==='teacher'?'Teacher · '+EMAIL:'Signed in as '+EMAIL;
+  if(ROLE==='student'){const m=document.querySelector('.modes');if(m)m.remove();view='student';SID=ME;RUN=null}
+  else{if(!S.students[SEL])SEL=Object.keys(S.students).find(id=>id!=='TEST')||Object.keys(S.students)[0]||null;if(view!=='student')view='teacher';$('#mStudent').setAttribute('aria-pressed',view==='student');$('#mTeacher').setAttribute('aria-pressed',view==='teacher')}
+  render()})
+ .catch(e=>{const m=String(e&&e.message||e);
+  app.innerHTML=`<div class="stage wrap"><h1>${m.includes('SIGN_IN')?'Please sign in':'Rootwork couldn\'t load'}</h1><p>${m.includes('SIGN_IN')?'Open this link while signed in to your school Google account.':m.includes('NO_SERVER')?'This page runs inside the Google Apps Script web app. See classroom/SETUP.md.':'Check your connection and reload the page.'}</p></div>`})}
+S=null;let view0=bootApp();
+window.__rw={get S(){return S},get RUN(){return RUN},allItems,nextActivity,strandStatus,recommend};
+}
+</script>
+
+</body></html>
