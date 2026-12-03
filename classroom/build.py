@@ -119,7 +119,7 @@ r"""function bootApp(){
   else{if(!S.students[SEL])SEL=Object.keys(S.students).find(id=>id!=='TEST')||Object.keys(S.students)[0]||null;if(view!=='student')view='teacher';$('#mStudent').setAttribute('aria-pressed',view==='student');$('#mTeacher').setAttribute('aria-pressed',view==='teacher')}
   render()})
  .catch(e=>{const m=String(e&&e.message||e);
-  app.innerHTML=`<div class="stage wrap"><h1>${m.includes('SIGN_IN')?'Please sign in':'The app couldn\'t load'}</h1><p>${m.includes('SIGN_IN')?'Open this link while signed in to your school Google account.':m.includes('NO_SERVER')?'This page runs inside the Google Apps Script web app. See classroom/SETUP.md.':'Check your connection and reload the page.'}</p></div>`})}
+  app.innerHTML=`<div class="stage wrap"><h1>${m.includes('SIGN_IN')?'Please sign in':'The app couldn\'t load'}</h1><p>${m.includes('SIGN_IN')?'Google did not tell the app which account you are using. This happens when you are signed in to more than one Google account, or with an account from a different organization than the teacher. Sign out of all Google accounts, sign back in with only your school account, then open this link again.':m.includes('NO_SERVER')?'This page runs inside the Google Apps Script web app. See classroom/SETUP.md.':'Check your connection and reload the page.'}</p></div>`})}
 S=null;let view0=bootApp();""")
 swap("render();\n}\n</script>", "}\n</script>")
 swap("let view='student',SID=null,RUN=null;", "let view='teacher',SID=null,RUN=null;")
