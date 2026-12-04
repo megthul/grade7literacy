@@ -59,7 +59,7 @@ window.addEventListener('beforeunload',e=>{if(pending||inFlight){e.preventDefaul
 # Student picker: only teachers see it (to try lessons as a student).
 swap("""function renderWho(){
  app.innerHTML=`<div class="stage wrap"><h1>Who's working today?</h1><p class="muted">Tap your student number. Your progress is private: only you and your teacher see it.</p>
- <div class="who">${Object.values(S.students).map(s=>`<button data-s="${s.id}">${esc(s.label)}<small>${s.id==='S08'?'New: start here for the demo':MODE[nextActivity(s.id).mode]}</small></button>`).join('')}</div>
+ <div class="who">${Object.values(S.students).map(s=>`<button data-s="${s.id}">${esc(s.label)}<small>${s.id==='S08'?'New: start here for the demo':KIDMODE[nextActivity(s.id).mode]}</small></button>`).join('')}</div>
  <p class="small muted" style="margin-top:22px">Sample data: all students are fictional. On a shared device, progress is saved in this browser only.</p></div>`;
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{SID=b.dataset.s;render()});
 }""",
