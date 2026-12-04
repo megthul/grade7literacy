@@ -333,6 +333,25 @@ a{color:var(--acc)}
 .mystats{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.mystats summary{cursor:pointer;font-weight:900}
 .sheet{position:fixed;inset:0;background:rgba(10,8,25,.7);display:grid;place-items:end center;z-index:60;padding:12px}
 .sheet>div{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:12px}
+
+/* AVATAR */
+.av{position:relative;display:inline-block;border-radius:50%;background:var(--avbg,#F49AB8);flex:none}
+.av .bear{position:absolute;left:10%;top:14%;width:80%;height:72%}
+.av i{position:absolute;font-style:normal;line-height:1;transform:translate(-50%,-50%)}
+.av .av-head{left:50%;top:8%;font-size:.36em}.av .av-face{left:50%;top:33%;font-size:.26em}.av .av-neck{left:50%;top:62%;font-size:.2em}
+.av .av-pal{left:84%;top:84%;font-size:.26em;background:var(--bg);border-radius:50%;padding:.12em;box-shadow:0 0 0 .04em var(--ink)}
+.av-s{width:52px;height:52px;font-size:52px}.hero-bear.av{width:140px;height:140px;font-size:140px}.av-xl{width:150px;height:150px;font-size:150px}
+@media(max-width:600px){.hero-bear.av{width:120px;height:120px;font-size:120px}}
+.hud-avb{position:relative;border:0;background:none;padding:0;cursor:pointer;flex:none}.hud-avb .pen{position:absolute;right:-6px;bottom:-4px;font-size:13px;background:var(--acc);border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.title-chip{display:inline-block;margin-top:6px;background:var(--accSoft);color:var(--accS);border:1px solid var(--acc);border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px}
+.avsheet{gap:14px!important;padding-top:0!important}.av-prev{display:flex;gap:16px;align-items:center;position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}.av-prev h2{margin:0;font-size:30px}
+.av-sec b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.avg{display:flex;flex-wrap:wrap;gap:8px}
+.avo{width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:24px;cursor:pointer;padding:0;display:grid;place-items:center;color:var(--ink)}
+.avo.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(244,154,184,.35)}.avo.off{opacity:.5;font-size:14px}
+.avo .sw{width:30px;height:30px;border-radius:50%;display:block}
+.avt .avo{width:auto;height:auto;padding:8px 12px;font-size:14px;font-weight:800;border-radius:999px}
+@media(max-width:600px){.av-prev{gap:12px}.av-prev .av-xl{width:96px;height:96px;font-size:96px}.av-prev h2{font-size:24px}}
 </style>
 
 <header class="top wrap">
@@ -871,7 +890,7 @@ function todayGroupsHTML(){const wd=new Date(today()+'T12:00:00').getDay();
 const CHARS={Maya:'#F49AB8',Jayden:'#8EC5FF',Priya:'#F2D78E',Leo:'#A8D8B6',Zara:'#C8A8F4',Sam:'#F7B48E'};
 function chatHTML(P,small){return `<div class="chat${small?' sm':''}"><div class="chat-h">☕ 7B group chat · <b>${esc(P.title)}</b></div>${P.chat.map(([n,t])=>`<div class="bub"><span class="who" style="color:${CHARS[n]||'#fff'}">${esc(n)}</span>${esc(t)}</div>`).join('')}</div>`}
 const LEVELS=[['Cub',0],['Scout',100],['Ranger',250],['Grizzly',450],['Alpha',700],['Legend',1000]];
-const GEAR=[null,['🧢','Cap'],['😎','Shades'],['🎧','Headphones'],['🧥','Hoodie'],['👑','Crown']];
+const GEAR=[null,['🧢','Cap'],['😎','Shades'],['🎧','Headphones'],['🏅','Gold medal'],['👑','Crown']];
 const BADGE={L1:['🫐','Vowel Team Captain'],L2:['🔎','Word Family Detective'],L3:['💥','Diphthong Destroyer'],L4:['🎯','Affix Ace'],L5:['🩺','Spelling Surgeon'],L6:['🌋','Root Raider']};
 const xpOf=sid=>S.records.filter(r=>r.sid===sid&&r.correct&&r.attempt!=='placement').reduce((t,r)=>t+(r.attempt==='retry'?5:10),0);
 function levelOf(xp){let i=0;LEVELS.forEach(([,m],k)=>{if(xp>=m)i=k});const nx=LEVELS[i+1];return {i,name:LEVELS[i][0],xp,next:nx?nx[1]:null,nextName:nx?nx[0]:null,base:LEVELS[i][1]}}
@@ -906,10 +925,42 @@ function mapHTML(sid,cur){const ns=LESSONS.map(L=>nodeState(sid,L)),cleared=ns.f
   <div class="map-cap" id="mcap" aria-live="polite">${(()=>{const k=LESSONS.findIndex(L=>L.id===cur);return k>=0?`Up next: <b>${esc(LESSONS[k].short)}</b>`:'Tap a stop to see it'})()}</div>`}
 const ALLBADGES=[['🧭','Found my level'],...LESSONS.map(L=>BADGE[L.id]),['💪','Comeback Kid'],['🔥','3-day streak']];
 function lockerHTML(sid){const have=new Set(badgesOf(sid).map(b=>b[1])),lv=levelOf(xpOf(sid));
- return `<div class="sec-h"><h3>🎒 Locker</h3><span class="pill-c">${have.size}/${ALLBADGES.length}</span></div><div class="locker">${ALLBADGES.map(([e,n])=>`<button class="lk${have.has(n)?'':' off'}" data-lk="${esc(have.has(n)?n:n+' (locked)')}" aria-label="${esc(n)}${have.has(n)?'':', locked'}">${have.has(n)?e:'🔒'}</button>`).join('')}
+ return `<div class="sec-h"><h3>🎒 Locker</h3><span class="row" style="gap:8px"><button class="btn sm" id="avEdit2">🎨 Style my bear</button><span class="pill-c">${have.size}/${ALLBADGES.length}</span></span></div><div class="locker">${ALLBADGES.map(([e,n])=>`<button class="lk${have.has(n)?'':' off'}" data-lk="${esc(have.has(n)?n:n+' (locked)')}" aria-label="${esc(n)}${have.has(n)?'':', locked'}">${have.has(n)?e:'🔒'}</button>`).join('')}
  ${GEAR.slice(1).map((g,k)=>`<button class="lk gearlk${lv.i>=k+1?'':' off'}" data-lk="${esc(lv.i>=k+1?g[1]+' for your bear':g[1]+': unlocks at '+LEVELS[k+1][0])}" aria-label="${g[1]}">${lv.i>=k+1?g[0]:'🔒'}</button>`).join('')}</div><div class="map-cap" id="lcap" aria-live="polite">Tap anything to see what it is</div>`}
+/* AVATAR: students style their own bear. Saved on the student record (st.look) and in this browser as a backup. */
+const AV_BG=[['pink','#F49AB8',0],['plum','#7A5BC7',0],['sky','#6FB7F5',0],['mint','#7FD1A4',0],['gold','#F2C45A',0],['ice','#DCE8F7',0],
+ ['sunset','linear-gradient(135deg,#FF8A5B,#F49AB8 55%,#9B6BF2)',2],['galaxy','radial-gradient(circle at 30% 25%,#C9A8FF 0 6%,transparent 7%),radial-gradient(circle at 75% 70%,#fff 0 3%,transparent 4%),linear-gradient(160deg,#2B1B5E,#5A2E8C)',4],
+ ['aurora','linear-gradient(160deg,#2BD9A8,#3B7BF0 50%,#B35CF0)',6],['holo','conic-gradient(from 30deg,#FFB3D9,#B3E5FF,#C8FFB3,#FFF1B3,#FFB3D9)',8]];
+const AV_SLOT={head:[['bow','🎀','Bow',0],['cap','🧢','Cap',1],['phones','🎧','Headphones',3],['crown','👑','Crown',5]],face:[['shades','😎','Shades',2]],neck:[['medal','🏅','Gold medal',4]]};
+const AV_PAL=['⚡','🔥','🎮','🏀','🏒','⚽','🎨','🎵','🐾','💅','⭐','🍕'];
+function lookOf(sid){const st=S.students[sid]||{};let l=st.look;if(!l){try{l=JSON.parse(localStorage.getItem('lakeshore.look.'+sid)||'null')}catch(e){}}l=l||{};
+ const lv=levelOf(xpOf(sid)).i,nb=badgesOf(sid).length,o={};
+ const bg=AV_BG.find(b=>b[0]===l.bg&&nb>=b[2]);o.bg=bg?bg[0]:'pink';
+ Object.keys(AV_SLOT).forEach(k=>{const it=AV_SLOT[k].find(x=>x[0]===l[k]&&lv>=x[3]);o[k]=it?it[0]:(l[k]===undefined&&!st.look&&k==='head'&&lv>=1?[...AV_SLOT.head].reverse().find(x=>lv>=x[3]&&x[3]>0)[0]:'')});
+ o.pal=AV_PAL.includes(l.pal)?l.pal:'';o.title=badgesOf(sid).some(b=>b[1]===l.title)?l.title:'';return o}
+function setLook(sid,o){const st=S.students[sid];st.look=o;try{localStorage.setItem('lakeshore.look.'+sid,JSON.stringify(o))}catch(e){}save()}
+function avatarHTML(sid,cls,o){o=o||lookOf(sid);const bg=AV_BG.find(b=>b[0]===o.bg)||AV_BG[0],em=k=>{const it=AV_SLOT[k].find(x=>x[0]===o[k]);return it?`<i class="av-${k}">${it[1]}</i>`:''};
+ return `<span class="av ${cls||''}" style="--avbg:${bg[1]}" aria-hidden="true"><span class="bear"></span>${em('neck')}${em('face')}${em('head')}${o.pal?`<i class="av-pal">${o.pal}</i>`:''}</span>`}
+function openLocker(){const sid=SID,lv=levelOf(xpOf(sid)).i,nb=badgesOf(sid).length;let o=lookOf(sid);
+ const d=document.createElement('div');document.body.appendChild(d);
+ const opt=(grp,val,inner,locked,lab,on)=>`<button class="avo${on?' on':''}${locked?' off':''}" data-g="${grp}" data-v="${esc(val)}" aria-pressed="${on}" ${locked?`aria-disabled="true" title="${esc(lab)}"`:`title="${esc(lab)}"`}>${locked?'🔒':inner}</button>`;
+ const draw=()=>{const lvN=n=>LEVELS[n][0];
+  d.innerHTML=`<div class="sheet" id="sh"><div role="dialog" aria-modal="true" aria-label="Style your bear" class="avsheet">
+  <div class="av-prev">${avatarHTML(sid,'av-xl',o)}<div><h2>Style your bear</h2>${o.title?`<span class="title-chip">${esc(o.title)}</span>`:''}<p class="small muted" id="avcap">Tap to try things on. 🔒 = keep playing to unlock.</p></div></div>
+  <div class="av-sec"><b>Colour</b><div class="avg">${AV_BG.map(b=>opt('bg',b[0],`<span class="sw" style="background:${b[1]}"></span>`,nb<b[2],nb<b[2]?`Earn ${b[2]} badges`:b[0],o.bg===b[0])).join('')}</div></div>
+  <div class="av-sec"><b>Fit</b><div class="avg">${opt('head','','✖️',false,'No hat',!o.head)}${Object.keys(AV_SLOT).map(k=>AV_SLOT[k].map(x=>opt(k,x[0],x[1],lv<x[3],lv<x[3]?`${x[2]}: reach ${lvN(x[3])}`:x[2],o[k]===x[0])).join('')).join('')}</div></div>
+  <div class="av-sec"><b>Sidekick</b><div class="avg">${opt('pal','','✖️',false,'No sidekick',!o.pal)}${AV_PAL.map(e=>opt('pal',e,e,false,'Sidekick',o.pal===e)).join('')}</div></div>
+  <div class="av-sec"><b>Title</b><div class="avg avt">${opt('title','','None',false,'No title',!o.title)}${ALLBADGES.map(([e,n])=>{const has=badgesOf(sid).some(b=>b[1]===n);return opt('title',n,`${e} ${esc(n)}`,!has,has?n:`${n}: earn this badge`,o.title===n)}).join('')}</div></div>
+  <button class="btn play" id="shx">Done</button></div></div>`;
+  d.querySelectorAll('.avo').forEach(b=>b.onclick=()=>{if(b.classList.contains('off')){$('#avcap').textContent='🔒 '+b.title;return}
+   const g=b.dataset.g,v=b.dataset.v;o=Object.assign({},o);
+   if(g==='head'&&v===''){o.head='';o.face='';o.neck=''}else if(['head','face','neck'].includes(g))o[g]=o[g]===v?'':v;else o[g]=v;
+   setLook(sid,o);draw();const f=d.querySelector(`.avo[data-g="${g}"][data-v="${CSS.escape(v)}"]`);if(f)f.focus()});
+  $('#shx').onclick=close;$('#sh').onclick=e=>{if(e.target.id==='sh')close()}};
+ const close=()=>{d.remove();document.removeEventListener('keydown',k);renderHome()},k=e=>{if(e.key==='Escape')close()};
+ document.addEventListener('keydown',k);draw();const f=d.querySelector('.avo.on');if(f)f.focus({preventScroll:true})}
 function hudHTML(sid){const lv=levelOf(xpOf(sid)),sk=streakOf(sid),pct=lv.next?Math.round(100*(lv.xp-lv.base)/(lv.next-lv.base)):100;
- return `<div class="hud"><span class="hud-av bear" aria-hidden="true">${lv.i&&GEAR[lv.i]?`<i>${GEAR[lv.i][0]}</i>`:''}</span><div class="hud-m"><div class="hud-lv">LV ${lv.i+1} · ${lv.name.toUpperCase()}</div><div class="xpbar" aria-label="${lv.xp} XP"><i style="width:${pct}%"></i></div>
+ return `<div class="hud"><button class="hud-avb" id="avEdit" aria-label="Style your bear">${avatarHTML(sid,'av-s')}<span class="pen">✏️</span></button><div class="hud-m"><div class="hud-lv">LV ${lv.i+1} · ${lv.name.toUpperCase()}</div><div class="xpbar" aria-label="${lv.xp} XP"><i style="width:${pct}%"></i></div>
  <div class="hud-s">${lv.next?`${lv.next-lv.xp} XP to ${lv.nextName}`:'Max level 👑'}</div></div><span class="hud-pill" title="Day streak">🔥 ${sk}</span><span class="hud-pill" title="XP">⚡ ${lv.xp}</span></div>`}
 const KIDMODE={placement:'Level check',lesson:'New skill',reteach:'Try again',practice:'Practice',recheck:'Quick review',teacher:'With your teacher',beyond:'All caught up'};
 const KIDSTR={dec:'reading',spell:'spelling',morph:'word parts'};
@@ -973,9 +1024,9 @@ function renderHome(){
  const mins={placement:'10 min',lesson:'15 min',reteach:'10 min',practice:'8 min',recheck:'5 min'}[a.mode];
  const playable=['placement','lesson','reteach','practice','recheck'].includes(a.mode);
  app.innerHTML=`<div class="stage wrap home">
- <div class="hi-row"><h1>Hey, ${esc(st.label)} 👋</h1><button class="btn ghost sm" id="sw">Not you?</button></div>
+ <div class="hi-row"><div><h1>Hey, ${esc(st.label)} 👋</h1>${st.start&&lookOf(SID).title?`<span class="title-chip">${esc(lookOf(SID).title)}</span>`:''}</div><button class="btn ghost sm" id="sw">Not you?</button></div>
  ${st.start?hudHTML(SID):''}
- <div class="hero"><span class="bear hero-bear" aria-hidden="true">${st.start&&levelOf(xpOf(SID)).i?`<i>${GEAR[levelOf(xpOf(SID)).i][0]}</i>`:''}</span>
+ <div class="hero">${st.start?avatarHTML(SID,'hero-bear'):'<span class="bear hero-bear" aria-hidden="true"></span>'}
  <div class="hero-t"><span class="tag">${run?'⏸ Paused':'Next up'}</span><h2>${a.mode==='placement'?'Find your level':L?esc(L.short):'Nice work'}</h2>
  <div class="chips-k">${KIDMODE[a.mode]?`<span>🎯 ${KIDMODE[a.mode]}</span>`:''}${mins?`<span>🕐 ~${mins}</span>`:''}${playable&&a.mode!=='placement'?'<span>⚡ XP</span>':''}</div><p>${esc(line||'')}</p></div>
  ${playable?`<button class="btn play" id="go">${run?'▶ Keep going':'▶ Play'}</button>`:''}</div>
@@ -986,6 +1037,7 @@ function renderHome(){
  app.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>openEp(b.dataset.ep));
  app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const L=LESSONS[+b.dataset.n];$('#mcap').innerHTML=`<b>${esc(L.short)}</b> · ${L.id===a.lid?'up next':NODE_TXT[nodeState(SID,L)]}`});
  app.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{$('#lcap').textContent=b.dataset.lk});
+ ['#avEdit','#avEdit2'].forEach(q=>{const b=$(q);if(b)b.onclick=openLocker});
 }
 function startRun(a){
  const steps=[];
@@ -1139,7 +1191,7 @@ function doneHTML(){const p=RUN.a.mode==='placement';
  const xp=xpOf(SID),before=RUN.xp0==null?xp:RUN.xp0,lv=levelOf(xp),up=levelOf(before).i<lv.i,ep=RUN.steps.some(d=>d.k==='passage');
  return `<div class="card"><span class="phase">Session complete</span><h2>${up?'LEVEL UP! 🎉':'Nice work 🙌'}</h2>
  <div class="xpgain">+${xp-before} XP</div>
- ${up?`<p>Your bear is now a <b>${lv.name}</b>${GEAR[lv.i]?` and unlocked <b>${GEAR[lv.i][0]} ${GEAR[lv.i][1]}</b>`:''}.</p>`:''}
+ ${up?`<p>Your bear is now a <b>${lv.name}</b>${GEAR[lv.i]?` and unlocked <b>${GEAR[lv.i][0]} ${GEAR[lv.i][1]}</b>. Try it on: tap your bear on the home screen`:''}.</p>`:''}
  <p>First tries correct: <b>${RUN.firstOk} of ${RUN.first}</b>.${ep?' You also unlocked a new episode of <b>The Tea ☕</b>.':''}</p>
  <p class="small muted">Only you and your teacher can see this.</p><div class="foot"><span></span><button class="btn" id="home">Back to my den</button></div></div>`}
 function finishRun(){const st=S.students[SID];
@@ -1340,7 +1392,7 @@ function tSettings(el){
 
 /* ============ BOOT ============ */
 S=load();if(!S||!S.records)seedState();
-window.__rw={get S(){return S},get RUN(){return RUN},allItems,nextActivity,strandStatus,recommend};
+window.__rw={get S(){return S},get RUN(){return RUN},allItems,nextActivity,strandStatus,recommend,lookOf};
 render();
 }
 </script>

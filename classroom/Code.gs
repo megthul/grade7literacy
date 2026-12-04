@@ -142,6 +142,16 @@ function boot() {
   };
 }
 
+/** A student's bear style: only short text values, nothing else is kept. */
+function look_(l) {
+  if (!l || typeof l !== 'object') return null;
+  var o = {};
+  ['bg', 'head', 'face', 'neck', 'pal', 'title'].forEach(function (k) {
+    if (l[k] != null) o[k] = String(l[k]).slice(0, 40);
+  });
+  return o;
+}
+
 /** Saves changes sent by the page. Students can only change their own progress. */
 function sync(p) {
   var u = who_();
@@ -160,6 +170,7 @@ function sync(p) {
         if (patch.place && !cur.place) next.place = patch.place;
         if (patch.start && !cur.start) next.start = patch.start;
         if ('assign' in patch && !patch.assign) next.assign = null;
+        if ('look' in patch) next.look = look_(patch.look);
       } else {
         Object.keys(patch).forEach(function (k) { if (k !== 'email' && k !== 'id') next[k] = patch[k]; });
       }
