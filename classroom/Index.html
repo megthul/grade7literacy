@@ -290,6 +290,52 @@ a{color:var(--acc)}
 .mission .bearart{position:absolute;right:14px;bottom:10px;width:150px;height:130px;opacity:.95;z-index:0}
 .mission>div{padding-right:150px}
 @media(max-width:600px){.mission .bearart{width:84px;height:73px;top:14px;right:12px;bottom:auto;opacity:.9}.mission>div{padding-right:0}.mission h2{padding-right:84px}}
+
+/* HOME v2: game-style home (HUD, one big Play, map, tea stories, locker) */
+.home h1{margin:0;font-size:clamp(28px,6vw,42px)}
+.hi-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.hud{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:14px}
+.hud-av{position:relative;width:46px;height:40px;flex:none}.hud-av i{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-style:normal;font-size:20px}
+.hud-m{flex:1;min-width:0}.hud-lv{font-family:Anton,Impact,sans-serif;font-size:18px;letter-spacing:.04em;color:var(--accS)}
+.hud .xpbar{background:var(--bg2);margin:4px 0 2px;height:10px}.hud-s{font-size:12px;color:var(--soft);font-weight:700}
+.hud-pill{flex:none;background:var(--bg2);border-radius:999px;padding:6px 10px;font-weight:900;font-size:15px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#5A3A8C 0%,#3A2D6E 50%,#2A2454 100%);border:1px solid #5B4C96;border-radius:24px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(244,154,184,.1);pointer-events:none}
+.hero-bear{position:relative;width:130px;height:115px;animation:bob 3s ease-in-out infinite}.hero-bear i{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:40px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.hero-t{position:relative;z-index:1;min-width:0}.hero .tag{display:inline-block;background:var(--acc);color:var(--accInk);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.hero h2{color:#fff;font-size:clamp(30px,5vw,46px);line-height:1;margin:10px 0 8px;text-decoration:none}
+.chips-k{display:flex;flex-wrap:wrap;gap:6px}.chips-k span{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;color:var(--cream)}
+.hero p{color:var(--champ);font-weight:700;margin:10px 0 0}
+.btn.play{grid-column:1/-1;position:relative;z-index:1;width:100%;font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.06em;padding:16px;margin-top:14px;background:var(--acc);color:var(--accInk);border:0;border-radius:999px;box-shadow:0 6px 0 #B9577E;transition:transform .08s,box-shadow .08s}
+.btn.play:hover{filter:brightness(1.05)}.btn.play:active{transform:translateY(4px);box-shadow:0 2px 0 #B9577E}
+@media(max-width:600px){.hero{grid-template-columns:1fr;text-align:center;padding:18px}.hero-bear{margin:0 auto;width:110px;height:96px}.chips-k{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.hero-bear,.node.here{animation:none}}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px}.sec-h h3{margin:0;font-size:20px}
+.pill-c{background:var(--bg2);border-radius:999px;padding:3px 10px;font-weight:900;font-size:13px;color:var(--accS)}
+.map{position:relative;display:flex;justify-content:space-between;align-items:center;padding:8px 2px}
+.map::before{content:"";position:absolute;left:24px;right:24px;top:50%;height:6px;margin-top:-3px;background:var(--line);border-radius:3px}
+.node{position:relative;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);color:var(--soft);font-weight:900;font-size:18px;display:grid;place-items:center;cursor:pointer;padding:0}
+.node.star,.node.done{background:var(--cream);border-color:var(--acc);font-size:22px}.node.star::after{content:"★";position:absolute;top:-10px;right:-6px;font-size:14px;color:#F2D78E}
+.node.knew{background:var(--bg2);color:var(--accS);border-color:var(--accS)}.node.now{border-color:var(--accS);color:var(--ink)}
+.node.here{width:62px;height:62px;border-color:var(--acc);background:var(--accSoft);box-shadow:0 0 0 6px rgba(244,154,184,.18);animation:pulse 1.8s ease-in-out infinite}
+.node.here .bear{width:44px;height:38px}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(244,154,184,.05)}}
+.map-cap{text-align:center;color:var(--soft);font-size:14px;margin-top:6px;min-height:20px}.map-cap b{color:var(--ink)}
+.tea-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px}
+.tea{flex:0 0 160px;scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,#3F2C5E,#2A2454);border:1px solid #5B4C96;border-radius:18px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;min-height:150px}
+.tea b{font-size:16px;line-height:1.2}.tea-n{font-size:11px;letter-spacing:.14em;font-weight:900;color:var(--acc)}
+.tea .new{font-style:normal;background:var(--acc);color:var(--accInk);border-radius:999px;padding:1px 7px;margin-left:4px;letter-spacing:.05em}
+.tea-q{font-size:13px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tea-q em{font-style:normal;font-weight:900;margin-right:4px}
+.tea.locked{cursor:default;background:var(--card);border-style:dashed}.tea .blur{filter:blur(4px);user-select:none}.tea-u{font-size:12px;font-weight:800;color:var(--accS);margin-top:auto}
+.locker{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.lk{aspect-ratio:1;border-radius:14px;border:0;background:var(--cream);font-size:24px;cursor:pointer;padding:0}.lk.off{background:var(--bg2);font-size:14px;opacity:.6}.lk.gearlk:not(.off){background:#F2D78E}
+.unlocks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}.unlocks b{width:100%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.unlocks span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.priv{text-align:center;font-size:13px;color:var(--soft);margin-top:26px}
+.mystats{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.mystats summary{cursor:pointer;font-weight:900}
+.sheet{position:fixed;inset:0;background:rgba(10,8,25,.7);display:grid;place-items:end center;z-index:60;padding:12px}
+.sheet>div{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:12px}
 </style>
 </head><body>
 
@@ -861,14 +907,37 @@ function badgesOf(sid){const st=S.students[sid],out=[];if(st.place)out.push(['�
  LESSONS.forEach(L=>{if(hasSession(sid,L.id)&&ALL.every(k=>okSt(strandStatus(sid,L.id,k).st)))out.push(BADGE[L.id])});
  if(S.records.some(r=>r.sid===sid&&r.attempt==='retry'&&r.correct))out.push(['💪','Comeback Kid']);
  if(streakOf(sid)>=3)out.push(['🔥','3-day streak']);return out}
-const epUnlocked=(sid,L)=>S.records.some(r=>r.sid===sid&&r.attempt==='transfer'&&r.lesson===L.id);
+const epUnlocked=(sid,L)=>{const st=S.students[sid];return !!(st&&st.place&&st.place.known.includes(L.id))||S.records.some(r=>r.sid===sid&&r.attempt==='transfer'&&r.lesson===L.id)};
 function denHTML(sid){const lv=levelOf(xpOf(sid)),sk=streakOf(sid),bs=badgesOf(sid),pct=lv.next?Math.round(100*(lv.xp-lv.base)/(lv.next-lv.base)):100;
  return `<div class="den"><div class="den-top"><span class="bear den-bear" aria-hidden="true">${lv.i&&GEAR[lv.i]?`<i>${GEAR[lv.i][0]}</i>`:''}</span>
  <div class="den-main"><div class="den-lv">LEVEL ${lv.i+1} · ${lv.name.toUpperCase()}</div><div class="xpbar" aria-label="XP"><i style="width:${pct}%"></i></div>
  <div class="small">${lv.next?`<b>${lv.xp} XP</b> · ${lv.next-lv.xp} to ${lv.nextName}`:`<b>${lv.xp} XP</b> · max level 👑`}${sk?` · 🔥 ${sk}-day streak`:''}</div></div></div>
  <div class="den-row"><span class="den-k">Gear</span>${GEAR.slice(1).map((g,k)=>`<span class="gear${lv.i>=k+1?'':' locked'}" title="${g[1]}${lv.i>=k+1?'':': unlocks at '+LEVELS[k+1][0]}">${lv.i>=k+1?g[0]:'🔒'}</span>`).join('')}</div>
  <div class="den-row"><span class="den-k">Badges</span>${bs.length?bs.map(([e,n])=>`<span class="badge">${e} ${esc(n)}</span>`).join(''):'<span class="small muted">Finish a skill to earn your first badge.</span>'}</div></div>`}
-function teaHTML(sid){return `<h3 style="margin-top:26px">☕ The Tea <span class="small muted">· episodes unlock as you finish skills</span></h3><div class="eps">${LESSONS.map((L,k)=>epUnlocked(sid,L)?`<details class="ep"><summary>${esc(L.passage.title)}</summary>${chatHTML(L.passage)}</details>`:`<div class="ep locked">🔒 Ep. ${k+1} · finish <b>${esc(L.short)}</b> to unlock</div>`).join('')}</div>`}
+function seenEps(sid){try{return JSON.parse(localStorage.getItem('lakeshore.seen.'+sid)||'[]')}catch(e){return []}}
+function markSeen(sid,id){try{const a=seenEps(sid);if(!a.includes(id)){a.push(id);localStorage.setItem('lakeshore.seen.'+sid,JSON.stringify(a))}}catch(e){}}
+function teaHTML(sid){const seen=seenEps(sid),n=LESSONS.filter(L=>epUnlocked(sid,L)).length;
+ return `<div class="sec-h"><h3>☕ The Tea</h3><span class="pill-c">${n}/${LESSONS.length}</span></div><div class="tea-row">${LESSONS.map((L,k)=>{const P=L.passage,[who,first]=P.chat[0],t=P.title.replace(/^Ep\. \d+ · /,'');
+  return epUnlocked(sid,L)?`<button class="tea" data-ep="${L.id}"><span class="tea-n">EP ${k+1}${seen.includes(L.id)?'':' <i class="new">NEW</i>'}</span><b>${esc(t)}</b><span class="tea-q"><em style="color:${CHARS[who]||'#fff'}">${esc(who)}</em> ${esc(first)}</span></button>`
+  :`<div class="tea locked" aria-label="Episode ${k+1} locked"><span class="tea-n">EP ${k+1}</span><b>🔒</b><span class="tea-q blur" aria-hidden="true"><em>${esc(who)}</em> ${esc(first)}</span><span class="tea-u">Clear ${esc(L.short)}</span></div>`}).join('')}</div>`}
+function openEp(lid){const L=LX(lid);markSeen(SID,lid);const d=document.createElement('div');
+ d.innerHTML=`<div class="sheet" id="sh"><div role="dialog" aria-modal="true" aria-label="${esc(L.passage.title)}">${chatHTML(L.passage)}<button class="btn" id="shx">Close</button></div></div>`;
+ document.body.appendChild(d);const close=()=>{d.remove();document.removeEventListener('keydown',k);renderHome()},k=e=>{if(e.key==='Escape')close()};
+ document.addEventListener('keydown',k);$('#shx').onclick=close;$('#sh').onclick=e=>{if(e.target.id==='sh')close()};$('#shx').focus()}
+function nodeState(sid,L){const st=S.students[sid],vals=ALL.map(k=>strandStatus(sid,L.id,k).st);
+ if(vals.every(v=>v==='secure'))return 'star';if(vals.every(okSt))return 'done';if(hasSession(sid,L.id))return 'now';if(st.place&&st.place.known.includes(L.id))return 'knew';return 'next'}
+const NODE_TXT={star:'Mastered',done:'Cleared',now:'In progress',knew:'Already knew it',next:'Locked'};
+function mapHTML(sid,cur){const ns=LESSONS.map(L=>nodeState(sid,L)),cleared=ns.filter(x=>x!=='next'&&x!=='now').length;
+ return `<div class="sec-h"><h3>🗺️ Your map</h3><span class="pill-c">${cleared}/${LESSONS.length}</span></div><div class="map">${LESSONS.map((L,k)=>{const x=ns[k],here=L.id===cur;
+  return `<button class="node ${x}${here?' here':''}" data-n="${k}" aria-label="${esc(L.short)}: ${here?'up next':NODE_TXT[x]}">${x==='star'||x==='done'?BADGE[L.id][0]:x==='knew'?'✓':here?'<span class="bear"></span>':k+1}</button>`}).join('')}</div>
+  <div class="map-cap" id="mcap" aria-live="polite">${(()=>{const k=LESSONS.findIndex(L=>L.id===cur);return k>=0?`Up next: <b>${esc(LESSONS[k].short)}</b>`:'Tap a stop to see it'})()}</div>`}
+const ALLBADGES=[['🧭','Found my level'],...LESSONS.map(L=>BADGE[L.id]),['💪','Comeback Kid'],['🔥','3-day streak']];
+function lockerHTML(sid){const have=new Set(badgesOf(sid).map(b=>b[1])),lv=levelOf(xpOf(sid));
+ return `<div class="sec-h"><h3>🎒 Locker</h3><span class="pill-c">${have.size}/${ALLBADGES.length}</span></div><div class="locker">${ALLBADGES.map(([e,n])=>`<button class="lk${have.has(n)?'':' off'}" data-lk="${esc(have.has(n)?n:n+' (locked)')}" aria-label="${esc(n)}${have.has(n)?'':', locked'}">${have.has(n)?e:'🔒'}</button>`).join('')}
+ ${GEAR.slice(1).map((g,k)=>`<button class="lk gearlk${lv.i>=k+1?'':' off'}" data-lk="${esc(lv.i>=k+1?g[1]+' for your bear':g[1]+': unlocks at '+LEVELS[k+1][0])}" aria-label="${g[1]}">${lv.i>=k+1?g[0]:'🔒'}</button>`).join('')}</div><div class="map-cap" id="lcap" aria-live="polite">Tap anything to see what it is</div>`}
+function hudHTML(sid){const lv=levelOf(xpOf(sid)),sk=streakOf(sid),pct=lv.next?Math.round(100*(lv.xp-lv.base)/(lv.next-lv.base)):100;
+ return `<div class="hud"><span class="hud-av bear" aria-hidden="true">${lv.i&&GEAR[lv.i]?`<i>${GEAR[lv.i][0]}</i>`:''}</span><div class="hud-m"><div class="hud-lv">LV ${lv.i+1} · ${lv.name.toUpperCase()}</div><div class="xpbar" aria-label="${lv.xp} XP"><i style="width:${pct}%"></i></div>
+ <div class="hud-s">${lv.next?`${lv.next-lv.xp} XP to ${lv.nextName}`:'Max level 👑'}</div></div><span class="hud-pill" title="Day streak">🔥 ${sk}</span><span class="hud-pill" title="XP">⚡ ${lv.xp}</span></div>`}
 const KIDMODE={placement:'Level check',lesson:'New skill',reteach:'Try again',practice:'Practice',recheck:'Quick review',teacher:'With your teacher',beyond:'All caught up'};
 const KIDSTR={dec:'reading',spell:'spelling',morph:'word parts'};
 const kidNm=ks=>{const w=ks.map(k=>KIDSTR[k]);return w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:(w[0]||'')};
@@ -924,35 +993,29 @@ function renderWho(){
  <div class="who"><button data-s="TEST">Test student<small>Your practice record</small></button>${Object.values(S.students).filter(s=>s.id!=='TEST').map(s=>`<button data-s="${esc(s.id)}">${esc(s.label)}<small>${MODE[nextActivity(s.id).mode]}</small></button>`).join('')}</div></div>`;
  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const id=b.dataset.s;if(id==='TEST'&&!S.students.TEST){S.students.TEST={id:'TEST',label:'Test student',start:null,place:null,assign:null};save()}SID=id;render()});
 }
-function studentPath(sid){
- const st=S.students[sid];
- return LESSONS.map(L=>{const s=lessonStats(sid,L.id);const vals=Object.values(s).map(v=>v.st);let t='Coming up';
-  if(vals.every(v=>v==='secure'))t='Mastered ★';else if(vals.every(okSt))t='Got it ✓';else if(hasSession(sid,L.id))t='Working on it';else if(st.place&&st.place.known.includes(L.id))t='Already knew it';
-  return `<div><span>${esc(L.title.split(' — ')[0])}</span><span class="muted small">${t}</span></div>`}).join('');
-}
 const DECO='<svg class="deco" viewBox="0 0 260 170" aria-hidden="true"><g font-family="Nunito,sans-serif" font-weight="800" font-size="22" text-anchor="middle"><g transform="rotate(-12 70 60)"><rect x="20" y="36" width="100" height="48" rx="12" fill="#ff5c8d" stroke="#17102e" stroke-width="3"/><text x="70" y="68" fill="#fff">un-</text></g><g transform="rotate(8 170 70)"><rect x="128" y="44" width="110" height="48" rx="12" fill="#c6f432" stroke="#17102e" stroke-width="3"/><text x="183" y="76" fill="#17102e">port</text></g><g transform="rotate(-4 150 130)"><rect x="96" y="104" width="120" height="48" rx="12" fill="#13b98e" stroke="#17102e" stroke-width="3"/><text x="156" y="136" fill="#fff">-able</text></g></g></svg>';
 const KIDST={need:'Not enough yet',learn:'Practising',ready:'Got it',secure:'Secure'};
 function myScores(sid){const rows=LESSONS.filter(L=>hasSession(sid,L.id)).map(L=>`<tr><td data-l="Skill">${esc(L.short)}</td>${ALL.map(k=>{const v=strandStatus(sid,L.id,k);return `<td data-l="${{dec:'Reading patterns',spell:'Spelling',morph:'Word parts'}[k]}">${v.all?v.allC+' of '+v.all:'–'}<div class="small muted">${KIDST[v.st]}</div></td>`}).join('')}</tr>`).join('');
- return rows?`<h3 style="margin-top:26px">My scores</h3><p class="small muted">First tries on new words in your independent checks.</p><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Reading patterns</th><th>Spelling</th><th>Word parts</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+ return rows?`<details class="mystats"><summary>📊 My stats</summary><p class="small muted">First tries on new words in your solo rounds.</p><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Reading patterns</th><th>Spelling</th><th>Word parts</th></tr></thead><tbody>${rows}</tbody></table></div></details>`:''}
 function renderHome(){
  const st=S.students[SID],run=st.run,a=run?run.a:nextActivity(SID),L=a.lid?LX(a.lid):null;
- const blurb=run?`You're on step ${run.i+1} of ${run.steps.length}. Your work is saved.`:{placement:'About 20 quick questions. No timer. You can stop and come back anytime.',
-  lesson:'New words to read, spell and build.',reteach:a.kid,practice:a.kid,recheck:a.kid,teacher:'You\'ll do this one with your teacher in group.',beyond:'You\'ve finished everything here. Your teacher will pick what\'s next.'}[a.mode];
+ const line=run?`Step ${run.i+1} of ${run.steps.length} · saved`:{placement:'No timer. No grades. Just finding your spot.',lesson:'Read it. Spell it. Build it.',reteach:'Same skill, new angle.',practice:'A few more reps.',recheck:'Prove you still got it.',teacher:'Next one is with your teacher in group.',beyond:'You cleared everything. Legend.'}[a.mode];
  const mins={placement:'10 min',lesson:'15 min',reteach:'10 min',practice:'8 min',recheck:'5 min'}[a.mode];
- const mine=S.records.filter(r=>r.sid===SID);
- const built=mine.filter(r=>r.correct&&allItems[r.item]&&allItems[r.item].t==='build'&&r.strand==='morph').length;
- const secure=LESSONS.filter(L=>ALL.every(k=>strandStatus(SID,L.id,k).st==='secure')).length;
- const days=new Set(mine.filter(r=>r.attempt!=='placement').map(r=>r.date)).size;
- app.innerHTML=`<div class="stage wrap">
- <div class="row" style="justify-content:space-between;margin-bottom:14px"><h1 style="margin:0">Hey, ${esc(st.label)}</h1>${ROLE==='teacher'?'<button class="btn ghost sm" id="sw">Switch student</button>':''}</div>
- <div class="mission"><span class="bear bearart" aria-hidden="true"></span><div><span class="eyebrowless">${KIDMODE[a.mode]}${mins?' · '+mins:''}</span>
- <h2>${a.mode==='placement'?'Find your level':L?esc(L.short):'Nice work'}</h2><p style="max-width:52ch">${esc(blurb||'')}</p>
- ${['placement','lesson','reteach','practice','recheck'].includes(a.mode)?`<button class="btn" id="go">${run?'Keep going':'Start'}</button>`:''}</div></div>
- ${st.start?`${denHTML(SID)}
- <h3 style="margin-top:26px">My path</h3><div class="path">${studentPath(SID)}</div>${myScores(SID)}${teaHTML(SID)}`:''}
- <p class="small muted" style="margin-top:18px">Only you and your teacher see this page.</p></div>`;
+ const playable=['placement','lesson','reteach','practice','recheck'].includes(a.mode);
+ app.innerHTML=`<div class="stage wrap home">
+ <div class="hi-row"><h1>Hey, ${esc(st.label)} 👋</h1>${ROLE==='teacher'?'<button class="btn ghost sm" id="sw">Switch student</button>':''}</div>
+ ${st.start?hudHTML(SID):''}
+ <div class="hero"><span class="bear hero-bear" aria-hidden="true">${st.start&&levelOf(xpOf(SID)).i?`<i>${GEAR[levelOf(xpOf(SID)).i][0]}</i>`:''}</span>
+ <div class="hero-t"><span class="tag">${run?'⏸ Paused':'Next up'}</span><h2>${a.mode==='placement'?'Find your level':L?esc(L.short):'Nice work'}</h2>
+ <div class="chips-k">${KIDMODE[a.mode]?`<span>🎯 ${KIDMODE[a.mode]}</span>`:''}${mins?`<span>🕐 ~${mins}</span>`:''}${playable&&a.mode!=='placement'?'<span>⚡ XP</span>':''}</div><p>${esc(line||'')}</p></div>
+ ${playable?`<button class="btn play" id="go">${run?'▶ Keep going':'▶ Play'}</button>`:''}</div>
+ ${st.start?`${mapHTML(SID,a.lid)}${teaHTML(SID)}${lockerHTML(SID)}${myScores(SID)}`:`<div class="unlocks"><b>Up for grabs</b><span>☕ 6 episodes of 7B group chat drama</span><span>🏅 9 badges</span><span>🐻 5 bear fits</span></div>`}
+ <p class="priv">🔒 Private · only you + your teacher see this</p></div>`;
  const sw=$('#sw');if(sw)sw.onclick=()=>{SID=null;render()};
  const g=$('#go');if(g)g.onclick=()=>{if(run){RUN=run;render()}else startRun(a)};
+ app.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>openEp(b.dataset.ep));
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const L=LESSONS[+b.dataset.n];$('#mcap').innerHTML=`<b>${esc(L.short)}</b> · ${L.id===a.lid?'up next':NODE_TXT[nodeState(SID,L)]}`});
+ app.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{$('#lcap').textContent=b.dataset.lk});
 }
 function startRun(a){
  const steps=[];
