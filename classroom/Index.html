@@ -355,6 +355,25 @@ a{color:var(--acc)}
 .avo .sw{width:30px;height:30px;border-radius:50%;display:block}
 .avt .avo{width:auto;height:auto;padding:8px 12px;font-size:14px;font-weight:800;border-radius:999px}
 @media(max-width:600px){.av-prev{gap:12px}.av-prev .av-xl{width:96px;height:96px;font-size:96px}.av-prev h2{font-size:24px}}
+
+/* LEVEL CHECK as a 6-stage climb */
+.track{display:flex;align-items:center;margin:6px 0 18px}.track i{flex:1;height:4px;background:var(--line);border-radius:2px}
+.tn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);font-size:16px;flex:none}
+.tn.ok{background:var(--cream);border-color:var(--acc);color:var(--accInk);font-weight:900}.tn.cur{width:44px;height:44px;border-color:var(--acc);background:var(--accSoft);box-shadow:0 0 0 5px rgba(244,154,184,.18)}
+.tn .bear{width:32px;height:28px}.pw{color:var(--accS)}
+.trial,.stagecard{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.trial-bear{width:120px;height:104px;animation:bob 3s ease-in-out infinite}.trial h2,.stagecard h2{font-size:clamp(30px,6vw,44px);margin:0}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:6px 0}
+.rules div{background:var(--bg2);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--soft)}.rules span{font-size:28px}.rules b{color:var(--ink);font-size:16px}
+.trial p,.stagecard p{margin:0;max-width:44ch}.trial .chips-k{justify-content:center}.trial .chips-k span,.stagecard .chips-k span{background:var(--bg2)}
+.stagecard .track{width:100%}.big-e{font-size:54px;line-height:1;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.fb.lockin{display:flex;align-items:center;gap:10px}.fb .pop{display:inline-block;background:var(--acc);color:var(--accInk);border-radius:999px;padding:2px 10px;font-weight:900;animation:pop .4s ease-out}
+#reveal{width:100%}.reveal-map{margin-top:4px}.reveal-map .node{cursor:default}
+.loot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.loot div{background:var(--cream);color:var(--creamInk);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;min-width:92px;animation:pop .5s ease-out both}
+.loot div:nth-child(2){animation-delay:.12s}.loot div:nth-child(3){animation-delay:.24s}.loot div:nth-child(4){animation-delay:.36s}.loot div:nth-child(5){animation-delay:.48s}
+.loot span{font-size:26px}.loot b{font-size:13px}
+@media(prefers-reduced-motion:reduce){.trial-bear,.big-e,.fb .pop,.loot div{animation:none}}
 </style>
 </head><body>
 
@@ -919,7 +938,7 @@ function chatHTML(P,small){return `<div class="chat${small?' sm':''}"><div class
 const LEVELS=[['Cub',0],['Scout',100],['Ranger',250],['Grizzly',450],['Alpha',700],['Legend',1000]];
 const GEAR=[null,['🧢','Cap'],['😎','Shades'],['🎧','Headphones'],['🏅','Gold medal'],['👑','Crown']];
 const BADGE={L1:['🫐','Vowel Team Captain'],L2:['🔎','Word Family Detective'],L3:['💥','Diphthong Destroyer'],L4:['🎯','Affix Ace'],L5:['🩺','Spelling Surgeon'],L6:['🌋','Root Raider']};
-const xpOf=sid=>S.records.filter(r=>r.sid===sid&&r.correct&&r.attempt!=='placement').reduce((t,r)=>t+(r.attempt==='retry'?5:10),0);
+const xpOf=sid=>S.records.filter(r=>r.sid===sid&&(r.attempt==='placement'?!/\.w$/.test(r.item):r.correct)).reduce((t,r)=>t+(r.attempt==='retry'||r.attempt==='placement'?5:10),0);
 function levelOf(xp){let i=0;LEVELS.forEach(([,m],k)=>{if(xp>=m)i=k});const nx=LEVELS[i+1];return {i,name:LEVELS[i][0],xp,next:nx?nx[1]:null,nextName:nx?nx[0]:null,base:LEVELS[i][1]}}
 function streakOf(sid){const ds=new Set(S.records.filter(r=>r.sid===sid&&r.attempt!=='placement').map(r=>r.date));let d=today();if(!ds.has(d))d=addDays(d,-1);let n=0;while(ds.has(d)){n++;d=addDays(d,-1)}return n}
 function badgesOf(sid){const st=S.students[sid],out=[];if(st.place)out.push(['🧭','Found my level']);
@@ -1050,7 +1069,7 @@ function myScores(sid){const rows=LESSONS.filter(L=>hasSession(sid,L.id)).map(L=
  return rows?`<details class="mystats"><summary>📊 My stats</summary><p class="small muted">First tries on new words in your solo rounds.</p><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Reading patterns</th><th>Spelling</th><th>Word parts</th></tr></thead><tbody>${rows}</tbody></table></div></details>`:''}
 function renderHome(){
  const st=S.students[SID],run=st.run,a=run?run.a:nextActivity(SID),L=a.lid?LX(a.lid):null;
- const line=run?`Step ${run.i+1} of ${run.steps.length} · saved`:{placement:'No timer. No grades. Just finding your spot.',lesson:'Read it. Spell it. Build it.',reteach:'Same skill, new angle.',practice:'A few more reps.',recheck:'Prove you still got it.',teacher:'Next one is with your teacher in group.',beyond:'You cleared everything. Legend.'}[a.mode];
+ const line=run?`Step ${run.i+1} of ${run.steps.length} · saved`:{placement:'6 stages. No timer. Every answer earns XP.',lesson:'Read it. Spell it. Build it.',reteach:'Same skill, new angle.',practice:'A few more reps.',recheck:'Prove you still got it.',teacher:'Next one is with your teacher in group.',beyond:'You cleared everything. Legend.'}[a.mode];
  const mins={placement:'10 min',lesson:'15 min',reteach:'10 min',practice:'8 min',recheck:'5 min'}[a.mode];
  const playable=['placement','lesson','reteach','practice','recheck'].includes(a.mode);
  app.innerHTML=`<div class="stage wrap home">
@@ -1058,7 +1077,7 @@ function renderHome(){
  ${st.start?hudHTML(SID):''}
  <div class="hero">${st.start?avatarHTML(SID,'hero-bear'):'<span class="bear hero-bear" aria-hidden="true"></span>'}
  <div class="hero-t"><span class="tag">${run?'⏸ Paused':'Next up'}</span><h2>${a.mode==='placement'?'Find your level':L?esc(L.short):'Nice work'}</h2>
- <div class="chips-k">${KIDMODE[a.mode]?`<span>🎯 ${KIDMODE[a.mode]}</span>`:''}${mins?`<span>🕐 ~${mins}</span>`:''}${playable&&a.mode!=='placement'?'<span>⚡ XP</span>':''}</div><p>${esc(line||'')}</p></div>
+ <div class="chips-k">${KIDMODE[a.mode]?`<span>🎯 ${KIDMODE[a.mode]}</span>`:''}${mins?`<span>🕐 ~${mins}</span>`:''}${playable?`<span>⚡ ${a.mode==='placement'?'+100 XP':'XP'}</span>`:''}</div><p>${esc(line||'')}</p></div>
  ${playable?`<button class="btn play" id="go">${run?'▶ Keep going':'▶ Play'}</button>`:''}</div>
  ${st.start?`${mapHTML(SID,a.lid)}${teaHTML(SID)}${lockerHTML(SID)}${myScores(SID)}`:`<div class="unlocks"><b>Up for grabs</b><span>☕ 6 episodes of 7B group chat drama</span><span>🏅 9 badges</span><span>🐻 5 bear fits</span></div>`}
  <p class="priv">🔒 Private · only you + your teacher see this</p></div>`;
@@ -1071,7 +1090,7 @@ function renderHome(){
 }
 function startRun(a){
  const steps=[];
- if(a.mode==='placement'){steps.push({k:'intro',title:'Find my starting point',text:'You\'ll spell some words, build some words, and read a few silently. Do your best. Nothing is timed, there are no grades, and your answers save as you go.'});PLACEMENT.forEach(it=>steps.push({k:'item',id:it.id,ph:'placement'}))}
+ if(a.mode==='placement'){steps.push({k:'pintro'});LESSONS.forEach((L,n)=>{PLACEMENT.filter(it=>(it.L||'L1')===L.id).forEach(it=>steps.push({k:'item',id:it.id,ph:'placement',stage:n}));if(n<LESSONS.length-1)steps.push({k:'stage',n})})}
  else{const L=LX(a.lid),lid=L.id,strands=a.strands||ALL,items=pickItems(SID,L,strands);
   steps.push({k:'item',id:L.rev.id,ph:'review'});
   const teach=(ex,parts)=>parts.forEach(part=>steps.push({k:'teach',lid,ex,part}));
@@ -1080,24 +1099,45 @@ function startRun(a){
   if(a.mode==='reteach'||a.mode==='practice')teach('ex2',['say','parts',...tips('ex2'),'sums']);
   if(a.mode==='recheck')teach('ex',['parts']);
   if(a.mode!=='recheck')L.guided.forEach(it=>steps.push({k:'item',id:it.id,ph:'guided'}));
-  steps.push({k:'intro',title:'Independent check',text:(strands.length<3?'Today\'s focus: '+nm(strands)+'. ':'')+'Fresh words, on your own. No hints on the first try. If you miss one, you can practise it again with a hint afterwards.'});
+  steps.push({k:'intro',title:'🎯 Solo round',text:(strands.length<3?'Focus: '+nm(strands)+'. ':'')+'Fresh words, no hints. Your first try is the one that counts. Miss one? Retry it with a hint for +5 XP.'});
   items.forEach(it=>steps.push({k:'item',id:it.id,ph:'independent'}));
   if(a.mode!=='recheck'&&L.transfer.every(it=>isFresh(SID,it.id))){steps.push({k:'passage',lid});L.transfer.forEach(it=>steps.push({k:'item',id:it.id,ph:'transfer',lid}))}
  }
  steps.push({k:'done'});
  RUN={a,steps,i:0,first:0,firstOk:0,done:[],started:today(),xp0:xpOf(SID)};S.students[SID].run=RUN;save();render();
 }
+const STAGES=[['Trailhead','🌲'],['Pine Ridge','🌲'],['Echo Cave','🦇'],['The Rapids','🌊'],['Summit Pass','🏔️'],['The Peak','🚩']];
+const STAGE_CHEER=['Warmed up. Time to climb.','Nice pace. Keep going.','Halfway. It gets tougher from here, and that\'s the point.','Big words incoming. Best guess is fine.','One stage left. Finish strong.'];
+const runStaged=()=>RUN&&RUN.a.mode==='placement'&&RUN.steps.some(x=>x.k==='stage');
+function stageNow(){let n=0;for(let i=0;i<=RUN.i;i++){const x=RUN.steps[i];if(x.stage!=null)n=x.stage;if(x.k==='stage')n=x.n+1;if(x.k==='done')n=STAGES.length}return n}
+function trackHTML(cur,cleared){return `<div class="track" aria-label="Stage ${Math.min(cur+1,STAGES.length)} of ${STAGES.length}">${STAGES.map(([nm,e],k)=>`<span class="tn${k<cleared?' ok':''}${k===cur&&k>=cleared?' cur':''}" title="${nm}">${k<cleared?'✓':k===cur?'<span class="bear"></span>':e}</span>`).join('<i></i>')}</div>`}
+const pwr=()=>RUN.first*5;
+function pintroHTML(){return `<div class="card trial"><span class="bear trial-bear" aria-hidden="true"></span><span class="phase">Level check</span><h2>6 stages. Find your level.</h2>
+ <div class="rules"><div><span>🎧</span><b>Spell</b>voice notes</div><div><span>🧩</span><b>Build</b>words</div><div><span>👀</span><b>Read</b>silently</div></div>
+ <p>It gets harder as you climb. Missing some is normal. That's how we find where you start.</p>
+ <div class="chips-k"><span>😌 No timer</span><span>⚡ +5 XP every answer</span><span>💾 Saves as you go</span></div>
+ <button class="btn play" id="nx">▶ Start stage 1</button></div>`}
+function stageHTML(n){return `<div class="card stagecard"><div class="big-e" aria-hidden="true">🔓</div><span class="phase">Stage ${n+1} cleared</span><h2>${STAGES[n][0]} ✓</h2>${trackHTML(n+1,n+1)}
+ <div class="xpgain">⚡ ${pwr()} XP</div><p>${STAGE_CHEER[n]||''}</p><button class="btn play" id="nx">Next: ${STAGES[n+1][0]} ➜</button></div>`}
+function revealHTML(){const st=S.students[SID],P=st.place;if(!P)return '';const xp=xpOf(SID),before=RUN.xp0||0,lv=levelOf(xp),up=levelOf(before).i<lv.i,k0=LESSONS.findIndex(L=>L.id===P.start);
+ const eps=LESSONS.filter(L=>epUnlocked(SID,L)).length;
+ return `<div class="map reveal-map">${LESSONS.map((L,k)=>{const kn=P.known.includes(L.id);return `<span class="node ${kn?'knew':'next'}${k===k0?' here':''}" title="${esc(L.short)}">${kn?'✓':k===k0?'<span class="bear"></span>':k+1}</span>`}).join('')}</div>
+ <p class="map-cap">${k0>=0?`You start at: <b>${esc(LESSONS[k0].short)}</b>`:'You already know all six. Legend.'}${P.known.length?` · ${P.known.length} skill${P.known.length>1?'s':''} already cleared`:''}</p>
+ <div class="loot"><div><span>⚡</span><b>+${xp-before} XP</b></div>${up?`<div><span>${GEAR[lv.i]?GEAR[lv.i][0]:'⬆️'}</span><b>${lv.name}${GEAR[lv.i]?' + '+GEAR[lv.i][1]:''}</b></div>`:''}<div><span>🧭</span><b>Found my level</b></div><div><span>🎨</span><b>Style your bear</b></div>${eps?`<div><span>☕</span><b>${eps} Tea episode${eps>1?'s':''}</b></div>`:''}</div>`}
 const PH={review:'Warm-up',guided:'Practice with help',independent:'Solo round',transfer:'☕ About the tea',placement:'Level check'};
 
 function renderStep(){
  while(RUN.done.includes(RUN.i)&&RUN.i<RUN.steps.length-1)RUN.i++;
  const d=RUN.steps[RUN.i],pct=Math.round(100*RUN.i/(RUN.steps.length-1));
  const st=Object.assign({},d,{it:d.id?allItems[d.id]:null,L:d.lid?LX(d.lid):null});if(d.ex)st.ex=st.L[d.ex];
- let h=`<div class="stage wrap"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">${esc(S.students[SID].label)} · ${KIDMODE[RUN.a.mode]}</span><button class="btn ghost sm" id="quit">Save and exit</button></div><div class="prog" aria-label="Progress"><i style="width:${pct}%"></i></div>`;
+ const staged=runStaged(),sn=staged?stageNow():0;
+ let h=`<div class="stage wrap"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">${esc(S.students[SID].label)} · ${staged?`<b class="pw">⚡ ${pwr()} XP</b>`:KIDMODE[RUN.a.mode]}</span><button class="btn ghost sm" id="quit">Save and exit</button></div>${staged?(d.k==='item'?trackHTML(sn,sn):''):`<div class="prog" aria-label="Progress"><i style="width:${pct}%"></i></div>`}`;
  if(st.k==='intro')h+=`<div class="card"><h2>${esc(st.title)}</h2><p>${esc(st.text)}</p><div class="foot"><span></span><button class="btn" id="nx">Next</button></div></div>`;
  else if(st.k==='teach')h+=teachHTML(st);
  else if(st.k==='passage')h+=`<div class="card"><span class="phase">☕ New episode unlocked</span>${chatHTML(st.L.passage)}<p class="small muted" style="margin-top:10px">Read the chat on your own first. The questions stay with it.</p><div class="foot"><span></span><button class="btn" id="nx">I've read it 👀</button></div></div>`;
  else if(st.k==='done')h+=doneHTML();
+ else if(st.k==='pintro')h+=pintroHTML();
+ else if(st.k==='stage')h+=stageHTML(st.n);
  else h+=itemShell(st);
  h+='</div>';app.innerHTML=h;
  $('#quit').onclick=()=>{RUN=null;render()};
@@ -1125,7 +1165,8 @@ function bindTeach(st){const h=$('#hearEx');if(h)h.onclick=()=>{if(!say(st.ex.wo
 
 function shuffled(it){const o=it.o.map((t,i)=>({t,i}));const h=hash(it.id);return o.sort((a,b)=>((hash(a.t+h)%97)-(hash(b.t+h)%97)))}
 function itemShell(st){const it=st.it,ph=st.ph;
- let h=`<div class="card" id="itm"><span class="phase">${PH[ph]}</span>`;
+ const sg=st.stage!=null?RUN.steps.filter(x=>x.stage===st.stage):null;
+ let h=`<div class="card" id="itm"><span class="phase">${sg?`${STAGES[st.stage][1]} Stage ${st.stage+1} · ${STAGES[st.stage][0]} · ${sg.indexOf(RUN.steps[RUN.i])+1}/${sg.length}`:PH[ph]}</span>`;
  if(ph==='transfer')h+=chatHTML(st.L.passage,true);
  if(it.t==='dict'){h+=`<div class="vn">🎧 <b>New voice note.</b> Listen, then type the word to reply.</div><div class="dict"><button class="btn spk" id="hw">${SPK} Play the word</button><button class="btn ghost spk" id="hs">${SPK} Play it in a sentence</button></div>
    ${canSpeak()?'':'<p class="hint">Audio is not available on this device. Ask your teacher to say the word and sentence.</p>'}
@@ -1195,7 +1236,7 @@ function submit(st,resp,btn){
  const reveal=()=>{if(it.o)app.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.i===it.a)b.classList.add('right');else if(b===btn&&!ok)b.classList.add('wrong')})};
  const ansText=it.t==='dict'?it.w:it.t==='build'?(it.ans.join(' + ')+(it.final?' → '+it.final:'')):strip(it.o[it.a]);
  const done=(msg,cls)=>{fb.innerHTML=`<div class="fb ${cls}">${msg}${afterAudio}</div>`;chk.hidden=false;chk.textContent='Next';chk.onclick=next;chk.focus();fb.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say))};
- if(ph==='placement'){fb.innerHTML='<div class="fb">Saved.</div>';chk.hidden=false;chk.textContent='Next';chk.onclick=next;chk.focus();return}
+ if(ph==='placement'){const LK=['Locked in 🔒','Logged ✅','Sent ➤','Noted 📝','On to the next 👉'];fb.innerHTML=`<div class="fb lockin"><b>${LK[RUN.first%LK.length]}</b> <span class="pop">+5 ⚡</span></div>`;chk.hidden=false;chk.textContent='Next';chk.onclick=next;chk.focus();return}
  if(ok){reveal();const W=['Slay ✨','Ate that 🔥','No cap, correct ✅','W 🏆','Big brain 🧠','Clean 💅'];done('<b>'+W[(RUN.i+hash(it.id))%W.length]+'</b> '+(it.fb||''),'ok');return}
  if(st.tries===1&&(ph==='guided'||ph==='independent'||ph==='transfer')){
   const helpTxt=it.h||(it.fb?it.fb.split('.')[0]+'.':'Look for the base first, then the parts around it.');
@@ -1217,7 +1258,7 @@ function unlock(st){st.locked=false;const it=st.it;const chk=$('#chk');
  else if(it.t==='build'){st.built=[];st.stage=0;$('#fin').hidden=true;$('#ans').value='';chk.hidden=false;chk.textContent=it.final?'Next: write it':'Check';bindBuild(st)}
  else{app.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));chk.hidden=true}}
 function doneHTML(){const p=RUN.a.mode==='placement';
- if(p)return `<div class="card"><span class="phase">Level check done</span><h2>You found your level 🧭</h2><p>Nice. Your first skill is waiting on your home screen, and you just earned the <b>Found my level</b> badge.</p><div class="foot"><span></span><button class="btn" id="home">Go to my home</button></div></div>`;
+ if(p)return `<div class="card stagecard"><div class="big-e" aria-hidden="true">🧭</div><span class="phase">All 6 stages done</span><h2>Level found!</h2><div id="reveal"></div><button class="btn play" id="home">Enter the den ➜</button></div>`;
  const xp=xpOf(SID),before=RUN.xp0==null?xp:RUN.xp0,lv=levelOf(xp),up=levelOf(before).i<lv.i,ep=RUN.steps.some(d=>d.k==='passage');
  return `<div class="card"><span class="phase">Session complete</span><h2>${up?'LEVEL UP! 🎉':'Nice work 🙌'}</h2>
  <div class="xpgain">+${xp-before} XP</div>
@@ -1225,7 +1266,7 @@ function doneHTML(){const p=RUN.a.mode==='placement';
  <p>First tries correct: <b>${RUN.firstOk} of ${RUN.first}</b>.${ep?' You also unlocked a new episode of <b>The Tea ☕</b>.':''}</p>
  <p class="small muted">Only you and your teacher can see this.</p><div class="foot"><span></span><button class="btn" id="home">Back to my den</button></div></div>`}
 function finishRun(){const st=S.students[SID];
- if(RUN.a.mode==='placement')finishPlacement(SID,today());
+ if(RUN.a.mode==='placement'){finishPlacement(SID,today());const rv=$('#reveal');if(rv)rv.innerHTML=revealHTML()}
  if(RUN.a.assigned)st.assign=null;
  st.run=null;
  save();$('#home').onclick=()=>{RUN=null;render()}}
