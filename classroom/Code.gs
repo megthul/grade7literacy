@@ -19,16 +19,33 @@ var TABS = {
   settings: ['key', 'json']
 };
 
+/**
+ * Auto-update: the page is loaded fresh from GitHub each time, so new versions reach
+ * students without pasting. If GitHub can't be reached, the copy pasted into this
+ * project (the Index file) is used instead.
+ */
+var APP_URL = 'https://raw.githubusercontent.com/megthul/grade7literacy/main/classroom/Index.html';
+
 function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Lakeshore Grade 7 Literacy Support')
+  var html = latestPage_();
+  var out = html ? HtmlService.createHtmlOutput(html) : HtmlService.createHtmlOutputFromFile('Index');
+  return out.setTitle('Lakeshore Grade 7 Literacy Support')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function latestPage_() {
+  try {
+    var r = UrlFetchApp.fetch(APP_URL, { muteHttpExceptions: true, followRedirects: true });
+    var t = r.getResponseCode() === 200 ? r.getContentText() : '';
+    return t.indexOf('Lakeshore Grade 7 Literacy Support') >= 0 && t.indexOf('function bootApp') >= 0 ? t : null;
+  } catch (e) { return null; }
 }
 
 /** Run once from the editor: authorizes the script and creates the data Sheet. */
 function setup() {
   var ss = book_();
   Logger.log('Lakeshore data sheet: ' + ss.getUrl());
+  Logger.log(latestPage_() ? 'Auto-update: ON (newest version loads from GitHub).' : 'Auto-update: GitHub not reachable, using the pasted Index file.');
 }
 
 function book_() {
