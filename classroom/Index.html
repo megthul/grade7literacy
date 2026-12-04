@@ -374,6 +374,27 @@ a{color:var(--acc)}
 .loot div:nth-child(2){animation-delay:.12s}.loot div:nth-child(3){animation-delay:.24s}.loot div:nth-child(4){animation-delay:.36s}.loot div:nth-child(5){animation-delay:.48s}
 .loot span{font-size:26px}.loot b{font-size:13px}
 @media(prefers-reduced-motion:reduce){.trial-bear,.big-e,.fb .pop,.loot div{animation:none}}
+
+/* I DO / WE DO / YOU DO + new activities */
+.segs{display:flex;gap:4px;margin-bottom:6px;flex-wrap:wrap}.seg{flex:1;min-width:0;text-align:center;font-size:12px;font-weight:900;padding:5px 4px;border-radius:999px;background:var(--bg2);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.done{background:var(--accSoft);color:var(--accS)}.seg.cur{background:var(--acc);color:var(--accInk)}
+@media(max-width:600px){.seg{font-size:11px;padding:4px 2px}}
+.hook{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}.hook-e{font-size:64px;line-height:1;animation:pop .5s ease-out}.hook h2{font-size:clamp(30px,6vw,44px);margin:0}
+.think-w{font-size:clamp(32px,7vw,48px);margin:4px 0 10px;color:var(--accS)}.think{display:grid;gap:8px;padding-left:22px;margin:0 0 12px}.think li{font-size:18px;background:var(--bg2);border-radius:12px;padding:10px 12px;animation:pop .35s ease-out}
+.think li::marker{color:var(--acc);font-weight:900}
+.sortg{display:grid;gap:8px;margin:10px 0}.srow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg2);border-radius:14px;padding:8px 10px;border:2px solid transparent}
+.sw-w{font-weight:900;font-size:19px;min-width:110px;flex:1}.sbins{display:flex;gap:6px;flex-wrap:wrap}
+.sb{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.sb[aria-pressed="true"]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.srow.right{border-color:#7FD1A4}.srow.wrong{border-color:#F08A8A}.sb.ans{box-shadow:0 0 0 3px #7FD1A4}
+.matchg{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin:10px 0}.matchg>div{display:grid;gap:8px;align-content:start}
+.mw,.mm{position:relative;border:2px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:14px;padding:10px 12px;font:inherit;font-weight:800;text-align:left;cursor:pointer;min-height:48px}
+.mw{font-size:17px}.mm{font-size:14px;font-weight:700}
+.mw.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(244,154,184,.35)}.mw.paired,.mm.paired{background:var(--accSoft);border-color:var(--accS)}
+.mw[data-k]:not([data-k=""])::after,.mm[data-k]:not([data-k=""])::after{content:attr(data-k);position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:var(--accInk);font-size:12px;font-weight:900;display:grid;place-items:center}
+.mw.right{border-color:#7FD1A4}.mw.wrong{border-color:#F08A8A}
+.hw{border:0;background:none;color:inherit;font:inherit;padding:1px 2px;margin:0 -1px;border-radius:6px;cursor:pointer;text-decoration:underline dotted rgba(255,255,255,.25);text-underline-offset:4px}
+.hw.on{background:var(--acc);color:var(--accInk);text-decoration:none}.hw.right{background:#7FD1A4;color:#10301F}.hw.wrong{background:#F08A8A;color:#3A0F0F}.hw.miss{box-shadow:0 0 0 2px #7FD1A4}
 </style>
 </head><body>
 
@@ -441,6 +462,54 @@ const LESSONS=[
  transfer:[
   {t:'mc',strand:'morph',q:'What does <i>reviewed the data</i> tell you the crew did?',o:['looked at the data again and again','looked at it only once','threw the data away'],a:0},
   {t:'sound',q:'Which word from the chat ends in -ed that sounds like /t/?',o:['booked','viewed','rescued'],a:0}]},
+
+{id:'L7',short:'aw, au',title:'aw and au — one sound, two spellings',ufli:'Aligned to UFLI Lesson 93',unit:'Other vowel teams',
+ morph:'Bases keep their spelling: law → lawless, lawful; draw → drawing, drawn',
+ goal:'Read and spell words with aw and au, and use where the sound is to pick the spelling.',
+ ex:{word:'drawing',syl:['draw','ing'],mor:[['draw','base'],['-ing','suffix']],
+  points:['<b>aw</b> lives at the <b>end</b> of a word (<i>saw, straw</i>) or before <b>n</b> or <b>l</b> (<i>lawn, crawl</i>).','<b>au</b> lives in the <b>middle</b> before other letters (<i>haul, sauce, launch</i>). It never ends a word.','Heads up: <b>augh</b> says /aw/ in a few words (<i>caught, daughter</i>). Learn those by sight.'],
+  sums:[['draw','-ing','drawing'],['law','-less','lawless'],['un-','law','-ful']]},
+ ex2:{word:'unlawful',syl:['un','law','ful'],mor:[['un-','prefix'],['law','base'],['-ful','suffix']],
+  points:['Read it in syllables: un · law · ful. The <b>aw</b> says /aw/.','Meaning parts: un- (not) + law + -ful (full of, following). Unlawful = against the law.','Same base, new words: lawful, lawless, lawyer. The <b>aw</b> spelling never changes.'],
+  sums:[['law','-ful','lawful'],['law','-less','lawless'],['claw','-ed','clawed']]},
+ reteach:'5 min: Two columns, aw and au. Rule of thumb: aw at the end or before n/l (saw, lawn, crawl); au in the middle before other consonants (haul, launch). Students sort 8 word cards, then dictate: straw, fault, yawn.',
+ tagReteach:{'vowel-team':'Reteach position: aw at the end of a word or before n or l; au in the middle. Sort 6 cards, then spell 3 fresh words.'},
+ rev:{t:'dict',w:'smooth',s:'The ice is smooth today.',tags:{smoth:'vowel-team',smoothe:'other'}},
+ guided:[
+  {t:'sound',q:'Which word has the same vowel sound as <i>saw</i>?',o:['haul','howl','hole'],a:0,h:'Say saw. Now say each word. Which one has /aw/?',fb:'Haul has /aw/, spelled au.'},
+  {t:'dict',w:'crawl',s:'The baby started to crawl.',h:'/aw/ before l → aw.',fb:'cr + aw + l → crawl.'},
+  {t:'mc',q:'Which word means <b>against the law</b>?',o:['unlawful','lawful','lawyer'],a:0,h:'un- means not.',fb:'un- (not) + lawful → unlawful.'}],
+ A:[
+  {t:'sound',q:'Which word has the /aw/ sound?',o:['launch','laugh','lunch'],a:0,fb:'Launch has /aw/. Laugh has au, but it says /ă/. Sneaky.'},
+  {t:'sound',q:'In which word does <b>aw</b> say /aw/ like in <i>saw</i>?',o:['yawn','away','award'],a:0,fb:'In away and award, the a and w are in different syllables.'},
+  {t:'syl',q:'Break <b>awkward</b> into syllables to read it.',o:['awk·ward','aw·kw·ard','a·wkward'],a:0},
+  {t:'dict',w:'haunted',s:'Everyone says the old rink is haunted.',tags:{hawnted:'vowel-team',hontid:'other'}},
+  {t:'dict',w:'straw',s:'Can I get a paper straw?',tags:{strau:'vowel-team',stra:'other'}},
+  {t:'dict',w:'pause',s:'Press pause on the video.',tags:{paws:'homophone',pawse:'vowel-team'}},
+  {t:'build',q:'Build the word that means <b>without rules</b>.',tiles:['law','-less','un-','-ful'],ans:['law','-less']},
+  {t:'mc',q:'In <i>drawing</i>, what is the base?',o:['draw','drawi','-ing'],a:0},
+  {t:'mc',ctx:'The fans were in <b>awe</b> of the final goal.',q:'<i>In awe</i> means:',o:['amazed','bored','angry'],a:0}],
+ B:[
+  {t:'sound',q:'Which word has the same vowel sound as <i>haul</i>?',o:['crawl','cool','coal'],a:0},
+  {t:'sound',q:'Which word has the /aw/ sound?',o:['sauce','sour','sage'],a:0},
+  {t:'syl',q:'Break <b>automatic</b> into syllables to read it.',o:['au·to·mat·ic','aut·om·at·ic','a·uto·matic'],a:0},
+  {t:'dict',w:'yawned',s:'He yawned through the whole movie.',tags:{yawnd:'ed-as-d',yaund:'vowel-team'}},
+  {t:'dict',w:'launch',s:'The phone launch is next week.',tags:{lawnch:'vowel-team',lanch:'other'}},
+  {t:'dict',w:'claw',s:'The cat got its claw stuck.',tags:{clau:'vowel-team'}},
+  {t:'build',q:'Build the word that means <b>not lawful</b>.',tiles:['un-','law','-ful','-less'],ans:['un-','law','-ful']},
+  {t:'mc',q:'Which word is in the same family as <i>draw</i>?',o:['drawn','drown','dawn'],a:0,fb:'Drawn = draw + n. Drown and dawn just look alike.'},
+  {t:'mc',ctx:'The game was <b>paused</b> for a power outage.',q:'<i>Paused</i> means:',o:['stopped for a while','ended for good','sped up'],a:0}],
+ C:[
+  {t:'sound',q:'Which word has the /aw/ sound?',o:['fault','float','flat'],a:0},
+  {t:'sound',q:'In which word does <b>au</b> say /aw/?',o:['author','laugh','gauge'],a:0},
+  {t:'dict',w:'lawn',s:'They mowed the lawn.',tags:{laun:'vowel-team'}},
+  {t:'dict',w:'faucet',s:'Turn off the faucet.',tags:{fawcet:'vowel-team',fasset:'other'}},
+  {t:'dict',w:'sauce',s:'Pass the hot sauce.',tags:{sawce:'vowel-team',sause:'other'}},
+  {t:'mc',q:'In <i>lawless</i>, what does <b>-less</b> mean?',o:['without','full of','again'],a:0}],
+ passage:{title:"The raccoon at the rink 🦝",chat:[["Maya","a RACCOON crawled into the rink last night 💀"],["Jayden","it clawed open every sauce packet at the snack bar"],["Priya","the janitor said it was awful… then called it awesome lol"],["Leo","they had to pause the game for like an hour"],["Zara","that raccoon is lawless. no laws. no fear 😂"]]},
+ transfer:[
+  {t:'mc',strand:'morph',q:'Zara calls the raccoon <i>lawless</i>. That means it:',o:['follows no rules','is very lazy','is full of rules'],a:0},
+  {t:'sound',q:'Which word from the chat has the same /aw/ sound as <i>saw</i>?',o:['pause','raccoon','hour'],a:0}]},
 
 {id:'L2',short:'ea as /ĕ/',title:'ea that says /ĕ/ — the heal, health family',ufli:'Aligned to a skill in UFLI Lesson 94',unit:'Other vowel teams',
  morph:'Meaning keeps spelling: heal → health, mean → meant',
@@ -540,6 +609,54 @@ const LESSONS=[
   {t:'mc',strand:'morph',q:'<i>Enjoyable</i> means:',o:['able to be enjoyed','not enjoyed','full of joy forever'],a:0},
   {t:'sound',q:'Which word from the chat has the same vowel sound as <i>crowd</i>?',o:['announced','avoid','overdue'],a:0}]},
 
+{id:'L8',short:'ow: snow or cow',title:'ow — snow or cow? Two sounds, one spelling',ufli:'Aligned to UFLI Lesson 96, with review of ow as /ō/',unit:'Diphthongs and silent letters',
+ morph:'Families keep the spelling: grow → grown, growth; crowd → crowded; power → powerful',
+ goal:'Read ow words by trying both sounds, use the sentence to decide, and spell ow and ou words.',
+ ex:{word:'snowflake',syl:['snow','flake'],mor:[['snow','base'],['flake','base']],
+  points:['<b>ow</b> says /ō/ like in <i>snow, grown, below</i>.','<b>ow</b> says /ow/ like in <i>cow, crowd, towel</i>. (<b>ou</b> says /ow/ too, but only in the middle: <i>loud, house</i>.)','Some words flip with meaning: a <b>bow</b> in your hair (snow) vs. take a <b>bow</b> on stage (cow). The sentence decides.'],
+  sums:[['grow','-th','growth'],['throw','-n','thrown'],['crowd','-ed','crowded']]},
+ ex2:{word:'powerful',syl:['pow','er','ful'],mor:[['power','base'],['-ful','suffix']],
+  points:['Try /ō/: "pō-er-ful". Not a word. ❌','Switch to /ow/: "pow-er-ful". ✅ That\'s the move: try one, then switch.','Clue: ow before <b>-er</b> or <b>-el</b> usually says /ow/: <i>flower, shower, towel</i>.'],
+  sums:[['power','-ful','powerful'],['show','-er','shower'],['grow','-n','grown']]},
+ reteach:'5 min: Snow/cow sort with 10 cards. Students read each word both ways aloud and keep the real one. Then read 3 sentences with row/bow and decide by context. Dictate: grown, crowd, towel.',
+ tagReteach:{'vowel-team':'Reteach: /ow/ in the middle before most letters is usually ou (loud); at the end or before n, l, el, er it is ow (crown, howl, towel). Sort 6 cards, spell 3 fresh words.'},
+ rev:{t:'dict',w:'enjoy',s:'Enjoy the long weekend.',tags:{enjoi:'oi-oy-position'}},
+ guided:[
+  {t:'sound',q:'Which word has <b>ow</b> like in <i>cow</i>?',o:['crowd','crow','own'],a:0,h:'Try /ō/ first, then /ow/. Which one makes a real word?',fb:'Crowd has /ow/. Crow and own have /ō/.'},
+  {t:'mc',strand:'dec',ctx:'Leo: we sat in the front <b>row</b> 🎟️',q:'Here, <i>row</i> rhymes with:',o:['snow','cow'],a:0,h:'A row of seats is a line. Which sound makes sense?',fb:'A row of seats rhymes with snow. A row (a fight) rhymes with cow.'},
+  {t:'dict',w:'shower',s:'I sing in the shower.',h:'/ow/ before -er → ow.',fb:'show + er → shower.'}],
+ A:[
+  {t:'sound',q:'Which word has <b>ow</b> like in <i>snow</i>?',o:['blown','brown','frown'],a:0},
+  {t:'sound',ctx:'Zara took a <b>bow</b> after the show.',q:'Here, <i>bow</i> rhymes with:',o:['cow','snow'],a:0,fb:'Taking a bow (bending) rhymes with cow. A bow in your hair rhymes with snow.'},
+  {t:'syl',q:'Break <b>flowerpot</b> into syllables to read it.',o:['flow·er·pot','fl·ow·erpot','flowe·rp·ot'],a:0},
+  {t:'dict',w:'growth',s:'Look at the growth on that plant.',tags:{groth:'vowel-team',grouth:'vowel-team'}},
+  {t:'dict',w:'crowded',s:'The hallway was crowded.',tags:{crouded:'vowel-team',crowdid:'other'}},
+  {t:'dict',w:'below',s:'Write your name below.',tags:{beloe:'vowel-team',belo:'vowel-team'}},
+  {t:'build',q:'Build the word that means <b>tossed already</b>.',tiles:['throw','-n','-ing','re-'],ans:['throw','-n']},
+  {t:'mc',q:'Which word is in the same family as <i>grow</i>?',o:['growth','growl','groan'],a:0,fb:'Growl looks close, but it\'s a different word (a dog sound).'},
+  {t:'mc',ctx:'The plant\'s <b>growth</b> was slow.',q:'<i>Growth</i> means:',o:['how much it grew','its colour','its smell'],a:0}],
+ B:[
+  {t:'sound',q:'Which word has <b>ow</b> like in <i>cow</i>?',o:['scowl','slow','show'],a:0},
+  {t:'sound',ctx:'Row the boat to shore.',q:'Here, <i>row</i> rhymes with:',o:['snow','cow'],a:0},
+  {t:'syl',q:'Break <b>snowboarder</b> into syllables to read it.',o:['snow·board·er','sno·wboard·er','snowb·oar·der'],a:0},
+  {t:'dict',w:'towel',s:'Grab a towel after swim.',tags:{toul:'vowel-team',towl:'other'}},
+  {t:'dict',w:'known',s:'She is known for her jokes.',tags:{none:'homophone',nown:'other'}},
+  {t:'dict',w:'allow',s:'Do they allow phones in class?',tags:{alou:'vowel-team',alow:'other'}},
+  {t:'build',q:'Build the word that means <b>got bigger</b>.',tiles:['grow','-n','-th','-ing'],ans:['grow','-n']},
+  {t:'mc',q:'In <i>crowded</i>, what is the base?',o:['crowd','crow','-ed'],a:0},
+  {t:'mc',ctx:'A <b>shower</b> of confetti went everywhere.',q:'<i>Shower</i> here means:',o:['lots of things falling down','a place to wash','a kind of song'],a:0}],
+ C:[
+  {t:'sound',q:'Which word has <b>ow</b> like in <i>snow</i>?',o:['owner','owl','down'],a:0},
+  {t:'sound',q:'Which word has <b>ow</b> like in <i>cow</i>?',o:['powder','bowl','mower'],a:0},
+  {t:'dict',w:'grown',s:'He has grown so tall.',tags:{groan:'homophone',groun:'vowel-team'}},
+  {t:'dict',w:'flower',s:'She drew a flower.',tags:{flour:'homophone',flouer:'vowel-team'}},
+  {t:'dict',w:'window',s:'Open the window.',tags:{windo:'vowel-team',windoe:'vowel-team'}},
+  {t:'mc',q:'In <i>thrown</i>, what does the <b>-n</b> tell you?',o:['it already happened','there are many','not'],a:0}],
+ passage:{title:"Talent show chaos 🎤",chat:[["Priya","the talent show was SO crowded 😳"],["Leo","Zara threw her hat into the crowd mid-song"],["Jayden","then she took a bow and the whole row behind me started to howl 😂"],["Maya","honestly she has grown so much as a performer"],["Sam","the slow song tho… i needed a towel for my tears 😭"]]},
+ transfer:[
+  {t:'mc',strand:'morph',q:'Maya says Zara has <i>grown</i> as a performer. That means Zara has:',o:['gotten better','gotten taller','stopped performing'],a:0},
+  {t:'sound',q:'In the chat, Zara "took a <b>bow</b>". Here, bow rhymes with:',o:['cow','snow','blue'],a:0}]},
+
 {id:'L4',short:'Prefixes + suffixes',title:'Prefixes un-, re-, dis-, pre- and suffixes -ful, -less, -ly',ufli:'Aligned to skills in UFLI Lessons 101–105',unit:'Suffixes and prefixes',
  morph:'Real prefix test · suffixes change the job a word does',
  goal:'Find real prefixes and suffixes, and explain what each one changes.',
@@ -638,6 +755,54 @@ const LESSONS=[
   {t:'mc',strand:'morph',q:'Which source is more <i>reliable</i>?',o:['Source 2: it is recent and based on studies','Source 1: it is shorter','Neither one'],a:0},
   {t:'dict',w:'reliable',s:'Source 2 is more reliable.',tags:{relyable:'y-not-changed',reliabel:'other'}}]},
 
+{id:'L9',short:'Bossy R',title:'Bossy R — er, ir, ur, and -ar, -or at the end',ufli:'Reviews r-controlled vowels; aligned to UFLI Lesson 111 (-ar, -or as /er/)',unit:'Low-frequency spellings',
+ morph:'-er and -or can mean "a person who": teacher, gamer, actor, inventor',
+ goal:'Read and spell /er/ with er, ir, ur, -ar and -or, and use -er/-or to mean "a person who".',
+ ex:{word:'thirsty',syl:['thir','sty'],mor:[['thirst','base'],['-y','suffix']],
+  points:['<b>er, ir, ur</b> all say /er/: <i>her, first, burst</i>. Not sure? <b>er</b> is the most common.','At the end of a word, /er/ can also be <b>-ar</b> or <b>-or</b>: <i>dollar, collar, actor, doctor</i>.','Meaning clue: <b>-er</b> or <b>-or</b> at the end often means "a person who": <i>teacher, gamer, actor, inventor</i>.'],
+  sums:[['teach','-er','teacher'],['act','-or','actor'],['burn','-ed','burned']]},
+ ex2:{word:'inventor',syl:['in','ven','tor'],mor:[['invent','base'],['-or','suffix']],
+  points:['in · ven · tor. The end says /ter/ but it\'s spelled <b>tor</b>.','invent + or = a person who invents.','Same pattern: edit → editor, visit → visitor, direct → director.'],
+  sums:[['edit','-or','editor'],['visit','-or','visitor'],['direct','-or','director']]},
+ reteach:'5 min: Bossy R chart with three columns (er, ir, ur). Students sort 9 word cards and notice er is most common. Then add -or person words: act/actor, visit/visitor. Dictate: first, turned, doctor.',
+ tagReteach:{'vowel-team':'Reteach /er/ spellings: er (most common), ir, ur, and -or/-ar at the end. When unsure, write it 2 ways and pick the one that looks right; check a word family (thirst, thirsty).'},
+ rev:{t:'dict',w:'hoping',s:'We are hoping for snow.',tags:{hopeing:'e-not-dropped',hopping:'doubled'}},
+ guided:[
+  {t:'sound',q:'Which word has the same vowel sound as <i>bird</i>?',o:['nurse','north','near'],a:0,h:'Bird has /er/. Which word has /er/ too?',fb:'Nurse has /er/, spelled ur.'},
+  {t:'dict',w:'burst',s:'The balloon burst.',h:'This one uses ur, like turn.',fb:'b + ur + st → burst.'},
+  {t:'build',q:'Build <b>a person who acts</b>.',tiles:['act','-or','-ing','re-'],ans:['act','-or'],h:'Person jobs from Latin often end in -or.',fb:'act + or → actor.'}],
+ A:[
+  {t:'sound',q:'Which word has /er/ like in <i>her</i>?',o:['shirt','short','shark'],a:0},
+  {t:'sound',q:'Which word ends with the /er/ sound?',o:['collar','car','star'],a:0},
+  {t:'syl',q:'Break <b>surfboard</b> into syllables to read it.',o:['surf·board','sur·fboard','su·rfbo·ard'],a:0},
+  {t:'dict',w:'turned',s:'She turned the music down.',tags:{terned:'vowel-team',tirned:'vowel-team',turnd:'ed-as-d'}},
+  {t:'dict',w:'doctor',s:'The doctor checked my arm.',tags:{docter:'vowel-team',doctur:'vowel-team'}},
+  {t:'dict',w:'circle',s:'Sit in a circle.',tags:{curcle:'vowel-team',cercle:'vowel-team',sircle:'other'}},
+  {t:'build',q:'Build <b>a person who visits</b>.',tiles:['visit','-or','-ing','un-'],ans:['visit','-or']},
+  {t:'mc',q:'In <i>editor</i>, what does <b>-or</b> mean?',o:['a person who','not','again'],a:0},
+  {t:'mc',ctx:'The <b>visitor</b> signed in at the office.',q:'A <i>visitor</i> is:',o:['someone who visits','someone who works there','a sign-in sheet'],a:0}],
+ B:[
+  {t:'sound',q:'Which word has the /er/ sound?',o:['curb','cub','cube'],a:0},
+  {t:'sound',q:'Which word has the same /er/ as <i>first</i>?',o:['herd','hard','hide'],a:0},
+  {t:'syl',q:'Break <b>whirlpool</b> into syllables to read it.',o:['whirl·pool','whi·rlpool','wh·irl·pool'],a:0},
+  {t:'dict',w:'perfect',s:'That was a perfect shot.',tags:{pirfect:'vowel-team',purfect:'vowel-team'}},
+  {t:'dict',w:'dollar',s:'It costs one dollar.',tags:{doller:'vowel-team',dollor:'vowel-team'}},
+  {t:'dict',w:'birthday',s:'Her birthday is in May.',tags:{berthday:'vowel-team',burthday:'vowel-team'}},
+  {t:'build',q:'Build <b>a person who edits</b>.',tiles:['edit','-or','-ed','re-'],ans:['edit','-or']},
+  {t:'mc',q:'Which word means <b>a person who invents</b>?',o:['inventor','invention','invented'],a:0},
+  {t:'mc',ctx:'The <b>director</b> yelled "cut!"',q:'<i>Director</i> means:',o:['the person who runs the film','a person who acts','a camera'],a:0}],
+ C:[
+  {t:'sound',q:'Which word has the /er/ sound?',o:['nurse','north','nose'],a:0},
+  {t:'sound',q:'Which word ends with the /er/ sound?',o:['actor','tore','torn'],a:0},
+  {t:'dict',w:'thirteen',s:'She turns thirteen today.',tags:{therteen:'vowel-team',thurteen:'vowel-team'}},
+  {t:'dict',w:'curtain',s:'Close the curtain.',tags:{cirtain:'vowel-team',certain:'vowel-team'}},
+  {t:'dict',w:'editor',s:'The editor fixed my story.',tags:{editer:'vowel-team'}},
+  {t:'mc',q:'In <i>gamer</i>, what does <b>-er</b> mean?',o:['a person who','more','again'],a:0}],
+ passage:{title:"The birthday plan 🎂",chat:[["Zara","ok so Sam's birthday is thirteen days away 🤫"],["Maya","first rule: Sam can NOT find out"],["Leo","i'm the director. Priya you're the actor who keeps Sam busy"],["Priya","my acting career starts now lol"],["Jayden","i'll burst in with the cake. it's gonna be perfect 🎂"]]},
+ transfer:[
+  {t:'mc',strand:'morph',q:'Leo calls himself the <i>director</i>. That means he:',o:['runs the plan','plays a part','brings the cake'],a:0},
+  {t:'sound',q:'Which word from the chat has the same /er/ sound as <i>bird</i>?',o:['burst','starts','career'],a:0}]},
+
 {id:'L6',short:'Latin roots',title:'Latin roots in school words: rupt, dict, port',ufli:'Extends the affix work in UFLI Lessons 119–128 (UFLI does not teach these roots)',unit:'Additional affixes → roots',
  morph:'Roots carry the core meaning: rupt = break, dict = say, port = carry',
  goal:'Use the roots rupt, dict and port to read and understand science and news words.',
@@ -695,29 +860,38 @@ const PLACEMENT=[
  {L:'L1',t:'sound',q:'Which word has the same <b>oo</b> sound as <i>good</i>?',o:['hook','scoop','noon'],a:0},
  {L:'L1',t:'dict',w:'drew',s:'She drew a map of the park.',tags:{droo:'vowel-team',drue:'vowel-team'}},
  {L:'L1',t:'build',q:'Build the word that means <b>to use again</b>.',tiles:['re-','use','un-','-ful'],ans:['re-','use']},
+ {L:'L7',t:'sound',q:'Which word has the same vowel sound as <i>saw</i>?',o:['fault','felt','float'],a:0},
+ {L:'L7',t:'dict',w:'yawn',s:'Try not to yawn in class.',tags:{yaun:'vowel-team',yon:'other'}},
+ {L:'L7',t:'mc',q:'Which word means <b>without rules</b>?',o:['lawless','lawful','lawyer'],a:0},
  {L:'L2',t:'sound',q:'In which word does <b>ea</b> say /ĕ/?',o:['dread','dream','sneak'],a:0},
  {L:'L2',t:'dict',w:'sweater',s:'Bring a sweater for the trip.',tags:{swetter:'vowel-team-ea',sweter:'vowel-team-ea'}},
  {L:'L2',t:'mc',q:'Which word is in the same family as <i>please</i>?',o:['pleasant','plenty','plane'],a:0},
  {L:'L3',t:'sound',q:'Which word has the <b>ow</b> sound in <i>cow</i>?',o:['growl','grown','below'],a:0},
  {L:'L3',t:'dict',w:'royal',s:'The royal visit made the news.',tags:{roial:'oi-oy-position',roiyal:'oi-oy-position'}},
  {L:'L3',t:'build',q:'Build the word that means <b>the state of being employed</b>.',tiles:['employ','-ment','-ing','dis-'],ans:['employ','-ment']},
+ {L:'L8',t:'sound',q:'Which word has <b>ow</b> like in <i>snow</i>?',o:['grown','gown','growl'],a:0},
+ {L:'L8',t:'dict',w:'crowd',s:'The crowd cheered.',tags:{croud:'vowel-team'}},
+ {L:'L8',t:'build',q:'Build the word that means <b>how much something grew</b>.',tiles:['grow','-th','-n','-ing'],ans:['grow','-th']},
  {L:'L4',t:'syl',q:'Break <b>repainted</b> into syllables to read it.',o:['re·paint·ed','rep·ain·ted','re·pa·inted'],a:0},
  {L:'L4',t:'dict',w:'thankful',s:'We are thankful for the help.',tags:{thankfull:'ful-one-l'}},
  {L:'L4',t:'mc',q:'In which word is <b>un-</b> a real prefix?',o:['unkind','until','unit'],a:0},
  {L:'L5',t:'syl',q:'Break <b>denying</b> into syllables to read it.',o:['de·ny·ing','den·y·ing','d·eny·ing'],a:0},
  {L:'L5',t:'dict',w:'racing',s:'The cars were racing around the track.',tags:{raceing:'e-not-dropped'}},
  {L:'L5',t:'build',q:'Build <b>happy + ly</b>, then write the word.',tiles:['happy','-ly','-ness','un-'],ans:['happy','-ly'],final:'happily',tags:{happyly:'y-not-changed'}},
+ {L:'L9',t:'sound',q:'Which word has the same vowel sound as <i>her</i>?',o:['turn','torn','tan'],a:0},
+ {L:'L9',t:'dict',w:'thirsty',s:'I was thirsty after the game.',tags:{thersty:'vowel-team',thursty:'vowel-team'}},
+ {L:'L9',t:'mc',q:'Which word means <b>a person who acts</b>?',o:['actor','action','acted'],a:0},
  {L:'L6',t:'syl',q:'Break <b>interrupted</b> into syllables to read it.',o:['in·ter·rupt·ed','int·er·rup·ted','in·terr·upt·ed'],a:0},
  {L:'L6',t:'dict',w:'report',s:'Write a short report on your results.',tags:{reprot:'other',repourt:'other'}},
  {L:'L6',t:'mc',q:'In <i>transport</i>, the root <b>port</b> means:',o:['carry','break','say'],a:0}
 ];
 
 const SCOPE=[
- {unit:'Other vowel teams',range:'89–94',morph:'Transparent bases + inflections (-ed, -s); re-, un-',lessons:[[89,'oo, u as /oo/ (book, put)','L1'],[90,'oo as /ū/ (moon)','L1'],[91,'ew, ui, ue as /ū/','L1'],[92,'Vowel teams review',''],[93,'au, aw, augh as /aw/',''],[94,'ea as /ĕ/; a as /ŏ/','L2']]},
+ {unit:'Other vowel teams',range:'89–94',morph:'Transparent bases + inflections (-ed, -s); re-, un-',lessons:[[89,'oo, u as /oo/ (book, put)','L1'],[90,'oo as /ū/ (moon)','L1'],[91,'ew, ui, ue as /ū/','L1'],[92,'Vowel teams review',''],[93,'au, aw, augh as /aw/','L7'],[94,'ea as /ĕ/; a as /ŏ/','L2']]},
  {unit:'Diphthongs and silent letters',range:'95–98',morph:'Base keeps spelling with -ment, -able, -ance',lessons:[[95,'oi, oy as /oi/','L3'],[96,'ou, ow as /ow/','L3'],[97,'Vowel teams and diphthongs review',''],[98,'kn, wr, mb (silent letters)','']]},
  {unit:'Suffixes and prefixes',range:'99–106',morph:'Prefix meaning; suffixes change word class',lessons:[[99,'-s, -es',''],[100,'-er, -est',''],[101,'-ly','L4'],[102,'-less, -ful','L4'],[103,'un-','L4'],[104,'pre-, re-','L4'],[105,'dis-','L4'],[106,'Affixes review 1','']]},
  {unit:'Suffix spelling changes',range:'107–110',morph:'Word sums show what changed',lessons:[[107,'Doubling rule: -ed, -ing',''],[108,'Doubling rule: -er, -est',''],[109,'Drop -e rule','L5'],[110,'-y to i rule','L5']]},
- {unit:'Low-frequency spellings',range:'111–118',morph:'Meaning links (author/doctor; sign/signal)',confirm:true,lessons:[[111,'-ar, -or as /er/',''],[112,'air, are, ear as /air/',''],[113,'ear as /ear/',''],[114,'Less common vowel spellings (confirm target)',''],[115,'ew, eu, ue as /yū/; ou as /ū/',''],[116,'ough',''],[117,'Signal vowels: c as /s/, g as /j/',''],[118,'ch as /sh/ and /k/; gn, gh; silent t','']]},
+ {unit:'Low-frequency spellings',range:'111–118',morph:'Meaning links (author/doctor; sign/signal)',confirm:true,lessons:[[111,'-ar, -or as /er/','L9'],[112,'air, are, ear as /air/',''],[113,'ear as /ear/',''],[114,'Less common vowel spellings (confirm target)',''],[115,'ew, eu, ue as /yū/; ou as /ū/',''],[116,'ough',''],[117,'Signal vowels: c as /s/, g as /j/',''],[118,'ch as /sh/ and /k/; gn, gh; silent t','']]},
  {unit:'Additional affixes',range:'119–128',morph:'Derivational suffixes → Greek and Latin roots',lessons:[[119,'-sion, -tion',''],[120,'-ture',''],[121,'-er, -or, -ist',''],[122,'-ish',''],[123,'-y',''],[124,'-ness',''],[125,'-ment',''],[126,'-able, -ible',''],[127,'uni-, bi-, tri-',''],[128,'Affixes review 2',''],['Ext.','Latin roots rupt, dict, port (beyond UFLI; port and dict also appear in Word Connections)','L6'],['Ext.','Greek roots graph, therm, bio (planned)','']]}
 ];
 
@@ -727,11 +901,99 @@ const STAT={need:'Needs a check',learn:'Learning',ready:'Ready for a recheck',se
 const ROOTS=['rupt','dict','port'];
 const COUNTED=['independent','transfer'];
 
+/* I DO / WE DO / TEA extras for every lesson.
+   hook: the opener. think: a "watch me" demo, one step per tap.
+   wedo: extra practice (sort, match, fill-in-the-blank) after the guided items.
+   tea: reading and responding in the group chat (word hunt, reply fill-in). Practice only: not counted as evidence. */
+const EXTRA={
+ L1:{hook:{e:'🫐',big:'oo can say two things.',text:'<b>oo</b> says /oo/ in <i>book</i> and /ū/ in <i>moon</i>. And <b>ew, ue, ui</b> can all say /ū/ too: <i>new, blue, fruit</i>.'},
+  think:{word:'rescued',steps:['New word: <b>rescued</b>. Chunk it: res · cued.','The <b>ue</b> says /ū/, so: res-cūd.','The end sounds like /d/, but it\'s the suffix <b>-ed</b>. Always spelled ed.','rescue + ed → <b>rescued</b> ✅']},
+  wedo:[
+   {t:'sort',strand:'dec',q:'Book or moon? Sort each word by its <b>oo</b> sound.',bins:['/oo/ like book','/ū/ like moon'],words:[['wood',0],['spoon',1],['hook',0],['tooth',1],['foot',0],['broom',1]],h:'Say each word both ways. Keep the one that sounds real.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['review','look at again'],['untrue','not true'],['renew','make new again'],['preview','see before']],h:'Find the base, then ask what the prefix adds. re- = again, un- = not, pre- = before.'},
+   {t:'mc',strand:'spell',ctx:'Maya: the crew <b>______</b> a cat from the tree 🐈',q:'Fill in the blank. Which spelling is right?',o:['rescued','rescude','rescood'],a:0,h:'Base: rescue. Add -ed.',fb:'rescue + ed → rescued.'}],
+  tea:[
+   {t:'hunt',strand:'dec',q:'Word hunt: tap every word where <b>oo, ew, ue</b> or <b>ui</b> says /ū/ like <i>moon</i>.',find:['crew','grew','blueberries','viewed','rescued','reviewed'],h:'Look for ew and ue. Then check: does it say /ū/?'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> wait who <b>______</b> the old pots?? 👀',q:'Finish your reply. Pick the right spelling.',o:['rescued','rescewed','rescooed'],a:0}]},
+ L7:{hook:{e:'🦝',big:'Same sound. Two spellings.',text:'<b>aw</b> and <b>au</b> both say /aw/, like when you see something cute. The trick is <b>where</b> the sound is in the word.'},
+  think:{word:'launch',steps:['I hear /aw/ in <b>launch</b>.','Where is it? In the <b>middle</b>, before n-ch.','Middle → usually <b>au</b>.','l + <b>au</b> + nch → <b>launch</b> ✅']},
+  wedo:[
+   {t:'sort',strand:'spell',q:'aw or au? Pick the spelling that finishes each word.',bins:['aw','au'],words:[['cl__ (cat nail)',0],['h__l (drag)',1],['l__nch',1],['str__',0],['f__lt',1],['y__n',0]],h:'End of the word or before n/l → aw. Middle before other letters → au.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['lawless','with no rules'],['drawing','a picture someone made'],['awesome','amazing'],['unlawful','against the law']],h:'Find the base (law, draw, awe), then think about the ending.'},
+   {t:'mc',strand:'spell',ctx:'Leo: the dog <b>______</b> the whole couch 😭',q:'Fill in the blank. Which spelling is right?',o:['clawed','claued','clawd'],a:0,h:'claw ends in aw. Add -ed.',fb:'claw + ed → clawed.'}],
+  tea:[
+   {t:'hunt',strand:'dec',q:'Word hunt: tap every word with <b>aw</b> or <b>au</b> that says /aw/.',find:['crawled','clawed','sauce','awful','awesome','pause','lawless','laws'],h:'Look for aw and au first.'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> did they <b>______</b> the raccoon out?? 🦝',q:'Finish your reply. Pick the right spelling.',o:['haul','hawl','hall'],a:0}]},
+ L2:{hook:{e:'🔎',big:'ea has a secret sound.',text:'Usually <b>ea</b> says /ē/ (<i>heal</i>). But sometimes it says /ĕ/ (<i>health</i>). Big clue: the words are often family. heal → health.'},
+  think:{word:'healthy',steps:['New word: <b>healthy</b>. Try ea as /ē/: "heel-thy"? Not a word. ❌','Switch to /ĕ/: "hel-thy". ✅','Why ea? It comes from <b>heal</b>. Families keep their spelling.','heal + th + y → <b>healthy</b> ✅']},
+  wedo:[
+   {t:'sort',strand:'dec',q:'Heal or health? Sort each word by its <b>ea</b> sound.',bins:['/ē/ like heal','/ĕ/ like health'],words:[['dream',0],['bread',1],['meat',0],['sweat',1],['clean',0],['ready',1]],h:'Try /ē/ first. If it\'s not a word, switch to /ĕ/.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['health','being well (from heal)'],['meant','what you were trying to say (from mean)'],['pleasant','nice, pleasing (from please)'],['breath','air you take in (from breathe)']],h:'Each word has a family member hiding inside.'},
+   {t:'mc',strand:'spell',ctx:'Zara: I forgot my <b>______</b> at home 🥶',q:'Fill in the blank. Which spelling is right?',o:['sweater','swetter','sweeter'],a:0,h:'It comes from sweat. ea says /ĕ/.',fb:'sweat + er → sweater.'}],
+  tea:[
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> so are the music plants <b>______</b> or not? 🌱',q:'Finish your reply. Pick the right spelling.',o:['healthy','helthy','healthey'],a:0}]},
+ L3:{hook:{e:'💥',big:'Slide sounds.',text:'Say <b>oi</b> slowly. Your mouth slides from one sound to another. <b>oy</b> and <b>ow</b> love the <b>end</b> of a word. <b>oi</b> and <b>ou</b> stay in the <b>middle</b>.'},
+  think:{word:'enjoyable',steps:['I hear /oi/ in <b>enjoyable</b>.','The base is <b>enjoy</b>. /oi/ is at the end of the base → <b>oy</b>.','Add -able (can be). The base stays the same.','enjoy + able → <b>enjoyable</b> ✅']},
+  wedo:[
+   {t:'sort',strand:'spell',q:'oi or oy? Pick the spelling that finishes each word.',bins:['oi','oy'],words:[['c__n (money)',0],['t__ (to play with)',1],['p__nt',0],['destr__',1],['n__se',0],['empl__',1]],h:'Middle → oi. End → oy.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['enjoyable','can be enjoyed'],['employment','having a job'],['avoidable','can be avoided'],['announcement','something announced']],h:'-able = can be. -ment = the thing or the act.'},
+   {t:'mc',strand:'spell',ctx:'Leo: the gym is so <b>______</b> rn 😵',q:'Fill in the blank. Which spelling is right?',o:['loud','lowd','lod'],a:0,h:'/ow/ in the middle → ou.',fb:'l + ou + d → loud.'}],
+  tea:[
+   {t:'hunt',strand:'dec',q:'Word hunt: tap every word with <b>oi, oy, ou</b> or <b>ow</b> that makes a slide sound.',find:['announced','hour','crowds','loud','avoid','enjoyable'],h:'Look for oi, oy, ou, ow. Then say it: does your mouth slide?'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> facts. the <b>______</b> after school is too much 🙉',q:'Finish your reply. Pick the right spelling.',o:['noise','noyse','nois'],a:0}]},
+ L8:{hook:{e:'🐄',big:'ow has two sounds.',text:'<b>ow</b> says /ō/ in <i>snow</i> and /ow/ in <i>cow</i>. No rule decides it. Pros try one, and if it\'s not a word, they switch.'},
+  think:{word:'crowded',steps:['New word: <b>crowded</b>. I see ow.','Try /ō/: "crōded"? Not a word. ❌','Switch to /ow/: "crowded". That\'s a word! ✅','Check the sentence: "The hall was crowded." Makes sense ✅']},
+  wedo:[
+   {t:'sort',strand:'dec',q:'Snow or cow? Sort each word by the sound <b>ow</b> makes.',bins:['/ō/ like snow','/ow/ like cow'],words:[['grown',0],['crown',1],['bowl',0],['howl',1],['throw',0],['towel',1]],h:'Say it both ways. Keep the real word.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['grown','got bigger'],['growth','how much something grew'],['thrown','tossed already'],['crowded','packed with people']],h:'Find the base, then the ending: -n (already happened), -th (the amount), -ed.'},
+   {t:'mc',strand:'spell',ctx:'Sam: my dog <b>______</b> at the mail carrier every day 🐕',q:'Fill in the blank. Which spelling is right?',o:['growls','groals','growles'],a:0,h:'/ow/ before l → ow.',fb:'growl + s → growls.'}],
+  tea:[
+   {t:'hunt',strand:'dec',q:'Word hunt: tap every <b>ow</b> word that says /ō/ like <i>snow</i>.',find:['show','row','grown','slow'],h:'Find every ow word. Say each one both ways.'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> lol the crowd <b>______</b> louder than the music',q:'Finish your reply. Pick the right spelling.',o:['howled','houled','howld'],a:0}]},
+ L4:{hook:{e:'🧩',big:'Words are LEGO.',text:'Most big words are a <b>base</b> with parts snapped on. <b>Prefixes</b> go in front (un-, re-, dis-, pre-). <b>Suffixes</b> go at the end (-ful, -less, -ly). Know the parts, crack the word.'},
+  think:{word:'unhelpful',steps:['Big word: <b>unhelpful</b>. Find the base first: <b>help</b>.','Snap on -ful: helpful = full of help.','Snap on un- in front: not helpful.','un + help + ful → <b>unhelpful</b> = not helpful ✅']},
+  wedo:[
+   {t:'sort',strand:'morph',q:'Real prefix or not? Sort each word.',bins:['Real prefix','Not a prefix'],words:[['unkind',0],['uncle',1],['repaint',0],['ready',1],['dislike',0],['dish',1]],h:'Cover the first letters. Is a real base left that still makes sense? unkind → kind ✅. uncle → cle ❌.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['harmless','causing no harm'],['disagree','not agree'],['preheat','heat before'],['carefully','in a careful way']],h:'-less = without. dis- = not. pre- = before. -ly = in a way.'},
+   {t:'mc',strand:'spell',ctx:'Leo: that post was so <b>______</b> 🙄',q:'Fill in the blank. Which spelling is right?',o:['useless','useles','usless'],a:0,h:'use + less. Keep both parts whole.',fb:'use + less → useless.'}],
+  tea:[
+   {t:'hunt',strand:'morph',q:'Word hunt: tap every word with <b>un-</b>, <b>-ful</b>, <b>-less</b> or <b>-ly</b> added to a base.',find:['actually','totally','harmless','harmful','unhelpful'],ok:['research'],h:'Cover the ending or the beginning. Is a real base left?'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> post B is way more <b>______</b> fr',q:'Finish your reply. Pick the right spelling.',o:['truthful','truthfull','truethful'],a:0}]},
+ L5:{hook:{e:'✂️',big:'Some suffixes cut letters.',text:'Adding a vowel suffix (-ing, -ed, -able) to a word that ends in <b>e</b>? <b>Drop the e.</b> Word ends in consonant + <b>y</b>? <b>Change y to i</b> (but keep the y before -ing).'},
+  think:{word:'hoping',steps:['Base: <b>hope</b>. Suffix: <b>-ing</b>.','-ing starts with a vowel, and hope ends in e.','So the e drops: hop + ing.','hope + ing → <b>hoping</b> ✅ (hopping is from hop. Different word!)']},
+  wedo:[
+   {t:'sort',strand:'spell',q:'Drop the e or keep it? Sort each word sum.',bins:['Drop the e','Keep the e'],words:[['make + ing',0],['hope + ful',1],['bake + ed',0],['safe + ly',1],['ride + ing',0],['care + less',1]],h:'Does the suffix start with a vowel? Then drop the e.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['happily','in a happy way'],['tried','past of try'],['hoping','wishing for'],['careless','not careful']],h:'Find the base. Some changed spelling when the suffix was added.'},
+   {t:'mc',strand:'spell',ctx:'Sam: I\'m <b>______</b> for a snow day ❄️',q:'Fill in the blank. Which spelling is right?',o:['hoping','hopeing','hopping'],a:0,h:'hope + ing. -ing starts with a vowel.',fb:'hope + ing → hoping.'}],
+  tea:[
+   {t:'hunt',strand:'spell',q:'Word hunt: tap the 2 words where the base <b>changed its spelling</b> when a suffix was added.',find:['updated','studies'],h:'Look for a dropped e or a y that turned into i.'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> lol Sam is <b>______</b> the facts 😂',q:'Finish your reply. Pick the right spelling.',o:['denying','deniing','denyeing'],a:0}]},
+ L9:{hook:{e:'😤',big:'R is bossy.',text:'Put <b>r</b> after a vowel and it takes over the sound. <b>er, ir, ur</b> all say /er/: <i>her, bird, turn</i>. Three spellings, one sound.'},
+  think:{word:'actor',steps:['I hear /er/ at the end of <b>actor</b>.','/er/ at the end could be <b>er</b>, <b>or</b> or <b>ar</b>.','An actor is a person who acts. Person words from Latin often use <b>-or</b>: actor, doctor, editor.','act + or → <b>actor</b> ✅']},
+  wedo:[
+   {t:'sort',strand:'spell',q:'er, ir or ur? Pick the spelling that finishes each word.',bins:['er','ir','ur'],words:[['h__d (group of cows)',0],['f__st',1],['t__n',2],['g__l',1],['b__n (fire)',2],['p__fect',0]],h:'Write it in your head each way. Which one looks right?'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['inventor','makes something new'],['editor','fixes up writing'],['director','runs the film set'],['dollar','100 cents']],h:'-or at the end often means "a person who".'},
+   {t:'mc',strand:'spell',ctx:'Jayden: my <b>______</b> game is tomorrow 🏀',q:'Fill in the blank. Which spelling is right?',o:['first','ferst','furst'],a:0,h:'It\'s spelled with ir, like bird.',fb:'f + ir + st → first.'}],
+  tea:[
+   {t:'hunt',strand:'dec',q:'Word hunt: tap every word where <b>r</b> is bossy and makes /er/.',find:['birthday','thirteen','first','director','actor','burst','perfect'],h:'Careful: starts has ar, which says /ar/, not /er/.'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> lol I\'ll be the <b>______</b> who films it 🎥',q:'Finish your reply. Pick the right spelling.',o:['person','pirson','purson'],a:0}]},
+ L6:{hook:{e:'🌋',big:'Roots are word DNA.',text:'<b>rupt</b> = break. <b>dict</b> = say. <b>port</b> = carry. Spot the root and you can figure out words you\'ve never seen: <i>interrupt, predict, transport</i>.'},
+  think:{word:'interrupt',steps:['New word: <b>interrupt</b>. Spot the root: <b>rupt</b> = break.','inter- = between.','Break in between → cut into someone\'s talking.','inter + rupt → <b>interrupt</b> ✅']},
+  wedo:[
+   {t:'sort',strand:'morph',q:'Which root? Sort each word.',bins:['rupt (break)','dict (say)','port (carry)'],words:[['erupt',0],['verdict',1],['import',2],['bankrupt',0],['dictionary',1],['portable',2]],h:'Find rupt, dict or port inside each word.'},
+   {t:'match',q:'Match each word to its meaning.',pairs:[['predict','say before it happens'],['export','carry out of a country'],['disrupt','break up, mess up'],['contradict','say the opposite']],h:'Use the root: dict = say, port = carry, rupt = break.'},
+   {t:'mc',strand:'spell',ctx:'Jayden: our volcano is gonna <b>______</b> 🌋',q:'Fill in the blank. Which spelling is right?',o:['erupt','irupt','errupt'],a:0,h:'e + rupt. The root rupt stays whole.',fb:'e + rupt → erupt.'}],
+  tea:[
+   {t:'hunt',strand:'morph',q:'Word hunt: tap every word with the root <b>rupt</b>, <b>dict</b> or <b>port</b>.',find:['predicted','erupt','erupted','prediction','contradicts','eruption'],h:'Look inside each long word for rupt or dict.'},
+   {t:'mc',strand:'spell',ctx:'<b>You:</b> lol your <b>______</b> was way off for trial 3',q:'Finish your reply. Pick the right spelling.',o:['prediction','predicshun','pridiction'],a:0}]}
+};
+LESSONS.forEach(L=>{const x=EXTRA[L.id];if(!x)return;L.hook=x.hook;L.think=x.think;L.guided=[...L.guided,...x.wedo];L.tea=x.tea});
+
 // assign ids
-LESSONS.forEach(L=>{L.rev.id=L.id+'.R';L.guided.forEach((it,i)=>it.id=L.id+'.G'+(i+1));['A','B','C'].forEach(s=>L[s].forEach((it,i)=>it.id=L.id+'.'+s+(i+1)));L.transfer.forEach((it,i)=>it.id=L.id+'.T'+(i+1))});
+LESSONS.forEach(L=>{L.rev.id=L.id+'.R';L.guided.forEach((it,i)=>it.id=L.id+'.G'+(i+1));['A','B','C'].forEach(s=>L[s].forEach((it,i)=>it.id=L.id+'.'+s+(i+1)));L.transfer.forEach((it,i)=>it.id=L.id+'.T'+(i+1));(L.tea||[]).forEach((it,i)=>it.id=L.id+'.E'+(i+1))});
 PLACEMENT.forEach((it,i)=>it.id='P'+(i+1));
 const LX=id=>LESSONS.find(l=>l.id===id);
-const allItems={};LESSONS.forEach(L=>[L.rev,...L.guided,...L.A,...L.B,...L.C,...L.transfer].forEach(it=>allItems[it.id]=it));PLACEMENT.forEach(it=>allItems[it.id]=it);
+const allItems={};LESSONS.forEach(L=>[L.rev,...L.guided,...L.A,...L.B,...L.C,...L.transfer,...(L.tea||[])].forEach(it=>allItems[it.id]=it));PLACEMENT.forEach(it=>allItems[it.id]=it);
 
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
@@ -784,12 +1046,13 @@ function seedState(){
  S={settings:{x:4,y:5,min:3,oral:90,offset:0},students:{},records:[],oral:[],obs:[],ext:[],over:{},seededOn:T};
  for(let i=1;i<=8;i++){const id='S0'+i;S.students[id]={id,label:'Student 0'+i,start:null,place:null,assign:null,group:i<=2?'thu-b5':i<=4?'wed-b5':i<=6?'tue-b5':null}}
  let clock=0;
- const R=(sid,it,attempt,date,correct,resp,extra)=>{const st=strandOf(it);S.records.push(Object.assign({id:uid(),sid,date,ts:new Date(date+'T09:00:00').getTime()+(clock++)*20000,lesson:it.id.startsWith('P')?(it.L||'gap'):it.id.split('.')[0],strand:st,item:it.id,attempt,target:it.t==='dict'?it.w:it.t==='build'?it.ans.map(nt).join(' + '):strip(it.o[it.a]),response:resp,correct,hints:0,tag:correct?'':(extra&&extra.tag)||'',fresh:true},extra&&extra.more||{}))};
+ const R=(sid,it,attempt,date,correct,resp,extra)=>{const st=strandOf(it);S.records.push(Object.assign({id:uid(),sid,date,ts:new Date(date+'T09:00:00').getTime()+(clock++)*20000,lesson:it.id.startsWith('P')?(it.L||'gap'):it.id.split('.')[0],strand:st,item:it.id,attempt,target:it.t==='dict'?it.w:it.t==='build'?it.ans.map(nt).join(' + '):it.o?strip(it.o[it.a]):'(activity)',response:resp,correct,hints:0,tag:correct?'':(extra&&extra.tag)||'',fresh:true},extra&&extra.more||{}))};
  const wrongFor=(it,tag)=>{if(it.tags){for(const k in it.tags)if(!tag||it.tags[k]===tag)return [k,it.tags[k]]}if(it.t==='dict')return [it.w.slice(0,-1),'other'];return [null,'']};
  const ans=(sid,it,attempt,date,ok,tag)=>{
   if(it.t==='build'){R(sid,it,attempt,date,ok.m,ok.m?it.ans.map(nt).join(' + '):it.tiles.slice(0,2).map(nt).join(' + '));
    if(it.final){const w=ok.s?null:wrongFor(it,tag);S.records.push({id:uid(),sid,date,ts:new Date(date+'T09:00:00').getTime()+(clock++)*20000,lesson:it.id.startsWith('P')?it.L:it.id.split('.')[0],strand:'spell',item:it.id+'.w',attempt,target:it.final,response:ok.s?it.final:w[0],correct:ok.s,hints:0,tag:ok.s?'':w[1],fresh:true})}return}
   if(it.t==='dict'){const w=ok?null:wrongFor(it,tag);R(sid,it,attempt,date,ok,ok?it.w:w[0],{tag:ok?'':w[1]});return}
+  if(!it.o){R(sid,it,attempt,date,ok,ok?'(all correct)':'(some wrong)');return}
   R(sid,it,attempt,date,ok,ok?strip(it.o[it.a]):strip(it.o[1]));
  };
  // run a lesson session: pattern string per item in set order, '1' correct '0' wrong; build+final uses two chars
@@ -934,10 +1197,10 @@ function todayGroupsHTML(){const wd=new Date(today()+'T12:00:00').getDay();
  const next=GROUPS.map(g=>({g,d:Math.min(...g.days.map(d=>(d-wd+7)%7||7))})).sort((a,b)=>a.d-b.d)[0];
  return next?`<div class="rec"><b>Next group: ${esc(next.g.name)}</b> · ${esc(grpWhen(next.g))}<div class="small">${list(next.g)}</div></div>`:''}
 const CHARS={Maya:'#F49AB8',Jayden:'#8EC5FF',Priya:'#F2D78E',Leo:'#A8D8B6',Zara:'#C8A8F4',Sam:'#F7B48E'};
-function chatHTML(P,small){return `<div class="chat${small?' sm':''}"><div class="chat-h">☕ 7B group chat · <b>${esc(P.title)}</b></div>${P.chat.map(([n,t])=>`<div class="bub"><span class="who" style="color:${CHARS[n]||'#fff'}">${esc(n)}</span>${esc(t)}</div>`).join('')}</div>`}
+function chatHTML(P,small,hunt){const k=LESSONS.findIndex(L=>L.passage===P);return `<div class="chat${small?' sm':''}"><div class="chat-h">☕ 7B group chat · <b>Ep. ${k+1} · ${esc(P.title.replace(/^Ep\. \d+ · /,''))}</b></div>${P.chat.map(([n,t])=>`<div class="bub"><span class="who" style="color:${CHARS[n]||'#fff'}">${esc(n)}</span>${hunt?t.split(/([A-Za-z']+)/).map((x,j)=>j%2?`<button class="hw" data-w="${esc(x.toLowerCase().replace(/'s$/,''))}">${esc(x)}</button>`:esc(x)).join(''):esc(t)}</div>`).join('')}</div>`}
 const LEVELS=[['Cub',0],['Scout',100],['Ranger',250],['Grizzly',450],['Alpha',700],['Legend',1000]];
 const GEAR=[null,['🧢','Cap'],['😎','Shades'],['🎧','Headphones'],['🏅','Gold medal'],['👑','Crown']];
-const BADGE={L1:['🫐','Vowel Team Captain'],L2:['🔎','Word Family Detective'],L3:['💥','Diphthong Destroyer'],L4:['🎯','Affix Ace'],L5:['🩺','Spelling Surgeon'],L6:['🌋','Root Raider']};
+const BADGE={L7:['🦝','Raccoon Wrangler'],L8:['🐄','Snow-Cow Sorter'],L9:['😤','Boss of Bossy R'],L1:['🫐','Vowel Team Captain'],L2:['🔎','Word Family Detective'],L3:['💥','Diphthong Destroyer'],L4:['🎯','Affix Ace'],L5:['🩺','Spelling Surgeon'],L6:['🌋','Root Raider']};
 const xpOf=sid=>S.records.filter(r=>r.sid===sid&&(r.attempt==='placement'?!/\.w$/.test(r.item):r.correct)).reduce((t,r)=>t+(r.attempt==='retry'||r.attempt==='placement'?5:10),0);
 function levelOf(xp){let i=0;LEVELS.forEach(([,m],k)=>{if(xp>=m)i=k});const nx=LEVELS[i+1];return {i,name:LEVELS[i][0],xp,next:nx?nx[1]:null,nextName:nx?nx[0]:null,base:LEVELS[i][1]}}
 function streakOf(sid){const ds=new Set(S.records.filter(r=>r.sid===sid&&r.attempt!=='placement').map(r=>r.date));let d=today();if(!ds.has(d))d=addDays(d,-1);let n=0;while(ds.has(d)){n++;d=addDays(d,-1)}return n}
@@ -1069,17 +1332,17 @@ function myScores(sid){const rows=LESSONS.filter(L=>hasSession(sid,L.id)).map(L=
  return rows?`<details class="mystats"><summary>📊 My stats</summary><p class="small muted">First tries on new words in your solo rounds.</p><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Reading patterns</th><th>Spelling</th><th>Word parts</th></tr></thead><tbody>${rows}</tbody></table></div></details>`:''}
 function renderHome(){
  const st=S.students[SID],run=st.run,a=run?run.a:nextActivity(SID),L=a.lid?LX(a.lid):null;
- const line=run?`Step ${run.i+1} of ${run.steps.length} · saved`:{placement:'6 stages. No timer. Every answer earns XP.',lesson:'Read it. Spell it. Build it.',reteach:'Same skill, new angle.',practice:'A few more reps.',recheck:'Prove you still got it.',teacher:'Next one is with your teacher in group.',beyond:'You cleared everything. Legend.'}[a.mode];
- const mins={placement:'10 min',lesson:'15 min',reteach:'10 min',practice:'8 min',recheck:'5 min'}[a.mode];
+ const line=run?`Step ${run.i+1} of ${run.steps.length} · saved`:{placement:STAGES.length+' stages. No timer. Every answer earns XP.',lesson:'Read it. Spell it. Build it.',reteach:'Same skill, new angle.',practice:'A few more reps.',recheck:'Prove you still got it.',teacher:'Next one is with your teacher in group.',beyond:'You cleared everything. Legend.'}[a.mode];
+ const mins={placement:'12 min',lesson:'20 min',reteach:'10 min',practice:'8 min',recheck:'5 min'}[a.mode];
  const playable=['placement','lesson','reteach','practice','recheck'].includes(a.mode);
  app.innerHTML=`<div class="stage wrap home">
  <div class="hi-row"><div><h1>Hey, ${esc(st.label)} 👋</h1>${st.start&&lookOf(SID).title?`<span class="title-chip">${esc(lookOf(SID).title)}</span>`:''}</div>${ROLE==='teacher'?'<button class="btn ghost sm" id="sw">Switch student</button>':''}</div>
  ${st.start?hudHTML(SID):''}
  <div class="hero">${st.start?avatarHTML(SID,'hero-bear'):'<span class="bear hero-bear" aria-hidden="true"></span>'}
  <div class="hero-t"><span class="tag">${run?'⏸ Paused':'Next up'}</span><h2>${a.mode==='placement'?'Find your level':L?esc(L.short):'Nice work'}</h2>
- <div class="chips-k">${KIDMODE[a.mode]?`<span>🎯 ${KIDMODE[a.mode]}</span>`:''}${mins?`<span>🕐 ~${mins}</span>`:''}${playable?`<span>⚡ ${a.mode==='placement'?'+100 XP':'XP'}</span>`:''}</div><p>${esc(line||'')}</p></div>
+ <div class="chips-k">${KIDMODE[a.mode]?`<span>🎯 ${KIDMODE[a.mode]}</span>`:''}${mins?`<span>🕐 ~${mins}</span>`:''}${playable?`<span>⚡ ${a.mode==='placement'?'+'+PLACEMENT.length*5+' XP':'XP'}</span>`:''}</div><p>${esc(line||'')}</p></div>
  ${playable?`<button class="btn play" id="go">${run?'▶ Keep going':'▶ Play'}</button>`:''}</div>
- ${st.start?`${mapHTML(SID,a.lid)}${teaHTML(SID)}${lockerHTML(SID)}${myScores(SID)}`:`<div class="unlocks"><b>Up for grabs</b><span>☕ 6 episodes of 7B group chat drama</span><span>🏅 9 badges</span><span>🐻 5 bear fits</span></div>`}
+ ${st.start?`${mapHTML(SID,a.lid)}${teaHTML(SID)}${lockerHTML(SID)}${myScores(SID)}`:`<div class="unlocks"><b>Up for grabs</b><span>☕ ${LESSONS.length} episodes of 7B group chat drama</span><span>🏅 ${ALLBADGES.length} badges</span><span>🐻 5 bear fits</span></div>`}
  <p class="priv">🔒 Private · only you + your teacher see this</p></div>`;
  const sw=$('#sw');if(sw)sw.onclick=()=>{SID=null;render()};
  const g=$('#go');if(g)g.onclick=()=>{if(run){RUN=run;render()}else startRun(a)};
@@ -1092,27 +1355,28 @@ function startRun(a){
  const steps=[];
  if(a.mode==='placement'){steps.push({k:'pintro'});LESSONS.forEach((L,n)=>{PLACEMENT.filter(it=>(it.L||'L1')===L.id).forEach(it=>steps.push({k:'item',id:it.id,ph:'placement',stage:n}));if(n<LESSONS.length-1)steps.push({k:'stage',n})})}
  else{const L=LX(a.lid),lid=L.id,strands=a.strands||ALL,items=pickItems(SID,L,strands);
-  steps.push({k:'item',id:L.rev.id,ph:'review'});
-  const teach=(ex,parts)=>parts.forEach(part=>steps.push({k:'teach',lid,ex,part}));
+  steps.push({k:'item',id:L.rev.id,ph:'review',seg:'warm'});
+  const teach=(ex,parts)=>parts.forEach(part=>steps.push({k:'teach',lid,ex,part,seg:'i'}));
   const tips=ex=>(L[ex].points||[]).map((_,i)=>'tip'+i);
-  if(a.mode==='lesson')teach('ex',['say','parts',...tips('ex'),'sums']);
-  if(a.mode==='reteach'||a.mode==='practice')teach('ex2',['say','parts',...tips('ex2'),'sums']);
+  const hk=L.hook?['hook']:[],th=L.think?['think']:[];
+  if(a.mode==='lesson')teach('ex',[...hk,'say','parts',...tips('ex'),...th,'sums']);
+  if(a.mode==='reteach'||a.mode==='practice')teach('ex2',[...hk,'say','parts',...tips('ex2'),...th,'sums']);
   if(a.mode==='recheck')teach('ex',['parts']);
-  if(a.mode!=='recheck')L.guided.forEach(it=>steps.push({k:'item',id:it.id,ph:'guided'}));
-  steps.push({k:'intro',title:'🎯 Solo round',text:(strands.length<3?'Focus: '+nm(strands)+'. ':'')+'Fresh words, no hints. Your first try is the one that counts. Miss one? Retry it with a hint for +5 XP.'});
-  items.forEach(it=>steps.push({k:'item',id:it.id,ph:'independent'}));
-  if(a.mode!=='recheck'&&L.transfer.every(it=>isFresh(SID,it.id))){steps.push({k:'passage',lid});L.transfer.forEach(it=>steps.push({k:'item',id:it.id,ph:'transfer',lid}))}
+  if(a.mode!=='recheck'){steps.push({k:'intro',title:'🤝 We do',text:'Your turn, with backup. Hints are on, and nothing here counts against you.',seg:'we'});L.guided.forEach(it=>steps.push({k:'item',id:it.id,ph:'guided',seg:'we'}))}
+  steps.push({k:'intro',seg:'you',title:'🎯 You do',text:(strands.length<3?'Focus: '+nm(strands)+'. ':'')+'Fresh words, no hints. Your first try is the one that counts. Miss one? Retry it with a hint for +5 XP.'});
+  items.forEach(it=>steps.push({k:'item',id:it.id,ph:'independent',seg:'you'}));
+  if(a.mode!=='recheck'&&L.transfer.every(it=>isFresh(SID,it.id))){steps.push({k:'passage',lid,seg:'tea'});(L.tea||[]).forEach(it=>steps.push({k:'item',id:it.id,ph:'tea',lid,seg:'tea'}));L.transfer.forEach(it=>steps.push({k:'item',id:it.id,ph:'transfer',lid,seg:'tea'}))}
  }
  steps.push({k:'done'});
  RUN={a,steps,i:0,first:0,firstOk:0,done:[],started:today(),xp0:xpOf(SID)};S.students[SID].run=RUN;save();render();
 }
-const STAGES=[['Trailhead','🌲'],['Pine Ridge','🌲'],['Echo Cave','🦇'],['The Rapids','🌊'],['Summit Pass','🏔️'],['The Peak','🚩']];
-const STAGE_CHEER=['Warmed up. Time to climb.','Nice pace. Keep going.','Halfway. It gets tougher from here, and that\'s the point.','Big words incoming. Best guess is fine.','One stage left. Finish strong.'];
+const STAGES=[['Trailhead','🌲'],['Bear Creek','🐻'],['Pine Ridge','🌲'],['Echo Cave','🦇'],['Cliff Trail','🧗'],['The Rapids','🌊'],['Summit Pass','🏔️'],['Ridge Line','⛰️'],['The Peak','🚩']];
+const STAGE_CHEER=['Warmed up. Time to climb.','Nice pace. Keep going.','Looking strong.','Halfway. It gets tougher from here, and that\'s the point.','Big words incoming. Best guess is fine.','Keep climbing. You\'re doing it.','Almost there.','One stage left. Finish strong.'];
 const runStaged=()=>RUN&&RUN.a.mode==='placement'&&RUN.steps.some(x=>x.k==='stage');
 function stageNow(){let n=0;for(let i=0;i<=RUN.i;i++){const x=RUN.steps[i];if(x.stage!=null)n=x.stage;if(x.k==='stage')n=x.n+1;if(x.k==='done')n=STAGES.length}return n}
 function trackHTML(cur,cleared){return `<div class="track" aria-label="Stage ${Math.min(cur+1,STAGES.length)} of ${STAGES.length}">${STAGES.map(([nm,e],k)=>`<span class="tn${k<cleared?' ok':''}${k===cur&&k>=cleared?' cur':''}" title="${nm}">${k<cleared?'✓':k===cur?'<span class="bear"></span>':e}</span>`).join('<i></i>')}</div>`}
 const pwr=()=>RUN.first*5;
-function pintroHTML(){return `<div class="card trial"><span class="bear trial-bear" aria-hidden="true"></span><span class="phase">Level check</span><h2>6 stages. Find your level.</h2>
+function pintroHTML(){return `<div class="card trial"><span class="bear trial-bear" aria-hidden="true"></span><span class="phase">Level check</span><h2>${STAGES.length} stages. Find your level.</h2>
  <div class="rules"><div><span>🎧</span><b>Spell</b>voice notes</div><div><span>🧩</span><b>Build</b>words</div><div><span>👀</span><b>Read</b>silently</div></div>
  <p>It gets harder as you climb. Missing some is normal. That's how we find where you start.</p>
  <div class="chips-k"><span>😌 No timer</span><span>⚡ +5 XP every answer</span><span>💾 Saves as you go</span></div>
@@ -1122,16 +1386,19 @@ function stageHTML(n){return `<div class="card stagecard"><div class="big-e" ari
 function revealHTML(){const st=S.students[SID],P=st.place;if(!P)return '';const xp=xpOf(SID),before=RUN.xp0||0,lv=levelOf(xp),up=levelOf(before).i<lv.i,k0=LESSONS.findIndex(L=>L.id===P.start);
  const eps=LESSONS.filter(L=>epUnlocked(SID,L)).length;
  return `<div class="map reveal-map">${LESSONS.map((L,k)=>{const kn=P.known.includes(L.id);return `<span class="node ${kn?'knew':'next'}${k===k0?' here':''}" title="${esc(L.short)}">${kn?'✓':k===k0?'<span class="bear"></span>':k+1}</span>`}).join('')}</div>
- <p class="map-cap">${k0>=0?`You start at: <b>${esc(LESSONS[k0].short)}</b>`:'You already know all six. Legend.'}${P.known.length?` · ${P.known.length} skill${P.known.length>1?'s':''} already cleared`:''}</p>
+ <p class="map-cap">${k0>=0?`You start at: <b>${esc(LESSONS[k0].short)}</b>`:'You already know all of them. Legend.'}${P.known.length?` · ${P.known.length} skill${P.known.length>1?'s':''} already cleared`:''}</p>
  <div class="loot"><div><span>⚡</span><b>+${xp-before} XP</b></div>${up?`<div><span>${GEAR[lv.i]?GEAR[lv.i][0]:'⬆️'}</span><b>${lv.name}${GEAR[lv.i]?' + '+GEAR[lv.i][1]:''}</b></div>`:''}<div><span>🧭</span><b>Found my level</b></div><div><span>🎨</span><b>Style your bear</b></div>${eps?`<div><span>☕</span><b>${eps} Tea episode${eps>1?'s':''}</b></div>`:''}</div>`}
-const PH={review:'Warm-up',guided:'Practice with help',independent:'Solo round',transfer:'☕ About the tea',placement:'Level check'};
+const PH={review:'Warm-up',guided:'🤝 We do',independent:'🎯 You do',transfer:'☕ Tea · Respond',tea:'☕ Tea',placement:'Level check'};
+const SEGS=[['warm','Warm-up'],['i','👀 I do'],['we','🤝 We do'],['you','🎯 You do'],['tea','☕ Tea']];
+function segsHTML(){const have=SEGS.filter(([k])=>RUN.steps.some(x=>x.seg===k));if(have.length<2)return '';const cur=(RUN.steps[RUN.i]||{}).seg,ci=have.findIndex(([k])=>k===cur);
+ return `<div class="segs">${have.map(([k,n],j)=>`<span class="seg${j<ci?' done':j===ci?' cur':''}">${n}</span>`).join('')}</div>`}
 
 function renderStep(){
  while(RUN.done.includes(RUN.i)&&RUN.i<RUN.steps.length-1)RUN.i++;
  const d=RUN.steps[RUN.i],pct=Math.round(100*RUN.i/(RUN.steps.length-1));
  const st=Object.assign({},d,{it:d.id?allItems[d.id]:null,L:d.lid?LX(d.lid):null});if(d.ex)st.ex=st.L[d.ex];
  const staged=runStaged(),sn=staged?stageNow():0;
- let h=`<div class="stage wrap"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">${esc(S.students[SID].label)} · ${staged?`<b class="pw">⚡ ${pwr()} XP</b>`:KIDMODE[RUN.a.mode]}</span><button class="btn ghost sm" id="quit">Save and exit</button></div>${staged?(d.k==='item'?trackHTML(sn,sn):''):`<div class="prog" aria-label="Progress"><i style="width:${pct}%"></i></div>`}`;
+ let h=`<div class="stage wrap"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="small muted">${esc(S.students[SID].label)} · ${staged?`<b class="pw">⚡ ${pwr()} XP</b>`:KIDMODE[RUN.a.mode]}</span><button class="btn ghost sm" id="quit">Save and exit</button></div>${staged?(d.k==='item'?trackHTML(sn,sn):''):`${segsHTML()}<div class="prog" aria-label="Progress"><i style="width:${pct}%"></i></div>`}`;
  if(st.k==='intro')h+=`<div class="card"><h2>${esc(st.title)}</h2><p>${esc(st.text)}</p><div class="foot"><span></span><button class="btn" id="nx">Next</button></div></div>`;
  else if(st.k==='teach')h+=teachHTML(st);
  else if(st.k==='passage')h+=`<div class="card"><span class="phase">☕ New episode unlocked</span>${chatHTML(st.L.passage)}<p class="small muted" style="margin-top:10px">Read the chat on your own first. The questions stay with it.</p><div class="foot"><span></span><button class="btn" id="nx">I've read it 👀</button></div></div>`;
@@ -1149,9 +1416,11 @@ function renderStep(){
 function next(){RUN.i++;save();renderStep();window.scrollTo(0,0)}
 // One idea per screen. Older saved runs without a part show the full example.
 function teachHTML(st){const e=st.ex,part=st.part;
- const head=(pill,big)=>`<div class="card teach"><span class="phase">${esc(pill)}</span>${big?`<h2>${big}</h2>`:''}`;
+ const head=(pill,big)=>`<div class="card teach"><span class="phase">👀 I do · ${esc(pill)}</span>${big?`<h2>${big}</h2>`:''}`;
  const foot=(btn)=>`<div class="foot"><span></span><button class="btn" id="nx">${btn||'Next'}</button></div></div>`;
  const hear=`<button class="btn ghost sm spk" id="hearEx">${SPK} Hear it</button>`;
+ if(part==='hook'){const k=st.L.hook;return head('New skill','')+`<div class="hook"><div class="hook-e" aria-hidden="true">${k.e}</div><h2>${k.big}</h2><p class="tipbig">${k.text}</p></div>`+foot('Show me ▸')}
+ if(part==='think'){const t=st.L.think;return head('Watch me','')+`<p class="muted">Watch how I figure out a new word:</p><h2 class="think-w">${esc(t.word)}</h2><ol class="think">${t.steps.map((x,i)=>`<li${i?' hidden':''}>${x}</li>`).join('')}</ol><div class="foot"><button class="btn ghost sm spk" id="hearStep">${SPK} Hear it</button><span><button class="btn" id="ts">Next step ▸</button><button class="btn" id="nx" hidden>Got it</button></span></div></div>`}
  if(part==='say')return head('Say it',esc(e.word))+`<p class="muted">Read it in chunks:</p><div class="syl big">${e.syl.map(s=>`<span>${esc(s)}</span>`).join('<b>·</b>')}</div><p>${hear}</p>`+foot();
  if(part==='parts')return head('Word parts',esc(e.word))+`<p class="muted">Each part adds meaning:</p><div class="partrow">${e.mor.map(([t,k])=>`<span class="tile ${k}">${esc(t)}</span>`).join('<span class="muted plus"> + </span>')}</div><p>${hear}</p>`+foot();
  if(part&&part.startsWith('tip')){const n=+part.slice(3),tot=e.points.length;return head('Tip '+(n+1)+' of '+tot,'')+`<p class="tipbig">${e.points[n]}</p>`+foot(n+1===tot?'Got it':'Next')}
@@ -1161,7 +1430,9 @@ function teachHTML(st){const e=st.ex,part=st.part;
  <div class="k">Understand it<br>(morphemes)</div><div>${e.mor.map(([t,k])=>`<span class="tile ${k}">${esc(t)}</span>`).join('<span class="muted" style="font-size:20px"> + </span>')}</div></div>
  ${hear}${st.brief?'':`<ul class="points">${e.points.map(p=>`<li>${p}</li>`).join('')}</ul>`}`+foot('Got it')}
 function sumWord(p){const w={'un-|help|-ful':'unhelpful','care|-less|-ly':'carelessly'}[p.join('|')];return w||p.map(nt).join('')}
-function bindTeach(st){const h=$('#hearEx');if(h)h.onclick=()=>{if(!say(st.ex.word))alert('Audio is not available on this device.')}}
+function bindTeach(st){const h=$('#hearEx');if(h)h.onclick=()=>{if(!say(st.ex.word))alert('Audio is not available on this device.')};
+ const ts=$('#ts');if(ts){const lis=[...app.querySelectorAll('.think li')];ts.onclick=()=>{const n=lis.find(l=>l.hidden);if(n)n.hidden=false;if(!lis.some(l=>l.hidden)){ts.hidden=true;const x=$('#nx');x.hidden=false;x.focus()}};
+  $('#hearStep').onclick=()=>{const v=lis.filter(l=>!l.hidden).pop();if(!say(strip(v.innerHTML).replace(/[✅❌]/g,'')))alert('Audio is not available on this device.')}}}
 
 function shuffled(it){const o=it.o.map((t,i)=>({t,i}));const h=hash(it.id);return o.sort((a,b)=>((hash(a.t+h)%97)-(hash(b.t+h)%97)))}
 function itemShell(st){const it=st.it,ph=st.ph;
@@ -1171,13 +1442,17 @@ function itemShell(st){const it=st.it,ph=st.ph;
  if(it.t==='dict'){h+=`<div class="vn">🎧 <b>New voice note.</b> Listen, then type the word to reply.</div><div class="dict"><button class="btn spk" id="hw">${SPK} Play the word</button><button class="btn ghost spk" id="hs">${SPK} Play it in a sentence</button></div>
    ${canSpeak()?'':'<p class="hint">Audio is not available on this device. Ask your teacher to say the word and sentence.</p>'}
    <input class="big-in" type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word"><p class="small muted">Play it as many times as you need.${VOICES.length>1?` Hard to hear? <button class="btn ghost sm" id="vx" type="button">Try another voice</button>`:''}</p>`}
+ else if(it.t==='sort'){h+=`<div class="q">${it.q}</div><div class="sortg">${it.words.map(([w],i)=>`<div class="srow" data-row="${i}"><span class="sw-w">${esc(w)}</span><span class="sbins">${it.bins.map((b,j)=>`<button class="sb" data-r="${i}" data-b="${j}" aria-pressed="false">${esc(b)}</button>`).join('')}</span></div>`).join('')}</div>`}
+ else if(it.t==='match'){const R=it.pairs.map((p,i)=>({t:p[1],i})).sort((a,b)=>(hash(a.t+it.id)%97)-(hash(b.t+it.id)%97));
+   h+=`<div class="q">${it.q}</div><p class="small muted">Tap a word, then tap its meaning.</p><div class="matchg"><div>${it.pairs.map((p,i)=>`<button class="mw" data-m="${i}">${esc(p[0])}</button>`).join('')}</div><div>${R.map(r=>`<button class="mm" data-n="${r.i}">${esc(r.t)}</button>`).join('')}</div></div>`}
+ else if(it.t==='hunt'){h+=`<div class="q">${it.q}</div>${chatHTML(LX(st.lid||it.id.split('.')[0]).passage,false,true)}<p class="small muted">Tap a word again to unselect it.</p>`}
  else if(it.t==='build'){h+=`<div class="q">${it.q}</div><div class="tray" id="tray" aria-label="Your word"></div><div id="bank">${it.tiles.map((t,i)=>`<button class="tile ${tileKind(t)}" draggable="true" data-i="${i}">${esc(t)}</button>`).join('')}</div>
    <p class="small muted">Tap tiles in order, or drag them into the box. Tap a placed tile to remove it.</p>
    <div id="fin" hidden><div class="sum" id="sumline"></div><label class="q" for="ans" style="display:block;font-size:17px">Now write the whole word:</label><input class="big-in" type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`}
  else{if(it.ctx)h+=`<div class="ctx">${it.ctx} ${strandOf(it)!=='dec'?`<button class="btn ghost sm spk" id="hc" style="margin-left:6px">${SPK} Hear</button>`:''}</div>`;
    h+=`<div class="q">${it.q}</div><div class="opts">${shuffled(it).map(o=>`<button class="opt" data-i="${o.i}">${o.t}</button>`).join('')}</div>`;
    if(strandOf(it)==='dec'&&it.t!=='mc')h+=`<p class="small muted" style="margin-top:10px">Read these silently. You can hear them after you answer.</p>`}
- h+=`<div id="hintBox"></div><div id="fbBox"></div><div class="foot"><span>${ph==='guided'&&it.h?'<button class="btn ghost sm" id="hintBtn">Show a hint</button>':''}</span><button class="btn" id="chk"${it.t==='mc'||it.t==='sound'||it.t==='syl'?' hidden':''}>${it.t==='dict'?'Send ➤':'Check'}</button></div></div>`;
+ h+=`<div id="hintBox"></div><div id="fbBox"></div><div class="foot"><span>${ph==='guided'&&it.h?'<button class="btn ghost sm" id="hintBtn">Show a hint</button>':''}</span><button class="btn" id="chk"${it.t==='mc'||it.t==='sound'||it.t==='syl'?' hidden':''}${it.t==='sort'||it.t==='match'?' disabled':''}>${it.t==='dict'?'Send ➤':'Check'}</button></div></div>`;
  return h}
 
 function bindItem(st){
@@ -1186,6 +1461,18 @@ function bindItem(st){
  if(it.t==='dict'){$('#hw').onclick=()=>{st.replays++;say(it.w)};$('#hs').onclick=()=>{st.replays++;say(it.s)};const vx=$('#vx');if(vx)vx.onclick=()=>{nextVoice();st.replays++;say(it.w)};
   const a=$('#ans');a.focus();a.onkeydown=e=>{if(e.key==='Enter')$('#chk').click()};$('#chk').onclick=()=>{const v=norm(a.value);if(!v)return;submit(st,v)}}
  else if(it.t==='build')bindBuild(st);
+ else if(it.t==='sort'){st.pick={};app.querySelectorAll('.sb').forEach(b=>b.onclick=()=>{if(st.locked)return;markNew(st,false);st.pick[b.dataset.r]=+b.dataset.b;
+   app.querySelectorAll(`.sb[data-r="${b.dataset.r}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#chk').disabled=Object.keys(st.pick).length<it.words.length});
+  $('#chk').onclick=()=>submit(st,it.words.map((_,i)=>st.pick[i]))}
+ else if(it.t==='match'){st.pair={};st.sel=null;const draw=()=>{const used=Object.values(st.pair);
+   app.querySelectorAll('.mw').forEach(b=>{const i=+b.dataset.m,n=st.pair[i];b.classList.toggle('sel',st.sel===i);b.dataset.k=n==null?'':Object.keys(st.pair).indexOf(String(i))+1;b.classList.toggle('paired',n!=null)});
+   app.querySelectorAll('.mm').forEach(b=>{const n=+b.dataset.n,l=Object.keys(st.pair).find(k=>st.pair[k]===n);b.classList.toggle('paired',l!=null);b.dataset.k=l==null?'':Object.keys(st.pair).indexOf(l)+1});
+   $('#chk').disabled=Object.keys(st.pair).length<it.pairs.length};
+  app.querySelectorAll('.mw').forEach(b=>b.onclick=()=>{if(st.locked)return;markNew(st,false);const i=+b.dataset.m;if(st.pair[i]!=null){delete st.pair[i];st.sel=i}else st.sel=st.sel===i?null:i;draw()});
+  app.querySelectorAll('.mm').forEach(b=>b.onclick=()=>{if(st.locked||st.sel==null)return;const n=+b.dataset.n;Object.keys(st.pair).forEach(k=>{if(st.pair[k]===n)delete st.pair[k]});st.pair[st.sel]=n;st.sel=null;draw()});
+  draw();$('#chk').onclick=()=>submit(st,it.pairs.map((_,i)=>st.pair[i]))}
+ else if(it.t==='hunt'){st.got=new Set();app.querySelectorAll('.hw').forEach(b=>b.onclick=()=>{if(st.locked)return;markNew(st,false);const w=b.dataset.w;st.got.has(w)?st.got.delete(w):st.got.add(w);
+   app.querySelectorAll('.hw').forEach(x=>x.classList.toggle('on',st.got.has(x.dataset.w)))});$('#chk').onclick=()=>submit(st,[...st.got])}
  else{const hc=$('#hc');if(hc)hc.onclick=()=>say(strip(it.ctx));
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.locked)return;submit(st,+b.dataset.i,b)})}
 }
@@ -1218,8 +1505,15 @@ function evaluate(it,resp){
  if(it.t==='dict'){const ok=norm(resp)===it.w||(it.alt||[]).includes(norm(resp));return [{strand:'spell',ok,target:it.w,response:resp,tag:ok?'':errTag(it,norm(resp),it.w)}]}
  if(it.t==='build'){const okM=resp.tiles.map(nt).join('|')===it.ans.map(nt).join('|');const out=[{strand:'morph',ok:okM,target:it.ans.map(nt).join(' + '),response:resp.tiles.map(nt).join(' + '),tag:''}];
   if(it.final){const okS=resp.word===it.final;out.push({strand:'spell',ok:okS,target:it.final,response:resp.word,tag:okS?'':errTag(it,resp.word,it.final),sub:'.w'})}return out}
+ if(it.t==='sort'){const ok=it.words.every((w,i)=>resp[i]===w[1]);return [{strand:strandOf(it),ok,target:it.words.map(w=>w[0]+' → '+it.bins[w[1]]).join(', '),response:it.words.map((w,i)=>w[0]+' → '+(it.bins[resp[i]]||'?')).join(', '),tag:''}]}
+ if(it.t==='match'){const ok=it.pairs.every((p,i)=>resp[i]===i);return [{strand:strandOf(it),ok,target:it.pairs.map(p=>p[0]+' = '+p[1]).join('; '),response:it.pairs.map((p,i)=>p[0]+' = '+(it.pairs[resp[i]]?it.pairs[resp[i]][1]:'?')).join('; '),tag:''}]}
+ if(it.t==='hunt'){const f=new Set(it.find),okx=new Set(it.ok||[]),ok=it.find.every(w=>resp.includes(w))&&resp.every(w=>f.has(w)||okx.has(w));return [{strand:strandOf(it),ok,target:it.find.join(', '),response:resp.join(', ')||'(none)',tag:''}]}
  const ok=resp===it.a;return [{strand:strandOf(it),ok,target:strip(it.o[it.a]),response:strip(it.o[resp]),tag:''}]
 }
+function markNew(st,show){const it=st.it;
+ if(it.t==='sort')app.querySelectorAll('.srow').forEach(r=>{const i=+r.dataset.row;r.classList.toggle('right',show&&st.pick[i]===it.words[i][1]);r.classList.toggle('wrong',show&&st.pick[i]!==it.words[i][1]);r.querySelectorAll('.sb').forEach(b=>b.classList.toggle('ans',show&&+b.dataset.b===it.words[i][1]))});
+ if(it.t==='match')app.querySelectorAll('.mw').forEach(b=>{const i=+b.dataset.m;b.classList.toggle('right',show&&st.pair[i]===i);b.classList.toggle('wrong',show&&st.pair[i]!==i)});
+ if(it.t==='hunt'){const f=new Set(it.find),okx=new Set(it.ok||[]);app.querySelectorAll('.hw').forEach(b=>{const w=b.dataset.w,on=st.got.has(w);b.classList.toggle('right',show&&on&&(f.has(w)||okx.has(w)));b.classList.toggle('wrong',show&&on&&!f.has(w)&&!okx.has(w));b.classList.toggle('miss',show&&!on&&f.has(w))})}}
 function record(st,evs,attempt){
  const it=st.it,L=it.L&&st.ph==='placement'?it.L:it.id.startsWith('P')?'gap':it.id.split('.')[0];
  evs.forEach(e=>{const iid=it.id+(e.sub||'');
@@ -1233,14 +1527,14 @@ function submit(st,resp,btn){
  const fb=$('#fbBox'),chk=$('#chk');
  if(btn)app.querySelectorAll('.opt').forEach(b=>b.classList.toggle('sel',b===btn));
  const afterAudio=strandOf(it)==='dec'&&it.o?`<div class="row" style="margin-top:10px">${it.o.map(w=>`<button class="btn ghost sm spk" data-say="${esc(strip(w))}">${SPK} ${esc(strip(w))}</button>`).join('')}</div>`:'';
- const reveal=()=>{if(it.o)app.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.i===it.a)b.classList.add('right');else if(b===btn&&!ok)b.classList.add('wrong')})};
- const ansText=it.t==='dict'?it.w:it.t==='build'?(it.ans.join(' + ')+(it.final?' → '+it.final:'')):strip(it.o[it.a]);
+ const reveal=()=>{markNew(st,true);if(it.o)app.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.i===it.a)b.classList.add('right');else if(b===btn&&!ok)b.classList.add('wrong')})};
+ const ansText=it.t==='sort'||it.t==='hunt'||it.t==='match'?(it.t==='match'?it.pairs.map(p=>p[0]+' = '+p[1]).join(' · '):it.t==='hunt'?it.find.join(', '):'the ones outlined in green'):it.t==='dict'?it.w:it.t==='build'?(it.ans.join(' + ')+(it.final?' → '+it.final:'')):strip(it.o[it.a]);
  const done=(msg,cls)=>{fb.innerHTML=`<div class="fb ${cls}">${msg}${afterAudio}</div>`;chk.hidden=false;chk.textContent='Next';chk.onclick=next;chk.focus();fb.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say))};
  if(ph==='placement'){const LK=['Locked in 🔒','Logged ✅','Sent ➤','Noted 📝','On to the next 👉'];fb.innerHTML=`<div class="fb lockin"><b>${LK[RUN.first%LK.length]}</b> <span class="pop">+5 ⚡</span></div>`;chk.hidden=false;chk.textContent='Next';chk.onclick=next;chk.focus();return}
  if(ok){reveal();const W=['Slay ✨','Ate that 🔥','No cap, correct ✅','W 🏆','Big brain 🧠','Clean 💅'];done('<b>'+W[(RUN.i+hash(it.id))%W.length]+'</b> '+(it.fb||''),'ok');return}
- if(st.tries===1&&(ph==='guided'||ph==='independent'||ph==='transfer')){
+ if(st.tries===1&&(ph==='guided'||ph==='independent'||ph==='transfer'||ph==='tea')){
   const helpTxt=it.h||(it.fb?it.fb.split('.')[0]+'.':'Look for the base first, then the parts around it.');
-  if(ph==='guided'){fb.innerHTML=`<div class="fb no"><b>Not quite.</b> Here's a hint, then try again.</div>`;$('#hintBox').innerHTML=`<div class="hint">${it.h||helpTxt}</div>`;st.hints=1;unlock(st);return}
+  if(ph==='guided'||ph==='tea'){if(['sort','match','hunt'].includes(it.t))markNew(st,true),app.querySelectorAll('.ans').forEach(x=>x.classList.remove('ans')),app.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));fb.innerHTML=`<div class="fb no"><b>Not quite.</b> ${['sort','match','hunt'].includes(it.t)?'Red ones need a fix. ':''}Here's a hint, then try again.</div>`;$('#hintBox').innerHTML=`<div class="hint">${it.h||helpTxt}</div>`;st.hints=1;const hb2=$('#hintBtn');if(hb2)hb2.remove();unlock(st);return}
   fb.innerHTML=`<div class="fb no"><b>Not quite, but no stress.</b> Your first answer is saved. Want to practise this one with a hint? <span class="small">(Practice tries don't count toward your check.)</span><div class="row" style="margin-top:10px"><button class="btn sm" id="retry">Try again with a hint</button><button class="btn ghost sm" id="skip">Show me and move on</button></div></div>`;
   chk.hidden=true;
   $('#retry').onclick=()=>{$('#hintBox').innerHTML=`<div class="hint">${hintFor(it)}</div>`;fb.innerHTML='';unlock(st)};
@@ -1248,6 +1542,9 @@ function submit(st,resp,btn){
  reveal();done(`${ok?'':'The answer: <b>'+esc(ansText)+'</b>. '}${it.fb||''}`,'');
 }
 function hintFor(it){if(it.h)return it.h;
+ if(it.t==='sort')return 'Say each word out loud. Which group does it really belong in?';
+ if(it.t==='match')return 'Find the base in each word first, then think about what the prefix or suffix adds.';
+ if(it.t==='hunt')return 'Read each message slowly. Find the letters first, then check the sound.';
  if(it.t==='dict')return 'Say the word slowly. Find the base, then any suffix or prefix. Check the vowel spelling.';
  if(it.t==='build')return 'Find the base first. Then ask: what does the word mean, and which prefix or suffix adds that meaning?';
  if(it.t==='syl')return 'Find each vowel sound first. Every syllable has one.';
@@ -1256,9 +1553,10 @@ function hintFor(it){if(it.h)return it.h;
 function unlock(st){st.locked=false;const it=st.it;const chk=$('#chk');
  if(it.t==='dict'){const a=$('#ans');a.value='';a.focus();chk.hidden=false;chk.textContent='Check'}
  else if(it.t==='build'){st.built=[];st.stage=0;$('#fin').hidden=true;$('#ans').value='';chk.hidden=false;chk.textContent=it.final?'Next: write it':'Check';bindBuild(st)}
+ else if(['sort','match','hunt'].includes(it.t)){chk.hidden=false;chk.textContent='Check'}
  else{app.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));chk.hidden=true}}
 function doneHTML(){const p=RUN.a.mode==='placement';
- if(p)return `<div class="card stagecard"><div class="big-e" aria-hidden="true">🧭</div><span class="phase">All 6 stages done</span><h2>Level found!</h2><div id="reveal"></div><button class="btn play" id="home">Enter the den ➜</button></div>`;
+ if(p)return `<div class="card stagecard"><div class="big-e" aria-hidden="true">🧭</div><span class="phase">All ${STAGES.length} stages done</span><h2>Level found!</h2><div id="reveal"></div><button class="btn play" id="home">Enter the den ➜</button></div>`;
  const xp=xpOf(SID),before=RUN.xp0==null?xp:RUN.xp0,lv=levelOf(xp),up=levelOf(before).i<lv.i,ep=RUN.steps.some(d=>d.k==='passage');
  return `<div class="card"><span class="phase">Session complete</span><h2>${up?'LEVEL UP! 🎉':'Nice work 🙌'}</h2>
  <div class="xpgain">+${xp-before} XP</div>
@@ -1445,7 +1743,7 @@ function tAlign(el){
 }
 function tGuide(el){
  el.innerHTML=`<h1>Teacher guide</h1><div class="cols">
- <div class="box"><h3>Diagnostic and placement</h3><p>Every student starts with "Find my starting point": 20 untimed items, one decoding, one spelling and one morphology item for each of the six pilot skills, plus two private probes for earlier skills (ai and silent e). Each answer saves as it's given, so a student can stop and pick up at the same step. Students see no right/wrong. Scoring is per skill and strand. A skill is "likely known" only if all its items are correct, and the student starts at the first skill that isn't, with the missed strands noted as the focus. Diagnostic items never make a skill Secure. Missed earlier-skill probes appear only as private flags. You can override the start, or skip the diagnostic, in Student view.</p></div>
+ <div class="box"><h3>Diagnostic and placement</h3><p>Every student starts with "Find my starting point": ${PLACEMENT.length} untimed items in ${LESSONS.length} stages: one decoding, one spelling and one morphology item for each of the ${LESSONS.length} skills, plus two private probes for earlier skills (ai and silent e). Each answer saves as it's given, so a student can stop and pick up at the same step. Students see no right/wrong. Scoring is per skill and strand. A skill is "likely known" only if all its items are correct, and the student starts at the first skill that isn't, with the missed strands noted as the focus. Diagnostic items never make a skill Secure. Missed earlier-skill probes appear only as private flags. You can override the start, or skip the diagnostic, in Student view.</p></div>
  <div class="box"><h3>Pacing: how the next activity is chosen</h3><p>In order: (1) your override, if any; (2) a <b>memory check</b> for any strand that met the rule on an earlier day; (3) the current skill. Within a skill, only the strands that fresh independent checks show as <b>Learning</b> get targeted (for example, spelling only), using items the student hasn't seen. Strands already Ready aren't re-drilled. When fresh items run out, the app asks for a teacher check rather than reusing items. The tracker and Student view show the reason and the evidence for every decision.</p></div>
  <div class="box"><h3>What a session looks like</h3><p>Review item from an earlier skill, then a worked example showing syllables (to read) and morphemes (to understand), then 4 guided items with hints, then 9 fresh independent items (3 per strand), then a short passage and 2 transfer questions. About 12–15 minutes, untimed. Dictation audio can be replayed. Decoding items are read silently, and audio for those words unlocks only after the student answers.</p></div>
  <div class="box"><h3>How evidence is counted</h3><p>Every response saves the skill, item, first response, correct or not, hints, attempt type, date and error tag. Only <b>fresh, first-attempt independent and transfer</b> items count toward status. Guided, review, placement and hinted retries are saved but never count. Decoding, spelling and morphology are tracked separately. In-app decoding items are silent pattern checks; reading aloud is confirmed only through your oral check.</p></div>
