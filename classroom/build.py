@@ -75,8 +75,8 @@ swap(" $('#sw').onclick=()=>{SID=null;render()};\n const g=$('#go');",
      " const sw=$('#sw');if(sw)sw.onclick=()=>{SID=null;render()};\n const g=$('#go');")
 
 # Student home: add "My scores" (their own results only).
-swap(""" <h3 style="margin-top:26px">My path</h3><div class="path">${studentPath(SID)}</div>`:''}""",
-""" <h3 style="margin-top:26px">My path</h3><div class="path">${studentPath(SID)}</div>${myScores(SID)}`:''}""")
+swap(""" <h3 style="margin-top:26px">My path</h3><div class="path">${studentPath(SID)}</div>${teaHTML(SID)}`:''}""",
+""" <h3 style="margin-top:26px">My path</h3><div class="path">${studentPath(SID)}</div>${myScores(SID)}${teaHTML(SID)}`:''}""")
 swap("function renderHome(){",
 """const KIDST={need:'Not enough yet',learn:'Practising',ready:'Got it',secure:'Secure'};
 function myScores(sid){const rows=LESSONS.filter(L=>hasSession(sid,L.id)).map(L=>`<tr><td data-l="Skill">${esc(L.short)}</td>${ALL.map(k=>{const v=strandStatus(sid,L.id,k);return `<td data-l="${{dec:'Reading patterns',spell:'Spelling',morph:'Word parts'}[k]}">${v.all?v.allC+' of '+v.all:'–'}<div class="small muted">${KIDST[v.st]}</div></td>`}).join('')}</tr>`).join('');
